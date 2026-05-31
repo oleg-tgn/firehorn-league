@@ -1,0 +1,452 @@
+[
+  {
+    "number": "14",
+    "title": "Товарищеский турнир",
+    "image": "/img/tournament-14.jpg",
+    "date": "23 апрель 2023",
+    "address": "Online",
+    "links": {
+      "youtubeIframe": "https://www.youtube.com/embed/NJzK1aq-_Hg",
+      "tableIframe": "https://challonge.com/ru/6sju0n70/module"
+    },
+    "teams": [
+      {
+        "name": "Vole",
+        "participants": [
+          "Алексей \"Director x\" Акользин",
+          "Александр \"Sanya31520\" Бойко",
+          "Stitch \"Трошки\" Koran",
+          "Олег \"UR0B0R0S\" Верхотуров",
+          "Виолетта \"Dateria\" Чернецкая"
+        ]
+      },
+      {
+        "name": "МИНИ БАР",
+        "participants": [
+          "Герман \"BeTteRy\" Голиков",
+          "Глеб \"Ягермастер Йи\" Кияница",
+          "Даниил \"Джек Даниилс\" Овсянников",
+          "Кирилл \"Пиварус Крепкое\" Профатилов",
+          "Александра \"Uweullar\" Князева"
+        ]
+      },
+      {
+        "name": "Sfedu reborn uwu",
+        "participants": [
+          "Тигран \"manonoх\" Мамедов",
+          "Вячеслав \"RayRaven\" Пак",
+          "Никита \"Grabnic\" Грабовский",
+          "Алексей \"TabeTaylb\" Краснов",
+          "Майро \"MayroFromDonbass\" Лопес",
+          "Артём \"Nike6\" Компанийцев"
+        ]
+      }
+    ]
+  },
+  {
+    "number": "13",
+    "title": "Благотворительный онлайн-турнир №2",
+    "image": "/img/tournament-13.jpg",
+    "date": "11 декабря 2022",
+    "address": "Online",
+    "links": {
+      "youtubeIframe": "https://www.youtube.com/embed/9r_uauOORA8",
+      "tableIframe": "https://challonge.com/ru/fwvr19w9/module"
+    },
+    "teams": [
+      {
+        "name": "Артемий Лебедев",
+        "participants": [
+          "Александр \"йи пентакиллер\" Тарасов",
+          "Кирилл \"Adаmantine\" Антоненко",
+          "Анастасия \"koмeтa\" Одинцова",
+          "Андрей \"Raiden Hiruka\" Киселев",
+          "Николай \"Чуханок\" Балабанов"
+        ]
+      },
+      {
+        "name": "Глазированный сырок",
+        "participants": [
+          "Алексей \"Director x\" Акользин",
+          "Александр \"sanya31520\" Бойко",
+          "Артём \"Flark\" Компанийцев",
+          "Лиза \"Дементрий\" Ушенина",
+          "Олег \"UR0B0R0S\" Верхотуров"
+        ]
+      },
+      {
+        "name": "Чайхана",
+        "participants": [
+          "Кирилл \"Ruineeer\" Профатилов",
+          "Глеб \"Demor\" Кияница",
+          "Даниил \"MAG1CALxkari\" Овсянников",
+          "Герман \"BeTteRy\" Голиков",
+          "Александра \"Uweullar\" Князева"
+        ]
+      }
+    ]
+  },
+  {
+    "number": "12",
+    "title": "Благотворительный онлайн-турнир №1",
+    "image": "/img/tournament-12.jpg",
+    "date": "27 августа 2022",
+    "address": "Online",
+    "links": {
+      "youtubeIframe": "https://www.youtube.com/embed/wN8gsn5TbLU",
+      "tableIframe": "https://challonge.com/ru/uod1gjgo/module"
+    },
+    "teams": [
+      {
+        "name": "Roflo stuck",
+        "participants": [
+          "Олег \"antvikosmall\" Каркачев",
+          "Алексей \"Director x\" Акользин",
+          "Лиза \"Диментрий\" Ушенина",
+          "Олег \"UR0B0R0S\" Верхотуров",
+          "Галкин \"Ринсвид\" Иван"
+        ]
+      },
+      {
+        "name": "Taganrog Dungeon Masters",
+        "participants": [
+          "Иван \"МurМur\" Калашников",
+          "Александр \"SHON33\" Мирошниченко",
+          "Александр \"Sanya31520\" Бойко",
+          "Сорокин \"Crowned Clown\" Алексей",
+          "Илья \"RadioCaTT\" Грига (1-2 игра)",
+          "Виктор \"Retribution\" Кушнаренко (финалы)"
+        ]
+      },
+      {
+        "name": "Players",
+        "participants": [
+          "Алексей \"Чёрный Чёфир\" Чёрный",
+          "Алик \"Parzival1l\" Михайлов",
+          "Александр \"йи пентакиллер\" Тарасов",
+          "Влад \"СвятойОтецПэдро\" Бакрымов",
+          "Сергей \"Старый\" Бойко"
+        ]
+      }
+    ]
+  },
+  {
+    "number": "11",
+    "title": "Турнир Double Elimination",
+    "image": "/img/tournament-11.jpg",
+    "date": "10 апреля 2021",
+    "address": "Кибер Арена VERSUS, г. Таганрог, Гоголевский 2-1",
+    "links": {
+      "youtubeIframe": "https://www.youtube.com/embed/6f__wvoPTxU",
+      "tableIframe": "https://challonge.com/ru/akg47co5/module",
+      "photo": "https://vk.com/album-186885826_280488151"
+    },
+    "winners": [
+      "Александр \"BawonBawon Sanmdi\" Кудрук",
+      "Родион \"Lodrian\" Грищенко",
+      "Денис \"Flark\" Смеловский",
+      "Никита \"GRABNIC\" Грабовский",
+      "Антон \"Siel Libra\" Буренко"
+    ]
+  },
+  {
+    "number": "10",
+    "title": "Random Team Cup",
+    "image": "/img/tournament-10.jpg",
+    "date": "13 декабря 2020",
+    "address": "Cyber Arena, Ростов-на-Дону, ул. Жданова 2/7, ТЦ \"Левенцовский\"",
+    "links": {
+      "tableIframe": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSczulGidFIlg57Tq3_mY872Vqxtn9m6JIx4Homdp1Imr9R9OJb4K8_wOoOkAXm2H9kAcUAlYd5uaQq/pubhtml?gid=2049245090&single=true&widget=true&headers=false",
+      "photo": "https://vk.com/album-186885826_277924269"
+    },
+    "winners": [
+      "1. Родион Грищенко",
+      "2. Кирилл Антоненко",
+      "3. Олег Верхотуров"
+    ]
+  },
+  {
+    "number": "9",
+    "title": "Командный лан-турнир",
+    "image": "/img/tournament-9.jpg",
+    "date": "20 сентября 2020",
+    "address": "Legion CyberArena, г. Таганрог, Чехова ул. 322/2",
+    "links": {
+      "photo": "https://vk.com/album-186885826_277626335"
+    },
+    "winners": [
+      "Денис \"Flark\" Смеловский",
+      "Артём \"KompS\" Компанийцев",
+      "Антон \"Siel Libra\" Буренко",
+      "Илья \"Dante777\" Кудрявцев",
+      "Никита \"GRABNIC\" Грабовский"
+    ]
+  },
+  {
+    "number": "8",
+    "title": "РТК 5х5",
+    "image": "/img/tournament-8.jpg",
+    "date": "25 июля 2020",
+    "address": "Online",
+    "links": {},
+    "winners": [
+      "Даниил \"OpaNix\" Чащев",
+      "Николай \"FunMaKer\" Овечкин",
+      "Woody \"Hard Pride\" Woodpecker",
+      "Арслан \"Stayeng\" Мурадов",
+      "Даниил \"Хейгар\" Есаулов"
+    ]
+  },
+  {
+    "number": "7",
+    "title": "Онлайн турнир 1 x 1",
+    "image": "/img/tournament-7.jpg",
+    "date": "4 июля 2020",
+    "address": "Online",
+    "links": {},
+    "winners": [
+      "1. Олег \"RainbowSea\" Каркачев",
+      "2. Роман \"Ромчик\" Жуковский",
+      "3. Александр \"Bawon Sanmdi\" Кудрук"
+    ]
+  },
+  {
+    "number": "6",
+    "title": "Онлайн турнир 1 x 1",
+    "image": "/img/tournament-6.jpg",
+    "date": "26 апреля 2020",
+    "address": "Online",
+    "links": {}
+  },
+  {
+    "number": "5",
+    "title": "Онлайн турнир",
+    "image": "/img/tournament-5.jpg",
+    "date": "29 февраля 2020",
+    "address": "Online",
+    "links": {
+      "video": "https://vk.com/firehorn?z=video-186885826_456239046%2Fb247c1fb4662de5729%2Fpl_wall_-186885826"
+    },
+    "teams": [
+      {
+        "name": "DonSTUcked on Chall",
+        "participants": [
+          "Артём \"Al Ad Ramalech\" Потуга",
+          "Даниил \"Нromi\" Петренко",
+          "Александр \"Bean pod\" Клименко",
+          "Герман \"Glakar\" Елфимов",
+          "Андрей \"Maross\" Хуторенко",
+          "Дарья \"Iell\" Митрофанова",
+          "Никита \"Demiurg\" Беседин"
+        ]
+      },
+      {
+        "name": "Dead Inside Ghouls Kaneki Ken Team",
+        "participants": [
+          "Максим \"kaskad\" Арркатов",
+          "Иван \"Nan0men\" Миронов",
+          "Андрей \"kawaiiski\" Дан",
+          "Саша \"LegidoX\" Урбанский",
+          "Анастасия \"AngryEva08\" Миронова",
+          "Джахонгир \"Wynonna\" Лутфуллаев"
+        ]
+      },
+      {
+        "name": "Тачанка",
+        "participants": [
+          "Александр \"Bawon Sanmdi\" Кудрук",
+          "Анна \"lolihentai\" Карасенко",
+          "Антон \"Siel Libra\" Буренко",
+          "Олег \"асперат\" Каркачев",
+          "Родион \"2EZ4Squееzy\" Грищенко",
+          "Максим \"Onoda Hiroo\" Захаров"
+        ]
+      },
+      {
+        "name": "Utka v tapkax",
+        "participants": [
+          "Noname \"Khalееsi\" Noname",
+          "Noname \"Lionheart Rèmus\" Noname",
+          "Noname \"Toxic Legacies\" Noname",
+          "Noname \"dafesx23\" Noname",
+          "Noname \"Dpr 12351515\" Noname",
+          "Noname \"TOXIC RU IMPORT\" Noname",
+          "Noname \"nike6\" Noname"
+        ]
+      },
+      {
+        "name": "И грянет фид",
+        "participants": [
+          "Алексей \"Director X\" Акользин",
+          "Игорь \"ksvrostov\" Козлов",
+          "Лиза \"Дементрий\" Ушенина",
+          "Илья \"Dante777\" Кудрявцев",
+          "Денис \"Flark\" Смеловский",
+          "Олег \"UR0B0R0S\" Верхотуров"
+        ]
+      },
+      {
+        "name": "Perdodrobiteli 2k20",
+        "participants": [
+          "Александр \"SHON33\" Мирошниченко",
+          "Виктор \"ТORv1Кing\" Кушнаренко",
+          "Станислав \"DART TEEMOON\" Шатаев",
+          "Владимир \"MegoPSIX\" Миронов",
+          "Владислав \"twitch banan3773\" Василевский",
+          "Николай \"RazyBeast\" Желудков",
+          "Константин \"хХ V1r2o3 Хх\" Рулькев"
+        ]
+      },
+      {
+        "name": "Букаки",
+        "participants": [
+          "Марат \"АБДУЛЯЗИЗ\" Манюров",
+          "Noname \"GUТS\" Noname",
+          "Noname \"БатинТуз\" Noname",
+          "Noname \"Gùrrèn\" Noname",
+          "Noname \"Винни Пухонян\" Noname"
+        ]
+      },
+      {
+        "name": "Sky Lords",
+        "participants": [
+          "Андрей \"IREDI\" Сорокин",
+          "Влад \"zeptik\" Ковальчук",
+          "Евгений \"Pongy Lenis\" Кобелев",
+          "Алексей \"3v93nY\" Арапов",
+          "Николай \"Meracle\" Трошков",
+          "Владислав \"Фельдмаршал Дуб\" Бартимеус",
+          "Иван \"Ненавижу людей\" Калашников"
+        ]
+      },
+      {
+        "name": "LS army",
+        "participants": [
+          "Сергей \"Shunpur\" Бойко",
+          "Антон \"Qtzep\" Беликов",
+          "Шумков \"HentaiAliceR\" Артём",
+          "Валентин \"VANGALICK\" Петренко",
+          "Никита \"ˉƒªºˉ\" Лапыш"
+        ]
+      },
+      {
+        "name": "Bears",
+        "participants": [
+          "Noname \"Poyalko\" Noname",
+          "Noname \"Ilya333\" Noname",
+          "Noname \"Dimanskai\" Noname",
+          "Noname \"DruzhokK\" Noname",
+          "Noname \"Øspreay\" Noname",
+          "Noname \"MUDAMUDAMUDAMUDA\" Noname",
+          "Noname \"Fury III\" Noname"
+        ]
+      }
+    ]
+  },
+  {
+    "number": "4",
+    "title": "Микс турнир",
+    "image": "/img/tournament-4.jpg",
+    "date": "26 января 2020",
+    "address": "Кибер-Арена, г. Ростов-на-Дону, Оренбургский пер., 2Б",
+    "links": {
+      "youtubeIframe": "https://www.youtube.com/embed/agXoBOBYsIk",
+      "youtubeIframe2": "https://www.youtube.com/embed/izmZb0AKYHM",
+      "photo": "https://photos.app.goo.gl/znBjHGiVnsvmkvDr9"
+    },
+    "winners": [
+      "1. Дарья \"murumur\" Богач",
+      "2. Станислав \"Seltiston\" Попов",
+      "3. Олег \"UR0B0R0S\" Верхотуров",
+      "4. Александр \"Nekros1977\" Бойко",
+      "5. Александр \"Bean pod\" Клименко",
+      "6. Александр \"Bawon Sanmdi\" Кудрук",
+      "7. Олег \"асперат\" Каркачев",
+      "8. Родион \"2EZ4Squееzy\" Грищенко",
+      "9. Данил \"Нromi\" Петренко",
+      "10. Вячеслав \"Птичий грипп\" Крюков",
+      "11. Кирилл \"Adamantine\" Антоненко",
+      "12. Владислав \"WHALE\" Жердев",
+      "13. Андрей \"Maross\" Хуторенко",
+      "14. Анна \"Meletrisa\" Карасенко",
+      "15. Артём \"khalееsi\" Компанийцев",
+      "16. Руслан \"Drevny161\" Сибилев",
+      "17. Антон \"SHIKIBOY\" Фисенко",
+      "18. Игорь \"Pekimoshka\" Паскарь",
+      "19. Алексей \"Director X\" Акользин",
+      "20. Андрей \"IREDI\" Сорокин"
+    ]
+  },
+  {
+    "number": "3",
+    "title": "Рандомный турнир с личным зачетом",
+    "image": "/img/tournament-3.jpg",
+    "date": "11 января 2020",
+    "address": "Аудитория Inostudio ИКТИБ ЮФУ, г. Таганрог, Некрасовский пер., 42",
+    "links": {
+      "photo": "https://photos.app.goo.gl/iSkqa82DMrgv47mH7"
+    },
+    "winners": [
+      "1. Денис \"Flark\" Смеловский",
+      "2. Андрей \"IREDI\" Сорокин",
+      "3. Лиза \"Дементрий\" Ушенина",
+      "4. Александр \"Bawon Sanmdi\" Кудрук",
+      "5. Анна \"Meletrisa\" Карасенко",
+      "6. Александр \"Nekros1997\" Бойко",
+      "7. Акользин \"Direktor X\" Алексей",
+      "8. Иван \"Ненавижу людей\" Калашников",
+      "9. Тимур \"Leopanda\" Донец",
+      "10. Олег \"UR0B0R0ST\" Верхотуров",
+      "11. Александр \"SHON33\" Мирошниченко",
+      "12. Максим \"Snegock1995\" Гущенко",
+      "13. Максим \"bogzla\" Лишефаев",
+      "14. Алан \"Sokolking\" Кудухов",
+      "15. Виктор \"vitas61\" Плаксин",
+      "16. Роман \"Гоксу\" Жарников",
+      "17. Сергей \"AshenMurk\" Олышев",
+      "18. Серыйветер \"Avellaer\" Хранитель Мира",
+      "19. Дубовской \"ZLOYROST\" Михаил"
+    ]
+  },
+  {
+    "number": "2",
+    "title": "Lan турнир Мармелад",
+    "image": "/img/tournament-2.png",
+    "date": "30 октября 2019",
+    "address": "Cyber Club, г. Таганрог, Петровская 29/2",
+    "links": {
+      "youtubeIframe": "https://www.youtube.com/embed/1EfGagfDBRQ",
+      "tableIframe": "https://challonge.com/ru/rjvj5bhv/module",
+      "photo": "https://photos.app.goo.gl/Qxe6uuqGNiuJQJ1t5"
+    },
+    "winners": [
+      "Александр \"Ненавижу людей\" Кудрук",
+      "Алексей \"Director X\" Акользин",
+      "Лиза \"Дементрий\" Ушенина",
+      "Денис \"Flark\" Смеловский",
+      "Олег \"UR0B0R0S\" Верхотуров",
+      "Максим \"gopnik131\" Валов"
+    ]
+  },
+  {
+    "number": "1",
+    "title": "Lan турнир Cyber Club",
+    "image": "/img/tournament-1.jpg",
+    "date": "5 октября 2019",
+    "address": "Cyber Club, г. Таганрог, Петровская 29/2",
+    "links": {
+      "youtubeIframe": "https://www.youtube.com/embed/hgYET0rbMxo",
+      "tableIframe": "https://challonge.com/ru/1wuf76fr/module",
+      "photo": "https://photos.app.goo.gl/Qmz9tMiBoDDthCfm7"
+    },
+    "winners": [
+      "Иван \"Immortal Legend\" Сергиенко",
+      "Степан \"Jasu\" Чернышев",
+      "Александр \"sanya31520\" Бойко",
+      "Алексей \"Director X\" Акользин",
+      "Александр \"Ненавижу людей\" Кудрук",
+      "Ангелина \"pepchik78\" Архипенко",
+      "Егор \"Tsuner\" Титов"
+    ]
+  }
+]
