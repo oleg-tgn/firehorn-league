@@ -32,7 +32,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () =>
-      setScrolled(window.scrollY > window.innerHeight * 0.8);
+      setScrolled(window.scrollY > window.innerHeight * 0.7);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
