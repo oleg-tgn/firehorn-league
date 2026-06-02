@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { FaVk, FaYoutube, FaInstagram, FaDiscord } from "react-icons/fa";
 import Container from "./Container";
 import Flex from "./Flex";
@@ -29,16 +29,21 @@ const socials = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const onScroll = () =>
       setScrolled(window.scrollY > window.innerHeight * 0.7);
+    onScroll();
+    requestAnimationFrame(() => setReady(true));
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className={`${styles.root} ${scrolled ? styles.scrolled : ""}`}>
+    <header
+      className={`${styles.root} ${scrolled ? styles.scrolled : ""} ${ready ? "" : styles.noTransition}`}
+    >
       <Container maxWidth={1900}>
         <Flex justify="space-between" align="flex-start">
           <Link href="/" className={styles.logo}>
@@ -48,7 +53,7 @@ export default function Navbar() {
               width={150}
               height={150}
               priority
-              className={`${styles.logoImage} ${scrolled ? styles.logoScrolled : ""}`}
+              className={`${styles.logoImage} ${scrolled ? styles.logoScrolled : ""} ${ready ? "" : styles.noTransition}`}
             />
           </Link>
           <ul className={styles.socials}>
