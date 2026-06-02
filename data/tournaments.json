@@ -2,7 +2,7 @@
   {
     "number": "14",
     "title": "Товарищеский турнир",
-    "image": "/img/tournament-14.jpg",
+    "image": "/tournament-14.webp",
     "date": "23 апрель 2023",
     "address": "Online",
     "links": {
@@ -46,7 +46,7 @@
   {
     "number": "13",
     "title": "Благотворительный онлайн-турнир №2",
-    "image": "/img/tournament-13.jpg",
+    "image": "/tournament-13.webp",
     "date": "11 декабря 2022",
     "address": "Online",
     "links": {
@@ -89,7 +89,7 @@
   {
     "number": "12",
     "title": "Благотворительный онлайн-турнир №1",
-    "image": "/img/tournament-12.jpg",
+    "image": "/tournament-12.webp",
     "date": "27 августа 2022",
     "address": "Online",
     "links": {
@@ -133,7 +133,7 @@
   {
     "number": "11",
     "title": "Турнир Double Elimination",
-    "image": "/img/tournament-11.jpg",
+    "image": "/tournament-11.webp",
     "date": "10 апреля 2021",
     "address": "Кибер Арена VERSUS, г. Таганрог, Гоголевский 2-1",
     "links": {
@@ -152,7 +152,7 @@
   {
     "number": "10",
     "title": "Random Team Cup",
-    "image": "/img/tournament-10.jpg",
+    "image": "/tournament-10.webp",
     "date": "13 декабря 2020",
     "address": "Cyber Arena, Ростов-на-Дону, ул. Жданова 2/7, ТЦ \"Левенцовский\"",
     "links": {
@@ -168,7 +168,7 @@
   {
     "number": "9",
     "title": "Командный лан-турнир",
-    "image": "/img/tournament-9.jpg",
+    "image": "/tournament-9.webp",
     "date": "20 сентября 2020",
     "address": "Legion CyberArena, г. Таганрог, Чехова ул. 322/2",
     "links": {
@@ -185,7 +185,7 @@
   {
     "number": "8",
     "title": "РТК 5х5",
-    "image": "/img/tournament-8.jpg",
+    "image": "/tournament-8.webp",
     "date": "25 июля 2020",
     "address": "Online",
     "links": {},
@@ -200,7 +200,7 @@
   {
     "number": "7",
     "title": "Онлайн турнир 1 x 1",
-    "image": "/img/tournament-7.jpg",
+    "image": "/tournament-7.webp",
     "date": "4 июля 2020",
     "address": "Online",
     "links": {},
@@ -213,7 +213,7 @@
   {
     "number": "6",
     "title": "Онлайн турнир 1 x 1",
-    "image": "/img/tournament-6.jpg",
+    "image": "/tournament-6.webp",
     "date": "26 апреля 2020",
     "address": "Online",
     "links": {}
@@ -221,7 +221,7 @@
   {
     "number": "5",
     "title": "Онлайн турнир",
-    "image": "/img/tournament-5.jpg",
+    "image": "/tournament-5.webp",
     "date": "29 февраля 2020",
     "address": "Online",
     "links": {
@@ -346,7 +346,7 @@
   {
     "number": "4",
     "title": "Микс турнир",
-    "image": "/img/tournament-4.jpg",
+    "image": "/tournament-4.webp",
     "date": "26 января 2020",
     "address": "Кибер-Арена, г. Ростов-на-Дону, Оренбургский пер., 2Б",
     "links": {
@@ -380,7 +380,7 @@
   {
     "number": "3",
     "title": "Рандомный турнир с личным зачетом",
-    "image": "/img/tournament-3.jpg",
+    "image": "/tournament-3.webp",
     "date": "11 января 2020",
     "address": "Аудитория Inostudio ИКТИБ ЮФУ, г. Таганрог, Некрасовский пер., 42",
     "links": {
@@ -411,7 +411,7 @@
   {
     "number": "2",
     "title": "Lan турнир Мармелад",
-    "image": "/img/tournament-2.png",
+    "image": "/tournament-2.webp",
     "date": "30 октября 2019",
     "address": "Cyber Club, г. Таганрог, Петровская 29/2",
     "links": {
@@ -431,7 +431,7 @@
   {
     "number": "1",
     "title": "Lan турнир Cyber Club",
-    "image": "/img/tournament-1.jpg",
+    "image": "/tournament-1.webp",
     "date": "5 октября 2019",
     "address": "Cyber Club, г. Таганрог, Петровская 29/2",
     "links": {
