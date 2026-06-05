@@ -71,6 +71,35 @@ export default async function HomePage({ params }: Props) {
               </div>
             </section>
           )}
+
+          {"winners" in tournament && tournament.winners && (
+            <section className={styles.section}>
+              <h2 className="subtitle">Победители</h2>
+              <ol className={styles.winners}>
+                {tournament.winners.map((name, i) => (
+                  <li key={i} className={styles.winnersItem}>{name}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {"teams" in tournament && tournament.teams && (
+            <section className={styles.section}>
+              <h2 className="subtitle">Составы команд</h2>
+              <div className={styles.teams}>
+                {tournament.teams.map((team) => (
+                  <div key={team.name} className={styles.team}>
+                    <h3 className={styles.teamName}>{team.name}</h3>
+                    <ul className={styles.participants}>
+                      {team.participants.map((p, i) => (
+                        <li key={i} className={styles.participant}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </Container>
       </main>
     </div>
