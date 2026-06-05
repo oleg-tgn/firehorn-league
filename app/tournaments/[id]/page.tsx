@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 
 import Navbar from "@/components/Navbar";
 import Container from "@/components/Container";
@@ -16,6 +17,10 @@ export default async function HomePage({ params }: Props) {
 
   if (!tournament) notFound();
 
+  const num = Number(tournament.number);
+  const prev = tournaments.find((t) => Number(t.number) === num - 1);
+  const next = tournaments.find((t) => Number(t.number) === num + 1);
+
   return (
     <div>
       <Navbar topScrollHeight={70} />
@@ -25,13 +30,53 @@ export default async function HomePage({ params }: Props) {
         style={{ backgroundImage: `url(${tournament.image})` }}
       >
         <div className={styles.bannerContent}>
-          <span className={styles.bannerNumber}>Турнир #{tournament.number}</span>
+          <span className={styles.bannerNumber}>
+            Турнир #{tournament.number}
+          </span>
           <h1 className={styles.bannerTitle}>{tournament.title}</h1>
           <div className={styles.bannerMeta}>
             <span>{tournament.date}</span>
             <span>{tournament.address}</span>
           </div>
         </div>
+
+        <nav className={styles.bannerNav}>
+          <div className={styles.bannerNavSide}>
+            {prev && (
+              <Link
+                href={`/tournaments/${prev.id}`}
+                className={styles.bannerNavLink}
+              >
+                <span className={styles.bannerNavArrow}>←</span>
+                <span className={styles.bannerNavLabel}>
+                  <span className={styles.bannerNavHint}>Предыдущий</span>
+                  <span>
+                    #{prev.number} {prev.title}
+                  </span>
+                </span>
+              </Link>
+            )}
+          </div>
+
+          <div
+            className={styles.bannerNavSide + " " + styles.bannerNavSideRight}
+          >
+            {next && (
+              <Link
+                href={`/tournaments/${next.id}`}
+                className={styles.bannerNavLink}
+              >
+                <span className={styles.bannerNavLabel}>
+                  <span className={styles.bannerNavHint}>Следующий</span>
+                  <span>
+                    #{next.number} {next.title}
+                  </span>
+                </span>
+                <span className={styles.bannerNavArrow}>→</span>
+              </Link>
+            )}
+          </div>
+        </nav>
       </div>
 
       <main className={styles.main}>
@@ -77,7 +122,9 @@ export default async function HomePage({ params }: Props) {
               <h2 className="subtitle">Победители</h2>
               <ol className={styles.winners}>
                 {tournament.winners.map((name, i) => (
-                  <li key={i} className={styles.winnersItem}>{name}</li>
+                  <li key={i} className={styles.winnersItem}>
+                    {name}
+                  </li>
                 ))}
               </ol>
             </section>
@@ -92,7 +139,9 @@ export default async function HomePage({ params }: Props) {
                     <h3 className={styles.teamName}>{team.name}</h3>
                     <ul className={styles.participants}>
                       {team.participants.map((p, i) => (
-                        <li key={i} className={styles.participant}>{p}</li>
+                        <li key={i} className={styles.participant}>
+                          {p}
+                        </li>
                       ))}
                     </ul>
                   </div>
