@@ -2,7 +2,7 @@
   {
     "number": "14",
     "title": "Товарищеский турнир",
-    "image": "/tournament-14.webp",
+    "image": "/tournament-14_.webp",
     "date": "23 апрель 2023",
     "address": "Online",
     "links": {
@@ -45,8 +45,8 @@
   },
   {
     "number": "13",
-    "title": "Благотворительный онлайн-турнир №2",
-    "image": "/tournament-13.webp",
+    "title": "Благотворительный турнир №2",
+    "image": "/tournament-13.png",
     "date": "11 декабря 2022",
     "address": "Online",
     "links": {
@@ -88,8 +88,8 @@
   },
   {
     "number": "12",
-    "title": "Благотворительный онлайн-турнир №1",
-    "image": "/tournament-12.webp",
+    "title": "Благотворительный турнир №1",
+    "image": "/tournament-12.jpg",
     "date": "27 августа 2022",
     "address": "Online",
     "links": {
@@ -133,7 +133,7 @@
   {
     "number": "11",
     "title": "Турнир Double Elimination",
-    "image": "/tournament-11.webp",
+    "image": "/tournament-11.png",
     "date": "10 апреля 2021",
     "address": "Кибер Арена VERSUS, г. Таганрог, Гоголевский 2-1",
     "links": {
@@ -185,7 +185,7 @@
   {
     "number": "8",
     "title": "РТК 5х5",
-    "image": "/tournament-8.webp",
+    "image": "/tournament-8_.jpg",
     "date": "25 июля 2020",
     "address": "Online",
     "links": {},
@@ -200,7 +200,7 @@
   {
     "number": "7",
     "title": "Онлайн турнир 1 x 1",
-    "image": "/tournament-7.webp",
+    "image": "/tournament-7.png",
     "date": "4 июля 2020",
     "address": "Online",
     "links": {},
@@ -213,7 +213,7 @@
   {
     "number": "6",
     "title": "Онлайн турнир 1 x 1",
-    "image": "/tournament-6.webp",
+    "image": "/tournament-6_.webp",
     "date": "26 апреля 2020",
     "address": "Online",
     "links": {}
@@ -379,7 +379,7 @@
   },
   {
     "number": "3",
-    "title": "Рандомный турнир с личным зачетом",
+    "title": "Турнир с личным зачетом",
     "image": "/tournament-3.webp",
     "date": "11 января 2020",
     "address": "Аудитория Inostudio ИКТИБ ЮФУ, г. Таганрог, Некрасовский пер., 42",

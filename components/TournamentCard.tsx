@@ -14,8 +14,7 @@ export default function TournamentCard({
         <Image
           src={tournament.image}
           alt={tournament.title}
-          width={156}
-          height={144}
+          fill
           className={styles.image}
         />
       </div>
