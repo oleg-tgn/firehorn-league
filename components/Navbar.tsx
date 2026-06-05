@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaVk, FaYoutube, FaInstagram, FaDiscord } from "react-icons/fa";
 import Container from "./Container";
 import Flex from "./Flex";
@@ -27,13 +27,25 @@ const socials = [
   },
 ];
 
-export default function Navbar() {
+type Props = {
+  topScrollFull?: boolean;
+  topScrollHeight?: number;
+};
+
+export default function Navbar({
+  topScrollFull = false,
+  topScrollHeight = 200,
+}: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const onScroll = () =>
-      setScrolled(window.scrollY > window.innerHeight * 0.7);
+    const onScroll = () => {
+      const scrollHeight = topScrollFull
+        ? window.innerHeight * 0.7
+        : topScrollHeight;
+      setScrolled(window.scrollY > scrollHeight);
+    };
     onScroll();
     requestAnimationFrame(() => setReady(true));
     window.addEventListener("scroll", onScroll);

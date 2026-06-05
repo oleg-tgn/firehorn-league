@@ -1,0 +1,72 @@
+import { notFound } from "next/navigation";
+
+import Navbar from "@/components/Navbar";
+import Container from "@/components/Container";
+
+import tournaments from "@/data/tournaments.json";
+import styles from "./page.module.css";
+
+type Props = {
+  params: Promise<{ id: string }>;
+};
+
+export default async function HomePage({ params }: Props) {
+  const { id } = await params;
+  const tournament = tournaments.find((t) => t.id === id);
+
+  if (!tournament) notFound();
+
+  return (
+    <div>
+      <Navbar topScrollHeight={70} />
+
+      <div className={styles.banner}>
+        <h1 className={styles.bannerTitle}>
+          #{tournament.number} {tournament.title}
+        </h1>
+        <div>{tournament.date}</div>
+        <div>{tournament.address}</div>
+      </div>
+
+      <main className={styles.main}>
+        <Container maxWidth={900}>
+          {(tournament.links.youtubeIframe ||
+            tournament.links.youtubeIframe2) && (
+            <section className={styles.section}>
+              <h2 className="subtitle">Трансляция</h2>
+              <div className={styles.videos}>
+                {tournament.links.youtubeIframe && (
+                  <div className={styles.videoWrapper}>
+                    <iframe
+                      src={tournament.links.youtubeIframe}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                )}
+                {tournament.links.youtubeIframe2 && (
+                  <div className={styles.videoWrapper}>
+                    <iframe
+                      src={tournament.links.youtubeIframe2}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {tournament.links.tableIframe && (
+            <section className={styles.section}>
+              <h2 className="subtitle">Турнирная таблица</h2>
+              <div className={styles.tableWrapper}>
+                <iframe src={tournament.links.tableIframe} allowFullScreen />
+              </div>
+            </section>
+          )}
+        </Container>
+      </main>
+    </div>
+  );
+}

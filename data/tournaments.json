@@ -1,5 +1,6 @@
 [
   {
+    "id": "14",
     "number": "14",
     "title": "Товарищеский турнир",
     "image": "/tournament-14_.webp",
@@ -44,6 +45,7 @@
     ]
   },
   {
+    "id": "13",
     "number": "13",
     "title": "Благотворительный турнир №2",
     "image": "/tournament-13.png",
@@ -87,6 +89,7 @@
     ]
   },
   {
+    "id": "12",
     "number": "12",
     "title": "Благотворительный турнир №1",
     "image": "/tournament-12.jpg",
@@ -131,6 +134,7 @@
     ]
   },
   {
+    "id": "11",
     "number": "11",
     "title": "Турнир Double Elimination",
     "image": "/tournament-11.png",
@@ -150,13 +154,13 @@
     ]
   },
   {
+    "id": "10",
     "number": "10",
     "title": "Random Team Cup",
     "image": "/tournament-10.webp",
     "date": "13 декабря 2020",
     "address": "Cyber Arena, Ростов-на-Дону, ул. Жданова 2/7, ТЦ \"Левенцовский\"",
     "links": {
-      "tableIframe": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSczulGidFIlg57Tq3_mY872Vqxtn9m6JIx4Homdp1Imr9R9OJb4K8_wOoOkAXm2H9kAcUAlYd5uaQq/pubhtml?gid=2049245090&single=true&widget=true&headers=false",
       "photo": "https://vk.com/album-186885826_277924269"
     },
     "winners": [
@@ -166,6 +170,7 @@
     ]
   },
   {
+    "id": "9",
     "number": "9",
     "title": "Командный лан-турнир",
     "image": "/tournament-9.webp",
@@ -183,6 +188,7 @@
     ]
   },
   {
+    "id": "8",
     "number": "8",
     "title": "РТК 5х5",
     "image": "/tournament-8_.jpg",
@@ -198,6 +204,7 @@
     ]
   },
   {
+    "id": "7",
     "number": "7",
     "title": "Онлайн турнир 1 x 1",
     "image": "/tournament-7.png",
@@ -211,6 +218,7 @@
     ]
   },
   {
+    "id": "6",
     "number": "6",
     "title": "Онлайн турнир 1 x 1",
     "image": "/tournament-6_.webp",
@@ -219,6 +227,7 @@
     "links": {}
   },
   {
+    "id": "5",
     "number": "5",
     "title": "Онлайн турнир",
     "image": "/tournament-5.webp",
@@ -344,6 +353,7 @@
     ]
   },
   {
+    "id": "4",
     "number": "4",
     "title": "Микс турнир",
     "image": "/tournament-4.webp",
@@ -378,6 +388,7 @@
     ]
   },
   {
+    "id": "3",
     "number": "3",
     "title": "Турнир с личным зачетом",
     "image": "/tournament-3.webp",
@@ -409,6 +420,7 @@
     ]
   },
   {
+    "id": "2",
     "number": "2",
     "title": "Lan турнир Мармелад",
     "image": "/tournament-2.webp",
@@ -429,6 +441,7 @@
     ]
   },
   {
+    "id": "1",
     "number": "1",
     "title": "Lan турнир Cyber Club",
     "image": "/tournament-1.webp",

@@ -12,6 +12,7 @@ export type Team = {
 };
 
 export type Tournament = {
+  id: string;
   number: string;
   title: string;
   image: string;

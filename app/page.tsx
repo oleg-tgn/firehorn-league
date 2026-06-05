@@ -9,7 +9,7 @@ import styles from "./page.module.css";
 export default function HomePage() {
   return (
     <div className={styles.page}>
-      <Navbar />
+      <Navbar topScrollFull />
       <VideoHero />
       <main className={styles.main}>
         <Container maxWidth={1600}>

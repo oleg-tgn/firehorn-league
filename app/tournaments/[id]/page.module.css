@@ -1,0 +1,55 @@
+.banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background-color: darkred;
+}
+
+.bannerTitle {
+  color: #fff;
+  font-size: 36px;
+}
+
+.main {
+  padding: 48px 0;
+}
+
+.section {
+  margin-bottom: 48px;
+}
+
+.videos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.videoWrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+}
+
+.videoWrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+.tableWrapper {
+  width: 100%;
+  height: 600px;
+}
+
+.tableWrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
