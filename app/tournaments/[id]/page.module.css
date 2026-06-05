@@ -1,15 +1,62 @@
 .banner {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 200px;
-  background-color: darkred;
+  height: 45vh;
+  min-height: 320px;
+  background-color: #1a0a0a;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.bannerNumber {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .bannerTitle {
   color: #fff;
-  font-size: 36px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.bannerMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4px;
+}
+
+.bannerMeta span + span::before {
+  content: "·";
+  margin-right: 16px;
 }
 
 .main {

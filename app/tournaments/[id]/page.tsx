@@ -20,12 +20,18 @@ export default async function HomePage({ params }: Props) {
     <div>
       <Navbar topScrollHeight={70} />
 
-      <div className={styles.banner}>
-        <h1 className={styles.bannerTitle}>
-          #{tournament.number} {tournament.title}
-        </h1>
-        <div>{tournament.date}</div>
-        <div>{tournament.address}</div>
+      <div
+        className={styles.banner}
+        style={{ backgroundImage: `url(${tournament.image})` }}
+      >
+        <div className={styles.bannerContent}>
+          <span className={styles.bannerNumber}>Турнир #{tournament.number}</span>
+          <h1 className={styles.bannerTitle}>{tournament.title}</h1>
+          <div className={styles.bannerMeta}>
+            <span>{tournament.date}</span>
+            <span>{tournament.address}</span>
+          </div>
+        </div>
       </div>
 
       <main className={styles.main}>
