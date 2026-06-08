@@ -7,6 +7,12 @@ import Container from "@/components/Container";
 import tournaments from "@/data/tournaments.json";
 import styles from "./page.module.css";
 
+export function generateStaticParams() {
+  return tournaments.map((tournament) => ({ id: tournament.id }));
+}
+
+export const dynamicParams = false;
+
 type Props = {
   params: Promise<{ id: string }>;
 };
