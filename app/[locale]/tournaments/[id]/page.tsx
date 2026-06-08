@@ -4,8 +4,11 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Container from "@/components/Container";
 
+import { getTranslations } from "next-intl/server";
+
 import tournaments from "@/data/tournaments.json";
 import styles from "./page.module.css";
+import { AppLocale } from "@/data/types";
 
 export function generateStaticParams() {
   return tournaments.map((tournament) => ({ id: tournament.id }));
@@ -14,11 +17,14 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 type Props = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; locale: string }>;
 };
 
 export default async function HomePage({ params }: Props) {
-  const { id } = await params;
+  const { id, locale: rawLocale } = await params;
+  const locale = rawLocale as AppLocale;
+  const t = await getTranslations("tournament");
+
   const tournament = tournaments.find((t) => t.id === id);
 
   if (!tournament) notFound();
@@ -39,10 +45,10 @@ export default async function HomePage({ params }: Props) {
           <span className={styles.bannerNumber}>
             Турнир #{tournament.number}
           </span>
-          <h1 className={styles.bannerTitle}>{tournament.title}</h1>
+          <h1 className={styles.bannerTitle}>{tournament.title[locale]}</h1>
           <div className={styles.bannerMeta}>
             <span>{tournament.date}</span>
-            <span>{tournament.address}</span>
+            <span>{tournament.address[locale]}</span>
           </div>
         </div>
 
@@ -55,9 +61,9 @@ export default async function HomePage({ params }: Props) {
               >
                 <span className={styles.bannerNavArrow}>←</span>
                 <span className={styles.bannerNavLabel}>
-                  <span className={styles.bannerNavHint}>Предыдущий</span>
+                  <span className={styles.bannerNavHint}>{t("prev")}</span>
                   <span>
-                    #{prev.number} {prev.title}
+                    #{prev.number} {prev.title[locale]}
                   </span>
                 </span>
               </Link>
@@ -73,9 +79,9 @@ export default async function HomePage({ params }: Props) {
                 className={styles.bannerNavLink}
               >
                 <span className={styles.bannerNavLabel}>
-                  <span className={styles.bannerNavHint}>Следующий</span>
+                  <span className={styles.bannerNavHint}>{t("next")}</span>
                   <span>
-                    #{next.number} {next.title}
+                    #{next.number} {next.title[locale]}
                   </span>
                 </span>
                 <span className={styles.bannerNavArrow}>→</span>
@@ -90,7 +96,7 @@ export default async function HomePage({ params }: Props) {
           {(tournament.links.youtubeIframe ||
             tournament.links.youtubeIframe2) && (
             <section className={styles.section}>
-              <h2 className="subtitle">Трансляция</h2>
+              <h2 className="subtitle">{t("broadcast")}</h2>
               <div className={styles.videos}>
                 {tournament.links.youtubeIframe && (
                   <div className={styles.videoWrapper}>
@@ -116,16 +122,22 @@ export default async function HomePage({ params }: Props) {
 
           {tournament.links.tableIframe && (
             <section className={styles.section}>
-              <h2 className="subtitle">Турнирная таблица</h2>
+              <h2 className="subtitle">{t("bracket")}</h2>
               <div className={styles.tableWrapper}>
-                <iframe src={tournament.links.tableIframe} allowFullScreen />
+                <iframe
+                  src={`https://challonge.com/${locale}/${tournament.links.tableIframe}/module`}
+                  allowFullScreen
+                  width="100%"
+                  height="300"
+                  allowTransparency={true}
+                />
               </div>
             </section>
           )}
 
           {"winners" in tournament && tournament.winners && (
             <section className={styles.section}>
-              <h2 className="subtitle">Победители</h2>
+              <h2 className="subtitle">{t("winners")}</h2>
               <ol className={styles.winners}>
                 {tournament.winners.map((name, i) => (
                   <li key={i} className={styles.winnersItem}>
@@ -138,7 +150,7 @@ export default async function HomePage({ params }: Props) {
 
           {"teams" in tournament && tournament.teams && (
             <section className={styles.section}>
-              <h2 className="subtitle">Составы команд</h2>
+              <h2 className="subtitle">{t("teams")}</h2>
               <div className={styles.teams}>
                 {tournament.teams.map((team) => (
                   <div key={team.name} className={styles.team}>

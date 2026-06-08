@@ -1,3 +1,10 @@
+export type AppLocale = "ru" | "en";
+
+export type LocalizedString = {
+  ru: string;
+  en: string;
+};
+
 export type TournamentLinks = {
   youtubeIframe?: string;
   youtubeIframe2?: string;
@@ -14,10 +21,10 @@ export type Team = {
 export type Tournament = {
   id: string;
   number: string;
-  title: string;
+  title: LocalizedString;
   image: string;
   date: string;
-  address: string;
+  address: LocalizedString;
   links: TournamentLinks;
   teams?: Team[];
   winners?: string[];

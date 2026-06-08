@@ -2,13 +2,19 @@
   {
     "id": "14",
     "number": "14",
-    "title": "Товарищеский турнир",
+    "title": {
+      "ru": "Товарищеский турнир",
+      "en": "Friendly Tournament"
+    },
     "image": "/tournament-14_.webp",
     "date": "23 апрель 2023",
-    "address": "Online",
+    "address": {
+      "ru": "Онлайн",
+      "en": "Online"
+    },
     "links": {
       "youtubeIframe": "https://www.youtube.com/embed/NJzK1aq-_Hg",
-      "tableIframe": "https://challonge.com/ru/6sju0n70/module"
+      "tableIframe": "6sju0n70"
     },
     "teams": [
       {
@@ -47,13 +53,19 @@
   {
     "id": "13",
     "number": "13",
-    "title": "Благотворительный турнир №2",
+    "title": {
+      "ru": "Благотворительный турнир №2",
+      "en": "Charity Tournament #2"
+    },
     "image": "/tournament-13.png",
     "date": "11 декабря 2022",
-    "address": "Online",
+    "address": {
+      "ru": "Онлайн",
+      "en": "Online"
+    },
     "links": {
       "youtubeIframe": "https://www.youtube.com/embed/9r_uauOORA8",
-      "tableIframe": "https://challonge.com/ru/fwvr19w9/module"
+      "tableIframe": "fwvr19w9"
     },
     "teams": [
       {
@@ -91,13 +103,19 @@
   {
     "id": "12",
     "number": "12",
-    "title": "Благотворительный турнир №1",
+    "title": {
+      "ru": "Благотворительный турнир №1",
+      "en": "Charity Tournament #1"
+    },
     "image": "/tournament-12.jpg",
     "date": "27 августа 2022",
-    "address": "Online",
+    "address": {
+      "ru": "Онлайн",
+      "en": "Online"
+    },
     "links": {
       "youtubeIframe": "https://www.youtube.com/embed/wN8gsn5TbLU",
-      "tableIframe": "https://challonge.com/ru/uod1gjgo/module"
+      "tableIframe": "uod1gjgo"
     },
     "teams": [
       {
@@ -136,13 +154,19 @@
   {
     "id": "11",
     "number": "11",
-    "title": "Турнир Double Elimination",
+    "title": {
+      "ru": "Турнир Double Elimination",
+      "en": "Double Elimination Tournament"
+    },
     "image": "/tournament-11.png",
     "date": "10 апреля 2021",
-    "address": "Кибер Арена VERSUS, г. Таганрог, Гоголевский 2-1",
+    "address": {
+      "ru": "Кибер Арена VERSUS, г. Таганрог, Гоголевский 2-1",
+      "en": "Cyber Arena VERSUS, Taganrog, Gogоlevsky 2-1"
+    },
     "links": {
       "youtubeIframe": "https://www.youtube.com/embed/6f__wvoPTxU",
-      "tableIframe": "https://challonge.com/ru/akg47co5/module",
+      "tableIframe": "akg47co5",
       "photo": "https://vk.com/album-186885826_280488151"
     },
     "winners": [
@@ -156,10 +180,16 @@
   {
     "id": "10",
     "number": "10",
-    "title": "Random Team Cup",
+    "title": {
+      "ru": "Random Team Cup",
+      "en": "Random Team Cup"
+    },
     "image": "/tournament-10.webp",
     "date": "13 декабря 2020",
-    "address": "Cyber Arena, Ростов-на-Дону, ул. Жданова 2/7, ТЦ \"Левенцовский\"",
+    "address": {
+      "ru": "Cyber Arena, Ростов-на-Дону, ул. Жданова 2/7, ТЦ \"Левенцовский\"",
+      "en": "Cyber Arena, Rostov-on-Don, Zhdanova st. 2/7, TC \"Leventsovsky\""
+    },
     "links": {
       "photo": "https://vk.com/album-186885826_277924269"
     },
@@ -172,10 +202,16 @@
   {
     "id": "9",
     "number": "9",
-    "title": "Командный лан-турнир",
+    "title": {
+      "ru": "Командный лан-турнир",
+      "en": "Team LAN Tournament"
+    },
     "image": "/tournament-9.webp",
     "date": "20 сентября 2020",
-    "address": "Legion CyberArena, г. Таганрог, Чехова ул. 322/2",
+    "address": {
+      "ru": "Legion CyberArena, г. Таганрог, Чехова ул. 322/2",
+      "en": "Legion CyberArena, Taganrog, Chekhov st. 322/2"
+    },
     "links": {
       "photo": "https://vk.com/album-186885826_277626335"
     },
@@ -190,10 +226,16 @@
   {
     "id": "8",
     "number": "8",
-    "title": "РТК 5х5",
+    "title": {
+      "ru": "РТК 5х5",
+      "en": "RTK 5x5"
+    },
     "image": "/tournament-8_.jpg",
     "date": "25 июля 2020",
-    "address": "Online",
+    "address": {
+      "ru": "Онлайн",
+      "en": "Online"
+    },
     "links": {},
     "winners": [
       "Даниил \"OpaNix\" Чащев",
@@ -206,10 +248,16 @@
   {
     "id": "7",
     "number": "7",
-    "title": "Онлайн турнир 1 x 1",
+    "title": {
+      "ru": "Онлайн турнир 1 x 1",
+      "en": "Online Tournament 1 x 1"
+    },
     "image": "/tournament-7.png",
     "date": "4 июля 2020",
-    "address": "Online",
+    "address": {
+      "ru": "Онлайн",
+      "en": "Online"
+    },
     "links": {},
     "winners": [
       "1. Олег \"RainbowSea\" Каркачев",
@@ -220,19 +268,31 @@
   {
     "id": "6",
     "number": "6",
-    "title": "Онлайн турнир 1 x 1",
+    "title": {
+      "ru": "Онлайн турнир 1 x 1",
+      "en": "Online Tournament 1 x 1"
+    },
     "image": "/tournament-6_.webp",
     "date": "26 апреля 2020",
-    "address": "Online",
+    "address": {
+      "ru": "Онлайн",
+      "en": "Online"
+    },
     "links": {}
   },
   {
     "id": "5",
     "number": "5",
-    "title": "Онлайн турнир",
+    "title": {
+      "ru": "Онлайн турнир",
+      "en": "Online Tournament"
+    },
     "image": "/tournament-5.webp",
     "date": "29 февраля 2020",
-    "address": "Online",
+    "address": {
+      "ru": "Онлайн",
+      "en": "Online"
+    },
     "links": {
       "video": "https://vk.com/firehorn?z=video-186885826_456239046%2Fb247c1fb4662de5729%2Fpl_wall_-186885826"
     },
@@ -355,10 +415,16 @@
   {
     "id": "4",
     "number": "4",
-    "title": "Микс турнир",
+    "title": {
+      "ru": "Микс турнир",
+      "en": "Mix Tournament"
+    },
     "image": "/tournament-4.webp",
     "date": "26 января 2020",
-    "address": "Кибер-Арена, г. Ростов-на-Дону, Оренбургский пер., 2Б",
+    "address": {
+      "ru": "Кибер-Арена, г. Ростов-на-Дону, Оренбургский пер., 2Б",
+      "en": "Cyber Arena, Rostov-on-Don, Orenburgsky lane, 2B"
+    },
     "links": {
       "youtubeIframe": "https://www.youtube.com/embed/agXoBOBYsIk",
       "youtubeIframe2": "https://www.youtube.com/embed/izmZb0AKYHM",
@@ -390,10 +456,16 @@
   {
     "id": "3",
     "number": "3",
-    "title": "Турнир с личным зачетом",
+    "title": {
+      "ru": "Турнир с личным зачетом",
+      "en": "Individual Tournament"
+    },
     "image": "/tournament-3.webp",
     "date": "11 января 2020",
-    "address": "Аудитория Inostudio ИКТИБ ЮФУ, г. Таганрог, Некрасовский пер., 42",
+    "address": {
+      "ru": "Аудитория Inostudio ИКТИБ ЮФУ, г. Таганрог, Некрасовский пер., 42",
+      "en": "Inostudio Auditorium ICTIB SFU, Taganrog, Nekrasovsky lane, 42"
+    },
     "links": {
       "photo": "https://photos.app.goo.gl/iSkqa82DMrgv47mH7"
     },
@@ -422,13 +494,19 @@
   {
     "id": "2",
     "number": "2",
-    "title": "Lan турнир Мармелад",
+    "title": {
+      "ru": "Lan турнир Мармелад",
+      "en": "LAN Tournament Marmalade"
+    },
     "image": "/tournament-2.webp",
     "date": "30 октября 2019",
-    "address": "Cyber Club, г. Таганрог, Петровская 29/2",
+    "address": {
+      "ru": "Cyber Club, г. Таганрог, Петровская 29/2",
+      "en": "Cyber Club, Taganrog, Petrovskaya 29/2"
+    },
     "links": {
       "youtubeIframe": "https://www.youtube.com/embed/1EfGagfDBRQ",
-      "tableIframe": "https://challonge.com/ru/rjvj5bhv/module",
+      "tableIframe": "rjvj5bhv",
       "photo": "https://photos.app.goo.gl/Qxe6uuqGNiuJQJ1t5"
     },
     "winners": [
@@ -443,13 +521,19 @@
   {
     "id": "1",
     "number": "1",
-    "title": "Lan турнир Cyber Club",
+    "title": {
+      "ru": "Lan турнир Cyber Club",
+      "en": "LAN Tournament Cyber Club"
+    },
     "image": "/tournament-1.webp",
     "date": "5 октября 2019",
-    "address": "Cyber Club, г. Таганрог, Петровская 29/2",
+    "address": {
+      "ru": "Cyber Club, г. Таганрог, Петровская 29/2",
+      "en": "Cyber Club, Taganrog, Petrovskaya 29/2"
+    },
     "links": {
       "youtubeIframe": "https://www.youtube.com/embed/hgYET0rbMxo",
-      "tableIframe": "https://challonge.com/ru/1wuf76fr/module",
+      "tableIframe": "1wuf76fr",
       "photo": "https://photos.app.goo.gl/Qmz9tMiBoDDthCfm7"
     },
     "winners": [

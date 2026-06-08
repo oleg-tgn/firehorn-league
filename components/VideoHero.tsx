@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { FaPlay, FaPause } from "react-icons/fa";
 import styles from "./VideoHero.module.css";
+import { useTranslations } from "next-intl";
 
 export default function VideoHero() {
+  const t = useTranslations("home");
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -46,11 +49,10 @@ export default function VideoHero() {
       <div className={styles.overlay}>
         <div className={styles.description}>
           <p className={styles.text}>
-            Сообщество игроков League of Legends Таганрога и области.
-            <br />3 года турниров, совместных просмотров чемпионатов и просто
-            душевных встреч.
+            {t("heroTitle")}
+            <br />
+            {t("heroDescription")}
           </p>
-          <p className={styles.text}>Присоединяйся!</p>
         </div>
       </div>
       <progress className={styles.progress} max={100} value={progress} />

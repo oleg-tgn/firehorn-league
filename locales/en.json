@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "home": "Home"
+  },
+  "home": {
+    "tournaments": "Past Tournaments",
+    "heroTitle": "A League of Legends community founded in Taganrog.",
+    "heroDescription": "Tournaments, championship watch parties, and friendly gatherings."
+  },
+  "tournament": {
+    "number": "Tournament #",
+    "broadcast": "Stream",
+    "bracket": "Bracket",
+    "winners": "Winners",
+    "teams": "Team Rosters",
+    "prev": "Previous",
+    "next": "Next"
+  }
+}
