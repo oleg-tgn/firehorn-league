@@ -15,5 +15,8 @@
     "teams": "Team Rosters",
     "prev": "Previous",
     "next": "Next"
+  },
+  "footer": {
+    "title": "Join us on social media"
   }
 }

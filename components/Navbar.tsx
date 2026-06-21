@@ -3,29 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FaVk, FaYoutube, FaInstagram, FaDiscord } from "react-icons/fa";
 import Container from "./Container";
 import Flex from "./Flex";
+import { socials } from "@/data/socials";
 import styles from "./Navbar.module.css";
-
-const socials = [
-  { href: "https://vk.com/firehorn", icon: FaVk, label: "VK" },
-  {
-    href: "https://www.youtube.com/@firehornleague679",
-    icon: FaYoutube,
-    label: "YouTube",
-  },
-  {
-    href: "https://www.instagram.com/firehornleague/",
-    icon: FaInstagram,
-    label: "Instagram",
-  },
-  {
-    href: "https://discord.com/invite/TaNjrHm",
-    icon: FaDiscord,
-    label: "Discord",
-  },
-];
 
 type Props = {
   topScrollFull?: boolean;
