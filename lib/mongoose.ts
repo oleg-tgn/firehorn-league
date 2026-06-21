@@ -27,6 +27,11 @@ export async function connectDB(): Promise<typeof mongoose> {
       dbName: "firehorn",
     });
   }
-  cached.conn = await cached.promise;
+  try {
+    cached.conn = await cached.promise;
+  } catch (err) {
+    cached.promise = null; // reset so the next call retries instead of
+    throw err; // re-throwing the same cached failure forever
+  }
   return cached.conn;
 }
