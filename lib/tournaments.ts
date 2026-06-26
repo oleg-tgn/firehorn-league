@@ -1,10 +1,12 @@
 import { connectDB } from "./mongoose";
 import { TournamentModel, type Tournament } from "@/models/Tournament";
+import slugify from "slugify";
 
 // A plain, fully-serializable tournament safe to pass from Server to Client
 // Components (ObjectId -> string, Date -> ISO string).
 export type TournamentDTO = Omit<Tournament, "date"> & {
   _id: string;
+  slug: string;
   date?: string;
   createdAt?: string;
   updatedAt?: string;
@@ -24,7 +26,7 @@ export async function getAllTournaments(): Promise<TournamentDTO[]> {
 
 // Public lookup by tournament number (the value used in the URL).
 export async function getTournamentByNumber(
-  number: number
+  number: number,
 ): Promise<TournamentDTO | null> {
   await connectDB();
   const doc = await TournamentModel.findOne({ number }).lean();
@@ -34,10 +36,18 @@ export async function getTournamentByNumber(
 // Admin lookup by Mongo _id (stable, used to load a tournament into the edit
 // form).
 export async function getTournamentById(
-  id: string
+  id: string,
 ): Promise<TournamentDTO | null> {
   await connectDB();
   const doc = await TournamentModel.findById(id).lean();
+  return doc ? serialize(doc) : null;
+}
+
+export async function getTournamentBySlug(
+  slug: string,
+): Promise<TournamentDTO | null> {
+  await connectDB();
+  const doc = await TournamentModel.findOne({ slug }).lean();
   return doc ? serialize(doc) : null;
 }
 
@@ -48,16 +58,37 @@ export async function getTournamentById(
 export type TournamentInput = Tournament;
 
 export async function createTournament(
-  data: TournamentInput
+  data: TournamentInput,
 ): Promise<TournamentDTO> {
   await connectDB();
-  const doc = await TournamentModel.create(data);
+
+  const sourceTitle = data.title?.en || data.title?.ru || "tournament";
+
+  // Меняем const на let, чтобы переменную можно было перезаписать
+  let generatedSlug = slugify(sourceTitle, {
+    lower: true,
+    strict: true,
+    locale: "vi",
+  });
+
+  // Теперь эта проверка и перезапись отработают без ошибок TS
+  const exists = await TournamentModel.findOne({ slug: generatedSlug });
+  if (exists) {
+    generatedSlug = `${generatedSlug}-${Date.now().toString().slice(-4)}`;
+  }
+
+  const finalData = {
+    ...data,
+    slug: generatedSlug,
+  };
+
+  const doc = await TournamentModel.create(finalData);
   return serialize(doc.toObject());
 }
 
 export async function updateTournament(
   id: string,
-  data: Partial<TournamentInput>
+  data: Partial<TournamentInput>,
 ): Promise<TournamentDTO | null> {
   await connectDB();
   const doc = await TournamentModel.findByIdAndUpdate(id, data, {

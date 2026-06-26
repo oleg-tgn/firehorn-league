@@ -1,4 +1,10 @@
-import { Schema, model, models, type Model, type InferSchemaType } from "mongoose";
+import {
+  Schema,
+  model,
+  models,
+  type Model,
+  type InferSchemaType,
+} from "mongoose";
 
 // Reusable bilingual string { ru, en }. Stored as a subdocument without its
 // own _id.
@@ -7,7 +13,7 @@ const LocalizedSchema = new Schema(
     ru: { type: String, default: "" },
     en: { type: String, default: "" },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // One player inside a team roster.
@@ -15,9 +21,8 @@ const PlayerSchema = new Schema(
   {
     name: { type: String, required: true }, // real name
     nick: { type: String, default: "" },
-    photo: { type: String, default: "" }, // Cloudinary public_id, filled later
   },
-  { _id: false }
+  { _id: false },
 );
 
 // A team competing in the tournament.
@@ -27,7 +32,7 @@ const TeamSchema = new Schema(
     place: { type: Number }, // 1 = champion, 2, 3... (optional)
     players: { type: [PlayerSchema], default: [] },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // A YouTube video (match recording, recap, etc.).
@@ -36,7 +41,7 @@ const VideoSchema = new Schema(
     title: { type: String, default: "" },
     youtubeUrl: { type: String, required: true },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // A gallery photo hosted on Cloudinary.
@@ -45,7 +50,7 @@ const PhotoSchema = new Schema(
     publicId: { type: String, required: true }, // Cloudinary public_id
     caption: { type: String, default: "" },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const SponsorSchema = new Schema(
@@ -54,7 +59,7 @@ const SponsorSchema = new Schema(
     logo: { type: String, default: "" }, // Cloudinary public_id
     url: { type: String, default: "" },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // Tournament bracket / format details.
@@ -65,7 +70,7 @@ const BracketSchema = new Schema(
     notes: { type: String, default: "" },
     challongeId: { type: String, default: "" }, // Challonge embed id
   },
-  { _id: false }
+  { _id: false },
 );
 
 const VenueSchema = new Schema(
@@ -74,7 +79,7 @@ const VenueSchema = new Schema(
     address: { type: LocalizedSchema, default: () => ({}) },
     mapsUrl: { type: String, default: "" },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // Banner images (Cloudinary public_ids), separate for desktop and mobile.
@@ -83,11 +88,18 @@ const BannerSchema = new Schema(
     desktop: { type: String, default: "" },
     mobile: { type: String, default: "" },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const TournamentSchema = new Schema(
   {
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
     number: { type: Number, required: true, unique: true }, // also used in URL
     title: { type: LocalizedSchema, required: true },
     date: { type: Date }, // stored as ISO, formatted on the front-end
@@ -104,7 +116,7 @@ const TournamentSchema = new Schema(
     photos: { type: [PhotoSchema], default: [] },
     sponsors: { type: [SponsorSchema], default: [] },
   },
-  { timestamps: true } // adds createdAt / updatedAt
+  { timestamps: true }, // adds createdAt / updatedAt
 );
 
 export type Tournament = InferSchemaType<typeof TournamentSchema>;
