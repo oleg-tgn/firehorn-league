@@ -16,7 +16,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.88) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
 }
 
 .bannerContent {
@@ -132,7 +136,9 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   padding: 6px 16px;
   border-radius: 20px;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
 
 .bannerNavHome:hover {
@@ -141,11 +147,29 @@
 }
 
 .main {
-  padding: 48px 0;
+  padding: 48px 24px;
+}
+
+.layout {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: 860px;
 }
 
 .section {
   margin-bottom: 48px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
 }
 
 .videos {
@@ -204,9 +228,15 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
-.winnersItem:nth-child(1) { border-left: 4px solid #f5c518; }
-.winnersItem:nth-child(2) { border-left: 4px solid #a8a9ad; }
-.winnersItem:nth-child(3) { border-left: 4px solid #cd7f32; }
+.winnersItem:nth-child(1) {
+  border-left: 4px solid #f5c518;
+}
+.winnersItem:nth-child(2) {
+  border-left: 4px solid #a8a9ad;
+}
+.winnersItem:nth-child(3) {
+  border-left: 4px solid #cd7f32;
+}
 
 .teams {
   display: grid;

@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 
 import Navbar from "@/components/Navbar";
-import Container from "@/components/Container";
+import TournamentSidebar from "@/components/TournamentSidebar";
+import type { SidebarSection } from "@/components/TournamentSidebar";
 
 import { getTranslations } from "next-intl/server";
 
@@ -32,6 +33,16 @@ export default async function HomePage({ params }: Props) {
   const num = Number(tournament.number);
   const prev = tournaments.find((t) => Number(t.number) === num - 1);
   const next = tournaments.find((t) => Number(t.number) === num + 1);
+
+  const sidebarSections: SidebarSection[] = [];
+  if (tournament.links.youtubeIframe || tournament.links.youtubeIframe2)
+    sidebarSections.push({ id: "broadcast", label: t("broadcast") });
+  if (tournament.links.tableIframe)
+    sidebarSections.push({ id: "bracket", label: t("bracket") });
+  if ("winners" in tournament && tournament.winners)
+    sidebarSections.push({ id: "winners", label: t("winners") });
+  if ("teams" in tournament && tournament.teams)
+    sidebarSections.push({ id: "teams", label: t("teams") });
 
   return (
     <div>
@@ -92,82 +103,85 @@ export default async function HomePage({ params }: Props) {
       </div>
 
       <main className={styles.main}>
-        <Container maxWidth={900}>
-          {(tournament.links.youtubeIframe ||
-            tournament.links.youtubeIframe2) && (
-            <section className={styles.section}>
-              <h2 className="subtitle">{t("broadcast")}</h2>
-              <div className={styles.videos}>
-                {tournament.links.youtubeIframe && (
-                  <div className={styles.videoWrapper}>
-                    <iframe
-                      src={tournament.links.youtubeIframe}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                )}
-                {tournament.links.youtubeIframe2 && (
-                  <div className={styles.videoWrapper}>
-                    <iframe
-                      src={tournament.links.youtubeIframe2}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                )}
-              </div>
-            </section>
-          )}
+        <div className={styles.layout}>
+          <TournamentSidebar sections={sidebarSections} />
+          <div className={styles.content}>
+            {(tournament.links.youtubeIframe ||
+              tournament.links.youtubeIframe2) && (
+              <section id="broadcast" className={styles.section}>
+                <h2 className="subtitle">{t("broadcast")}</h2>
+                <div className={styles.videos}>
+                  {tournament.links.youtubeIframe && (
+                    <div className={styles.videoWrapper}>
+                      <iframe
+                        src={tournament.links.youtubeIframe}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  )}
+                  {tournament.links.youtubeIframe2 && (
+                    <div className={styles.videoWrapper}>
+                      <iframe
+                        src={tournament.links.youtubeIframe2}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
 
-          {tournament.links.tableIframe && (
-            <section className={styles.section}>
-              <h2 className="subtitle">{t("bracket")}</h2>
-              <div className={styles.tableWrapper}>
-                <iframe
-                  src={`https://challonge.com/${locale}/${tournament.links.tableIframe}/module`}
-                  allowFullScreen
-                  width="100%"
-                  height="300"
-                  allowTransparency={true}
-                />
-              </div>
-            </section>
-          )}
+            {tournament.links.tableIframe && (
+              <section id="bracket" className={styles.section}>
+                <h2 className="subtitle">{t("bracket")}</h2>
+                <div className={styles.tableWrapper}>
+                  <iframe
+                    src={`https://challonge.com/${locale}/${tournament.links.tableIframe}/module`}
+                    allowFullScreen
+                    width="100%"
+                    height="300"
+                    allowTransparency={true}
+                  />
+                </div>
+              </section>
+            )}
 
-          {"winners" in tournament && tournament.winners && (
-            <section className={styles.section}>
-              <h2 className="subtitle">{t("winners")}</h2>
-              <ol className={styles.winners}>
-                {tournament.winners.map((name, i) => (
-                  <li key={i} className={styles.winnersItem}>
-                    {name}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+            {"winners" in tournament && tournament.winners && (
+              <section id="winners" className={styles.section}>
+                <h2 className="subtitle">{t("winners")}</h2>
+                <ol className={styles.winners}>
+                  {tournament.winners.map((name, i) => (
+                    <li key={i} className={styles.winnersItem}>
+                      {name}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
-          {"teams" in tournament && tournament.teams && (
-            <section className={styles.section}>
-              <h2 className="subtitle">{t("teams")}</h2>
-              <div className={styles.teams}>
-                {tournament.teams.map((team) => (
-                  <div key={team.name} className={styles.team}>
-                    <h3 className={styles.teamName}>{team.name}</h3>
-                    <ul className={styles.participants}>
-                      {team.participants.map((p, i) => (
-                        <li key={i} className={styles.participant}>
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-        </Container>
+            {"teams" in tournament && tournament.teams && (
+              <section id="teams" className={styles.section}>
+                <h2 className="subtitle">{t("teams")}</h2>
+                <div className={styles.teams}>
+                  {tournament.teams.map((team) => (
+                    <div key={team.name} className={styles.team}>
+                      <h3 className={styles.teamName}>{team.name}</h3>
+                      <ul className={styles.participants}>
+                        {team.participants.map((p, i) => (
+                          <li key={i} className={styles.participant}>
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
       </main>
     </div>
   );
