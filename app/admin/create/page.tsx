@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import * as z from "zod";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -21,32 +20,43 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-
-// Схема валидации (номер как строка для упрощения)
-const tournamentSchema = z.object({
-  number: z.string().min(1, "Tournament number is required."),
-  title: z.object({
-    ru: z.string().min(3, "Russian title must be at least 3 characters."),
-    en: z.string().optional(),
-  }),
-});
-
-type TournamentFormValues = z.infer<typeof tournamentSchema>;
+import { Separator } from "@/components/ui/separator";
+import { tournamentSchema, TournamentFormValues } from "./schema";
 
 export default function CreateTournamentPage() {
   const form = useForm<TournamentFormValues>({
     resolver: zodResolver(tournamentSchema),
     defaultValues: {
-      number: "",
-      title: {
-        ru: "",
-        en: "",
+      number: NaN,
+      title: { ru: "", en: "" },
+      date: "",
+      venue: {
+        name: { ru: "", en: "" },
+        address: { ru: "", en: "" },
+        mapsUrl: "",
       },
+      bracket: {
+        format: "",
+        finalScore: "",
+        notes: "",
+        challongeId: "",
+      },
+      winners: "",
     },
   });
 
-  function onSubmit(data: TournamentFormValues) {
-    console.log(data);
+  async function onSubmit(data: TournamentFormValues) {
+    const res = await fetch("/api/tournaments", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      console.error("Failed to create tournament:", json);
+    } else {
+      console.log("Created tournament:", json.id);
+    }
   }
 
   return (
@@ -55,7 +65,7 @@ export default function CreateTournamentPage() {
         <CardHeader>
           <CardTitle>Create Tournament</CardTitle>
           <CardDescription>
-            Fill in the required fields to initialize a new league tournament.
+            Fill in the fields to initialize a new league tournament.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -64,24 +74,69 @@ export default function CreateTournamentPage() {
             onSubmit={form.handleSubmit(onSubmit)}
           >
             <FieldGroup>
-              {/* Поле: Номер турнира */}
+              {/* ── Basic Info ─────────────────────────────────────────── */}
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Basic Info
+              </h3>
+
               <Controller
                 name="number"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="tournament-number">
-                      Tournament Number
-                    </FieldLabel>
+                    <FieldLabel htmlFor="f-number">Number</FieldLabel>
+                    <Input
+                      id="f-number"
+                      type="number"
+                      min={1}
+                      name={field.name}
+                      ref={field.ref}
+                      value={isNaN(field.value) ? "" : field.value}
+                      onChange={(e) => field.onChange(e.target.valueAsNumber)}
+                      onBlur={field.onBlur}
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="title.ru"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-title-ru">Title (RU)</FieldLabel>
                     <Input
                       {...field}
-                      id="tournament-number"
+                      id="f-title-ru"
                       aria-invalid={fieldState.invalid}
-                      placeholder="e.g. 1"
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="title.en"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-title-en">Title (EN)</FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-title-en"
+                      aria-invalid={fieldState.invalid}
                       autoComplete="off"
                     />
                     <FieldDescription>
-                      The sequential identifier for the tournament.
+                      Used to auto-generate the URL slug.
                     </FieldDescription>
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -90,20 +145,44 @@ export default function CreateTournamentPage() {
                 )}
               />
 
-              {/* Поле: Название (RU) */}
               <Controller
-                name="title.ru"
+                name="date"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="tournament-title-ru">
-                      Title (RU)
+                    <FieldLabel htmlFor="f-date">Date</FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-date"
+                      type="date"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Separator />
+
+              {/* ── Venue ──────────────────────────────────────────────── */}
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Venue
+              </h3>
+
+              <Controller
+                name="venue.name.ru"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-venue-name-ru">
+                      Venue Name (RU)
                     </FieldLabel>
                     <Input
                       {...field}
-                      id="tournament-title-ru"
+                      id="f-venue-name-ru"
                       aria-invalid={fieldState.invalid}
-                      placeholder="Например: Осенний Сплит"
                       autoComplete="off"
                     />
                     {fieldState.invalid && (
@@ -113,24 +192,203 @@ export default function CreateTournamentPage() {
                 )}
               />
 
-              {/* Поле: Название (EN) */}
               <Controller
-                name="title.en"
+                name="venue.name.en"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="tournament-title-en">
-                      Title (EN){" "}
+                    <FieldLabel htmlFor="f-venue-name-en">
+                      Venue Name (EN)
                     </FieldLabel>
                     <Input
                       {...field}
-                      id="tournament-title-en"
+                      id="f-venue-name-en"
                       aria-invalid={fieldState.invalid}
-                      placeholder="e.g. Autumn Split"
                       autoComplete="off"
                     />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="venue.address.ru"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-venue-addr-ru">
+                      Address (RU)
+                    </FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-venue-addr-ru"
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="venue.address.en"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-venue-addr-en">
+                      Address (EN)
+                    </FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-venue-addr-en"
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="venue.mapsUrl"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-venue-maps">Maps URL</FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-venue-maps"
+                      type="url"
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Separator />
+
+              {/* ── Bracket ────────────────────────────────────────────── */}
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Bracket
+              </h3>
+
+              <Controller
+                name="bracket.format"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-bracket-format">Format</FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-bracket-format"
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="bracket.finalScore"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-bracket-score">
+                      Final Score
+                    </FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-bracket-score"
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="bracket.challongeId"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-bracket-challonge">
+                      Challonge ID
+                    </FieldLabel>
+                    <Input
+                      {...field}
+                      id="f-bracket-challonge"
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="bracket.notes"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-bracket-notes">Notes</FieldLabel>
+                    <textarea
+                      {...field}
+                      id="f-bracket-notes"
+                      rows={3}
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                      className="w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-sm transition-colors outline-none resize-y placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+
+              <Separator />
+
+              {/* ── Winners ────────────────────────────────────────────── */}
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Winners
+              </h3>
+
+              <Controller
+                name="winners"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="f-winners">
+                      Winners / Podium
+                    </FieldLabel>
+                    <textarea
+                      {...field}
+                      id="f-winners"
+                      rows={4}
+                      aria-invalid={fieldState.invalid}
+                      autoComplete="off"
+                      className="w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-sm transition-colors outline-none resize-y placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30"
+                    />
                     <FieldDescription>
-                      Used to automatically generate the URL slug.
+                      One winner per line. Saved as an ordered list.
                     </FieldDescription>
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
