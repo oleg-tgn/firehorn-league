@@ -22,3 +22,21 @@ export const tournamentSchema = z.object({
 });
 
 export type TournamentFormValues = z.infer<typeof tournamentSchema>;
+
+export const emptyTournamentValues: TournamentFormValues = {
+  number: NaN,
+  title: { ru: "", en: "" },
+  date: "",
+  venue: {
+    name: { ru: "", en: "" },
+    address: { ru: "", en: "" },
+    mapsUrl: "",
+  },
+  bracket: {
+    format: "",
+    finalScore: "",
+    notes: "",
+    challongeId: "",
+  },
+  individualStandings: "",
+};
