@@ -1,4 +1,4 @@
-import { connectDB } from "./mongoose";
+import { connectDB } from "@/lib/mongoose";
 import { TournamentModel, type Tournament } from "@/models/Tournament";
 
 // A plain, fully-serializable tournament safe to pass from Server to Client

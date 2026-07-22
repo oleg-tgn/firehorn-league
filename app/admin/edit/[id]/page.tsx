@@ -1,15 +1,11 @@
-"use client";
+import { notFound } from "next/navigation";
 
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-
-import { tournamentsApi } from "@/features/tournaments/api";
 import {
-  TournamentForm,
-  TournamentSubmitResult,
-} from "@/features/tournaments/tournament-form";
-import { TournamentFormValues } from "@/features/tournaments/schema";
-import type { TournamentDTO } from "@/lib/tournaments";
+  getTournamentById,
+  type TournamentDTO,
+} from "@/features/tournaments/queries";
+import type { TournamentFormValues } from "@/features/tournaments/schema";
+import { EditTournamentForm } from "./edit-tournament-form";
 
 function toFormValues(tournament: TournamentDTO): TournamentFormValues {
   return {
@@ -44,72 +40,19 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
   };
 }
 
-export default function EditTournamentPage() {
-  const { id } = useParams<{ id: string }>();
-  const router = useRouter();
+export default async function EditTournamentPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const tournament = await getTournamentById(id);
 
-  const [defaultValues, setDefaultValues] =
-    useState<TournamentFormValues | null>(null);
-  const [notFound, setNotFound] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function load() {
-      const result = await tournamentsApi.getById(id);
-      if (cancelled) return;
-
-      if (!result.ok) {
-        setNotFound(true);
-        return;
-      }
-
-      setDefaultValues(toFormValues(result.tournament));
-    }
-
-    load();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
-
-  async function onSubmit(
-    data: TournamentFormValues,
-  ): Promise<TournamentSubmitResult> {
-    const result = await tournamentsApi.update(id, data);
-    if (result.ok) {
-      router.push("/admin");
-      router.refresh();
-    }
-    return result;
-  }
-
-  if (notFound) {
-    return (
-      <div className="container max-w-xl mx-auto py-10 text-center text-muted-foreground">
-        Tournament not found.
-      </div>
-    );
-  }
-
-  if (!defaultValues) {
-    return (
-      <div className="container max-w-xl mx-auto py-10 text-center text-muted-foreground">
-        Loading...
-      </div>
-    );
-  }
+  if (!tournament) notFound();
 
   return (
     <div className="container max-w-xl mx-auto py-10">
-      <TournamentForm
-        title="Edit Tournament"
-        description="Update the details for this tournament."
-        defaultValues={defaultValues}
-        onSubmit={onSubmit}
-        submitLabel="Save Changes"
-      />
+      <EditTournamentForm id={id} defaultValues={toFormValues(tournament)} />
     </div>
   );
 }

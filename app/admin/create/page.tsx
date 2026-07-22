@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-import { tournamentsApi } from "@/features/tournaments/api";
+import { createTournament } from "@/features/tournaments/actions";
 import {
   TournamentForm,
   TournamentSubmitResult,
@@ -18,7 +18,7 @@ export default function CreateTournamentPage() {
   async function onSubmit(
     data: TournamentFormValues,
   ): Promise<TournamentSubmitResult> {
-    const result = await tournamentsApi.create(data);
+    const result = await createTournament(data);
     if (result.ok) {
       router.push("/admin");
       router.refresh();

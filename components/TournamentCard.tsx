@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { TournamentDTO } from "@/lib/tournaments";
+import type { TournamentDTO } from "@/features/tournaments/queries";
 import { formatTournamentDate } from "@/lib/utils";
 import styles from "./Tournament.module.css";
 

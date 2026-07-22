@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
-import { getAllTournaments } from "@/lib/tournaments";
+import { getAllTournaments } from "@/features/tournaments/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +39,10 @@ export default async function AdminPage() {
               </tr>
             ) : (
               tournaments.map((t) => (
-                <tr key={t._id} className="border-b border-border last:border-0">
+                <tr
+                  key={t._id}
+                  className="border-b border-border last:border-0"
+                >
                   <td className="px-4 py-2">{t.number}</td>
                   <td className="px-4 py-2">{t.title?.ru || t.title?.en}</td>
                   <td className="px-4 py-2">

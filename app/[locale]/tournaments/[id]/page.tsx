@@ -7,7 +7,10 @@ import type { SidebarSection } from "@/components/TournamentSidebar";
 
 import { getTranslations } from "next-intl/server";
 
-import { getAllTournaments, getTournamentBySlug } from "@/lib/tournaments";
+import {
+  getAllTournaments,
+  getTournamentBySlug,
+} from "@/features/tournaments/queries";
 import { formatTournamentDate } from "@/lib/utils";
 import styles from "./page.module.css";
 import { AppLocale } from "@/data/types";
@@ -38,7 +41,10 @@ export default async function TournamentPage({ params }: Props) {
     sidebarSections.push({ id: "broadcast", label: t("broadcast") });
   if (tournament.bracket?.challongeId)
     sidebarSections.push({ id: "bracket", label: t("bracket") });
-  if (tournament.format === "individual" && tournament.individualStandings.length > 0)
+  if (
+    tournament.format === "individual" &&
+    tournament.individualStandings.length > 0
+  )
     sidebarSections.push({ id: "winners", label: t("winners") });
   if (tournament.format === "team" && tournament.teams.length > 0)
     sidebarSections.push({ id: "teams", label: t("teams") });

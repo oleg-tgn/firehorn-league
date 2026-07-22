@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import VideoHero from "@/components/VideoHero";
 import TournamentCard from "@/components/TournamentCard";
 import Container from "@/components/Container";
-import { getAllTournaments } from "@/lib/tournaments";
+import { getAllTournaments } from "@/features/tournaments/queries";
 import { getTranslations } from "next-intl/server";
 import styles from "./page.module.css";
 
