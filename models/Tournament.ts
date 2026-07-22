@@ -35,6 +35,17 @@ const TeamSchema = new Schema(
   { _id: false },
 );
 
+// One entry in an individual-standings tournament (players were shuffled
+// into ad-hoc random teams to play, but placement is tracked per person).
+const IndividualStandingSchema = new Schema(
+  {
+    place: { type: Number, required: true },
+    name: { type: String, required: true },
+    nick: { type: String, default: "" },
+  },
+  { _id: false },
+);
+
 // A YouTube video (match recording, recap, etc.).
 const VideoSchema = new Schema(
   {
@@ -106,15 +117,27 @@ const TournamentSchema = new Schema(
     banner: { type: BannerSchema, default: () => ({}) },
     venue: { type: VenueSchema, default: () => ({}) },
 
-    // A tournament is either team-based (teams) or has a plain list of
-    // winners. Both are optional and independent.
+    // `format` decides which of the two below is populated:
+    // - "team": named teams with rosters (and, if known, each team's final
+    //   place). A tournament where only the champion team's roster survived
+    //   is still "team" format — it just has a single entry in `teams`.
+    // - "individual": players competed for their own placement (possibly
+    //   playing on random, ad-hoc teams). `individualStandings` is the
+    //   ranked list.
+    format: { type: String, enum: ["team", "individual"], required: true },
     teams: { type: [TeamSchema], default: [] },
-    winners: { type: [String], default: [] },
+    individualStandings: { type: [IndividualStandingSchema], default: [] },
 
     bracket: { type: BracketSchema, default: () => ({}) },
     videos: { type: [VideoSchema], default: [] },
+    // `photos` holds a hand-picked 6-12 highlight shots (Cloudinary) shown
+    // on the page. The full album (dozens/hundreds of photos) lives on
+    // VK/Google Photos and is only linked out via the two fields below.
     photos: { type: [PhotoSchema], default: [] },
     sponsors: { type: [SponsorSchema], default: [] },
+
+    vkPhotoUrl: { type: String, default: "" },
+    googlePhotoUrl: { type: String, default: "" },
   },
   { timestamps: true }, // adds createdAt / updatedAt
 );

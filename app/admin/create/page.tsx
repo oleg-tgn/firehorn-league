@@ -41,7 +41,7 @@ export default function CreateTournamentPage() {
         notes: "",
         challongeId: "",
       },
-      winners: "",
+      individualStandings: "",
     },
   });
 
@@ -366,22 +366,22 @@ export default function CreateTournamentPage() {
 
               <Separator />
 
-              {/* ── Winners ────────────────────────────────────────────── */}
+              {/* ── Individual standings ──────────────────────────────── */}
               <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-                Winners
+                Individual standings
               </h3>
 
               <Controller
-                name="winners"
+                name="individualStandings"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="f-winners">
-                      Winners / Podium
+                    <FieldLabel htmlFor="f-individual-standings">
+                      Individual standings / Podium
                     </FieldLabel>
                     <textarea
                       {...field}
-                      id="f-winners"
+                      id="f-individual-standings"
                       rows={4}
                       aria-invalid={fieldState.invalid}
                       autoComplete="off"

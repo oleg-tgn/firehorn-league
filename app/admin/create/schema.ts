@@ -18,7 +18,7 @@ export const tournamentSchema = z.object({
     notes: z.string().optional(),
     challongeId: z.string(),
   }),
-  winners: z.string().optional(),
+  individualStandings: z.string().optional(),
 });
 
 export type TournamentFormValues = z.infer<typeof tournamentSchema>;

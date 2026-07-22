@@ -16,12 +16,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { number, title, date, venue, bracket, winners } = parsed.data;
+    const { number, title, date, venue, bracket, individualStandings } =
+      parsed.data;
 
     const slug = slugify(title.en, { lower: true, strict: true });
 
-    const winnersArray = winners
-      ? winners
+    const individualStandingsArray = individualStandings
+      ? individualStandings
           .split("\n")
           .map((w) => w.trim())
           .filter(Boolean)
@@ -36,7 +37,7 @@ export async function POST(req: NextRequest) {
       date: date ? new Date(date) : undefined,
       venue,
       bracket,
-      winners: winnersArray,
+      individualStandings: individualStandingsArray,
     });
 
     return NextResponse.json({ ok: true, id: tournament._id }, { status: 201 });
