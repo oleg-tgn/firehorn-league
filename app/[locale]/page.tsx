@@ -2,13 +2,13 @@ import Navbar from "@/components/Navbar";
 import VideoHero from "@/components/VideoHero";
 import TournamentCard from "@/components/TournamentCard";
 import Container from "@/components/Container";
-import { Tournament } from "@/data/types";
-import tournaments from "@/data/tournaments.json";
-import { useTranslations } from "next-intl";
+import { getAllTournaments } from "@/lib/tournaments";
+import { getTranslations } from "next-intl/server";
 import styles from "./page.module.css";
 
-export default function HomePage() {
-  const t = useTranslations("home");
+export default async function HomePage() {
+  const t = await getTranslations("home");
+  const tournaments = await getAllTournaments();
 
   return (
     <div className={styles.page}>
@@ -18,8 +18,8 @@ export default function HomePage() {
         <Container maxWidth={1600}>
           <h2 className={styles.title}>{t("tournaments")}</h2>
           <div className={styles.list}>
-            {(tournaments as Tournament[]).map((tournament) => (
-              <TournamentCard key={tournament.id} tournament={tournament} />
+            {tournaments.map((tournament) => (
+              <TournamentCard key={tournament._id} tournament={tournament} />
             ))}
           </div>
         </Container>

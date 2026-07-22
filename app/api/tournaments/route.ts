@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import slugify from "slugify";
 import { connectDB } from "@/lib/mongoose";
 import { TournamentModel } from "@/models/Tournament";
@@ -39,6 +40,9 @@ export async function POST(req: NextRequest) {
       bracket,
       individualStandings: individualStandingsArray,
     });
+
+    revalidatePath("/[locale]", "page");
+    revalidatePath("/[locale]/tournaments/[id]", "page");
 
     return NextResponse.json({ ok: true, id: tournament._id }, { status: 201 });
   } catch (err: unknown) {

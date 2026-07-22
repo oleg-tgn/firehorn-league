@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Tournament } from "@/data/types";
+import type { TournamentDTO } from "@/lib/tournaments";
+import { formatTournamentDate } from "@/lib/utils";
 import styles from "./Tournament.module.css";
 
 import { getLocale } from "next-intl/server";
@@ -9,19 +10,23 @@ import { AppLocale } from "@/data/types";
 export default async function TournamentCard({
   tournament,
 }: {
-  tournament: Tournament;
+  tournament: TournamentDTO;
 }) {
   const locale = (await getLocale()) as AppLocale;
 
+  const dateLabel = formatTournamentDate(tournament.date, locale);
+
   return (
-    <Link href={`/tournaments/${tournament.number}`} className={styles.card}>
+    <Link href={`/tournaments/${tournament.slug}`} className={styles.card}>
       <div className={styles.imageWrapper}>
-        <Image
-          src={tournament.image}
-          alt={tournament.title[locale]}
-          fill
-          className={styles.image}
-        />
+        {tournament.banner?.desktop && (
+          <Image
+            src={tournament.banner.desktop}
+            alt={tournament.title[locale]}
+            fill
+            className={styles.image}
+          />
+        )}
       </div>
       <div className={styles.content}>
         <h3 className={styles.title}>
@@ -29,9 +34,9 @@ export default async function TournamentCard({
           {tournament.title[locale]}
         </h3>
         <p className={styles.meta}>
-          {tournament.date}
+          {dateLabel}
           <br />
-          {tournament.address[locale]}
+          {tournament.venue?.address?.[locale]}
         </p>
       </div>
     </Link>
