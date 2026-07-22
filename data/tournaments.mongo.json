@@ -25,7 +25,7 @@
     "format": "team",
     "teams": [
       {
-        "name": "",
+        "name": "Team Venum",
         "place": 1,
         "players": [
           {
@@ -50,26 +50,101 @@
           },
           {
             "name": "Ангелина Архипенко",
-            "nick": "pepchik78"
+            "nick": "Tsuner"
           },
           {
             "name": "Егор Титов",
-            "nick": "Tsuner"
+            "nick": "pepchik78"
           }
         ]
+      },
+      {
+        "name": "PZDC",
+        "players": [
+          {
+            "name": "Бенджамин Диалло",
+            "nick": "Жопка Сэра Ёжика"
+          },
+          {
+            "name": "Дмитрий Белянский",
+            "nick": "dmb"
+          },
+          {
+            "name": "Максим Гущенко",
+            "nick": "Snegock1995"
+          },
+          {
+            "name": "Роман Жарников",
+            "nick": "гоксу"
+          },
+          {
+            "name": "Анна Лагода",
+            "nick": "StupidAshe"
+          }
+        ]
+      },
+      {
+        "name": "Ave Teemo",
+        "players": [
+          {
+            "name": "Андрей Сорокин",
+            "nick": "IREDI"
+          },
+          {
+            "name": "Кирилл Каракозов",
+            "nick": "25 в одной дырке"
+          },
+          {
+            "name": "Дима Дащинский",
+            "nick": "dimulien"
+          },
+          {
+            "name": "Лиза Ушенина",
+            "nick": "Дементрий"
+          },
+          {
+            "name": "Глеб Маныч",
+            "nick": "ikit claw"
+          },
+          {
+            "name": "Илья Грига",
+            "nick": "JustWay"
+          }
+        ],
+        "place": 2
+      },
+      {
+        "name": "DCP Team",
+        "players": []
       }
     ],
     "individualStandings": [],
     "bracket": {
-      "format": "",
-      "finalScore": "",
-      "notes": "",
+      "format": "Double elimination, финал Bo3",
+      "finalScore": "2:0",
+      "notes": "Финал: Team Venum — Ave Teemo (2:0). DCP Team снялся (выбыл без игр).",
       "challongeId": "1wuf76fr"
     },
     "videos": [
       {
         "title": "",
         "youtubeUrl": "https://www.youtube.com/embed/hgYET0rbMxo"
+      },
+      {
+        "title": "PZDC — Team Venum",
+        "youtubeUrl": "https://www.youtube.com/embed/UG1I1bn4Jto"
+      },
+      {
+        "title": "Team Venum — Ave Teemo",
+        "youtubeUrl": "https://www.youtube.com/embed/XNPyllyj9UA"
+      },
+      {
+        "title": "PZDC — Ave Teemo",
+        "youtubeUrl": "https://www.youtube.com/embed/yGPu_8RRHxg"
+      },
+      {
+        "title": "Team Venum — Ave Teemo (финал)",
+        "youtubeUrl": "https://www.youtube.com/embed/aKCIvdDad3U"
       }
     ],
     "photos": [],
@@ -103,7 +178,7 @@
     "format": "team",
     "teams": [
       {
-        "name": "",
+        "name": "x9",
         "place": 1,
         "players": [
           {
@@ -131,13 +206,208 @@
             "nick": "gopnik131"
           }
         ]
+      },
+      {
+        "name": "Easy Game Team",
+        "players": [
+          {
+            "name": "Александр Мирошниченко",
+            "nick": "SHON33"
+          },
+          {
+            "name": "Евгений Петров",
+            "nick": "Fatal1ty4k"
+          },
+          {
+            "name": "Виктор Кушнаренко",
+            "nick": "TORv1King"
+          },
+          {
+            "name": "Дарья Макаренко",
+            "nick": "iNSIDЕR"
+          },
+          {
+            "name": "Владислав Котенков",
+            "nick": "Senhelser"
+          },
+          {
+            "name": "Клим Шорохов",
+            "nick": "klimrus61"
+          },
+          {
+            "name": "Станислав Шатаев",
+            "nick": "EH0Т"
+          }
+        ]
+      },
+      {
+        "name": "Venum",
+        "players": [
+          {
+            "name": "Александр Бойко",
+            "nick": "Nekros1977"
+          },
+          {
+            "name": "Кристина Райгородецкая",
+            "nick": "Your Neko Chan"
+          },
+          {
+            "name": "Иван Сергеинко",
+            "nick": "Immortal legend"
+          },
+          {
+            "name": "Алексей Иванов",
+            "nick": "TРАл"
+          },
+          {
+            "name": "Степан Черный",
+            "nick": "Jasu"
+          }
+        ]
+      },
+      {
+        "name": "DonSTUcked on Chall",
+        "players": [
+          {
+            "name": "Артём Потуга",
+            "nick": "RIP Mordekaiser"
+          },
+          {
+            "name": "Герман Елфимов",
+            "nick": "Glakar"
+          },
+          {
+            "name": "Андрей Хуторенко",
+            "nick": "Maross"
+          },
+          {
+            "name": "Данил Петренко",
+            "nick": "Нromi"
+          },
+          {
+            "name": "Александр Клименко",
+            "nick": "Bean pod"
+          },
+          {
+            "name": "Никита Беседин",
+            "nick": "Demiurg"
+          }
+        ]
+      },
+      {
+        "name": "Hay Day",
+        "players": [
+          {
+            "name": "Андрей Вильк",
+            "nick": "Kors Mаys"
+          },
+          {
+            "name": "Вадим Климов",
+            "nick": "NeuDi"
+          },
+          {
+            "name": "Александр Подтынников",
+            "nick": "cyberVALETICH"
+          },
+          {
+            "name": "Павел Змага",
+            "nick": "Krianusj"
+          },
+          {
+            "name": "Сергей Левченко",
+            "nick": "SiriusDash"
+          }
+        ]
+      },
+      {
+        "name": "Sakamoto",
+        "players": [
+          {
+            "name": "Роман Ефремян",
+            "nick": "Jonee_Karel"
+          },
+          {
+            "name": "Денис Кононенко",
+            "nick": "MrDenDisel"
+          },
+          {
+            "name": "Александр Шевлюков",
+            "nick": "Pazetic_Ocean"
+          },
+          {
+            "name": "Александр Скакун",
+            "nick": "good88"
+          },
+          {
+            "name": "Владислав Коротков",
+            "nick": "General octopus"
+          }
+        ]
+      },
+      {
+        "name": "Team Special",
+        "players": [
+          {
+            "name": "Марк Логинов",
+            "nick": "GOVNOVOZ300IQ"
+          },
+          {
+            "name": "Кирилл Каракозов",
+            "nick": "SemonXagan"
+          },
+          {
+            "name": "Семён Ялов",
+            "nick": "Hirmu101"
+          },
+          {
+            "name": "Максим Морозов",
+            "nick": "ded335227"
+          },
+          {
+            "name": "Иван Ткаченко",
+            "nick": "1Setch"
+          },
+          {
+            "name": "Илья Глазырин",
+            "nick": "sewes"
+          }
+        ]
+      },
+      {
+        "name": "WsG",
+        "players": [
+          {
+            "name": "Анатолий Иваненко",
+            "nick": "w84stun"
+          },
+          {
+            "name": "Алёна Иваненко",
+            "nick": "w84crit"
+          },
+          {
+            "name": "Виталий Гордиенко",
+            "nick": "Berserk"
+          },
+          {
+            "name": "Александр Якуткин",
+            "nick": "sOvOwa"
+          },
+          {
+            "name": "Артем Курилкин",
+            "nick": "KonekY KeN"
+          },
+          {
+            "name": "Илья Грига",
+            "nick": "JustWay"
+          }
+        ]
       }
     ],
     "individualStandings": [],
     "bracket": {
-      "format": "",
+      "format": "Групповая стадия (8 команд) + плей-офф топ-4",
       "finalScore": "",
-      "notes": "",
+      "notes": "Плей-офф топ-4: x9, Easy Game Team, Venum, DonSTUcked on Chall.",
       "challongeId": "rjvj5bhv"
     },
     "videos": [
