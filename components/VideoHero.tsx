@@ -44,7 +44,7 @@ export default function VideoHero() {
         loop
         playsInline
       >
-        <source src="/top_moments_short.mp4" type="video/mp4" />
+        <source src="/top_moments_short.webm" type="video/mp4" />
       </video>
       <div className={styles.overlay}>
         <div className={styles.description}>
