@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { AdminBreadcrumb } from "../../components/admin-breadcrumb";
 import {
   getTournamentById,
   type TournamentDTO,
@@ -80,8 +81,12 @@ export default async function EditTournamentPage({
 
   if (!tournament) notFound();
 
+  const tournamentTitle =
+    tournament.title?.ru || tournament.title?.en || `#${tournament.number}`;
+
   return (
-    <div className="container max-w-4xl mx-auto py-10">
+    <div className="container max-w-2xl mx-auto py-10">
+      <AdminBreadcrumb current={tournamentTitle} />
       <EditTournamentForm id={id} defaultValues={toFormValues(tournament)} />
     </div>
   );

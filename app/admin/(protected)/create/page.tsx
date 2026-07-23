@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
+import { AdminBreadcrumb } from "../components/admin-breadcrumb";
 import { createTournament } from "@/features/tournaments/actions";
 import {
   TournamentForm,
@@ -27,7 +28,8 @@ export default function CreateTournamentPage() {
   }
 
   return (
-    <div className="container max-w-xl mx-auto py-10">
+    <div className="container max-w-2xl mx-auto py-10">
+      <AdminBreadcrumb current="Create Tournament" />
       <TournamentForm
         title="Create Tournament"
         description="Fill in the fields to initialize a new league tournament."
