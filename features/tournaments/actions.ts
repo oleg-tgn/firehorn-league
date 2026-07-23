@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import slugify from "slugify";
 import { connectDB } from "@/lib/mongoose";
+import { requireSession } from "@/lib/session";
 import { TournamentModel } from "@/models/Tournament";
 import { tournamentSchema, type TournamentFormValues } from "./schema";
 import type { TournamentSubmitResult } from "./tournament-form";
@@ -33,6 +34,12 @@ function revalidateTournamentPages() {
 export async function createTournament(
   input: TournamentFormValues,
 ): Promise<TournamentSubmitResult> {
+  try {
+    await requireSession();
+  } catch {
+    return { ok: false, error: "Unauthorized" };
+  }
+
   const parsed = tournamentSchema.safeParse(input);
   if (!parsed.success) {
     return {
@@ -79,6 +86,12 @@ export async function updateTournament(
   id: string,
   input: TournamentFormValues,
 ): Promise<TournamentSubmitResult> {
+  try {
+    await requireSession();
+  } catch {
+    return { ok: false, error: "Unauthorized" };
+  }
+
   const parsed = tournamentSchema.safeParse(input);
   if (!parsed.success) {
     return {
