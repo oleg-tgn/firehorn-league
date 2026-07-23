@@ -1,0 +1,118 @@
+"use client";
+
+import { Plus, Trash2 } from "lucide-react";
+import { Control, Controller, useFieldArray } from "react-hook-form";
+
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import type { TournamentFormValues } from "../schema";
+
+export function IndividualStandingFields({
+  control,
+}: {
+  control: Control<TournamentFormValues>;
+}) {
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "individualStandings",
+  });
+
+  return (
+    <div className="flex flex-col gap-3">
+      {fields.map((item, index) => (
+        <div key={item.id} className="flex items-end gap-2">
+          <Controller
+            name={`individualStandings.${index}.place`}
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid}
+                className="w-20 shrink-0"
+              >
+                <FieldLabel htmlFor={`f-standing-${index}-place`}>
+                  Place
+                </FieldLabel>
+                <Input
+                  id={`f-standing-${index}-place`}
+                  type="number"
+                  min={1}
+                  name={field.name}
+                  ref={field.ref}
+                  value={isNaN(field.value) ? "" : field.value}
+                  onChange={(e) => field.onChange(e.target.valueAsNumber)}
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+          <Controller
+            name={`individualStandings.${index}.name`}
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="flex-1">
+                <FieldLabel htmlFor={`f-standing-${index}-name`}>
+                  Name
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id={`f-standing-${index}-name`}
+                  aria-invalid={fieldState.invalid}
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+          <Controller
+            name={`individualStandings.${index}.nick`}
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="flex-1">
+                <FieldLabel htmlFor={`f-standing-${index}-nick`}>
+                  Nickname
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id={`f-standing-${index}-nick`}
+                  aria-invalid={fieldState.invalid}
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="mb-0.5 shrink-0"
+            onClick={() => remove(index)}
+            aria-label="Remove standing"
+          >
+            <Trash2 />
+          </Button>
+        </div>
+      ))}
+
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="self-start"
+        onClick={() => append({ place: fields.length + 1, name: "", nick: "" })}
+      >
+        <Plus /> Add standing
+      </Button>
+    </div>
+  );
+}

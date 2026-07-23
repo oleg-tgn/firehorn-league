@@ -15,6 +15,11 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
       en: tournament.title?.en ?? "",
     },
     date: tournament.date ? tournament.date.slice(0, 10) : "",
+    format: tournament.format === "individual" ? "individual" : "team",
+    banner: {
+      desktop: tournament.banner?.desktop ?? "",
+      mobile: tournament.banner?.mobile ?? "",
+    },
     venue: {
       name: {
         ru: tournament.venue?.name?.ru ?? "",
@@ -32,11 +37,36 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
       notes: tournament.bracket?.notes ?? "",
       challongeId: tournament.bracket?.challongeId ?? "",
     },
-    individualStandings: (tournament.individualStandings ?? [])
-      .map((entry) =>
-        typeof entry === "string" ? entry : (entry.name ?? entry.nick ?? ""),
-      )
-      .join("\n"),
+    teams: (tournament.teams ?? []).map((team) => ({
+      name: team.name ?? "",
+      place: team.place ?? undefined,
+      players: (team.players ?? []).map((player) => ({
+        name: player.name ?? "",
+        nick: player.nick ?? "",
+      })),
+    })),
+    individualStandings: (tournament.individualStandings ?? []).map(
+      (entry) => ({
+        place: entry.place,
+        name: entry.name ?? "",
+        nick: entry.nick ?? "",
+      }),
+    ),
+    videos: (tournament.videos ?? []).map((video) => ({
+      title: video.title ?? "",
+      youtubeUrl: video.youtubeUrl ?? "",
+    })),
+    photos: (tournament.photos ?? []).map((photo) => ({
+      publicId: photo.publicId ?? "",
+      caption: photo.caption ?? "",
+    })),
+    sponsors: (tournament.sponsors ?? []).map((sponsor) => ({
+      name: sponsor.name ?? "",
+      logo: sponsor.logo ?? "",
+      url: sponsor.url ?? "",
+    })),
+    vkPhotoUrl: tournament.vkPhotoUrl ?? "",
+    googlePhotoUrl: tournament.googlePhotoUrl ?? "",
   };
 }
 
@@ -51,7 +81,7 @@ export default async function EditTournamentPage({
   if (!tournament) notFound();
 
   return (
-    <div className="container max-w-xl mx-auto py-10">
+    <div className="container max-w-4xl mx-auto py-10">
       <EditTournamentForm id={id} defaultValues={toFormValues(tournament)} />
     </div>
   );

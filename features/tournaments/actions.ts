@@ -17,15 +17,6 @@ function isDuplicateKeyError(err: unknown): boolean {
   );
 }
 
-function toIndividualStandingsArray(individualStandings?: string): string[] {
-  return individualStandings
-    ? individualStandings
-        .split("\n")
-        .map((w) => w.trim())
-        .filter(Boolean)
-    : [];
-}
-
 function revalidateTournamentPages() {
   revalidatePath("/[locale]", "page");
   revalidatePath("/[locale]/tournaments/[id]", "page");
@@ -48,8 +39,22 @@ export async function createTournament(
     };
   }
 
-  const { number, title, date, venue, bracket, individualStandings } =
-    parsed.data;
+  const {
+    number,
+    title,
+    date,
+    format,
+    banner,
+    venue,
+    bracket,
+    teams,
+    individualStandings,
+    videos,
+    photos,
+    sponsors,
+    vkPhotoUrl,
+    googlePhotoUrl,
+  } = parsed.data;
   const slug = slugify(title.en, { lower: true, strict: true });
 
   try {
@@ -60,9 +65,17 @@ export async function createTournament(
       number,
       title,
       date: date ? new Date(date) : undefined,
+      format,
+      banner,
       venue,
       bracket,
-      individualStandings: toIndividualStandingsArray(individualStandings),
+      teams,
+      individualStandings,
+      videos,
+      photos,
+      sponsors,
+      vkPhotoUrl,
+      googlePhotoUrl,
     });
 
     revalidateTournamentPages();
@@ -100,8 +113,23 @@ export async function updateTournament(
     };
   }
 
-  const { number, title, date, venue, bracket, individualStandings } =
-    parsed.data;
+  const {
+    number,
+    title,
+    date,
+    format,
+    banner,
+    venue,
+    bracket,
+    teams,
+    individualStandings,
+    videos,
+    photos,
+    sponsors,
+    vkPhotoUrl,
+    googlePhotoUrl,
+  } = parsed.data;
+  const slug = slugify(title.en, { lower: true, strict: true });
 
   try {
     await connectDB();
@@ -109,12 +137,21 @@ export async function updateTournament(
     const tournament = await TournamentModel.findByIdAndUpdate(
       id,
       {
+        slug,
         number,
         title,
         date: date ? new Date(date) : undefined,
+        format,
+        banner,
         venue,
         bracket,
-        individualStandings: toIndividualStandingsArray(individualStandings),
+        teams,
+        individualStandings,
+        videos,
+        photos,
+        sponsors,
+        vkPhotoUrl,
+        googlePhotoUrl,
       },
       { new: true, runValidators: true },
     );
