@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import type { ReactNode } from "react";
 
 import Header from "@/components/Header";
 import SidebarSections from "@/components/SidebarSections";
-import type { SidebarItem } from "@/components/Sidebar";
 
 import { getTranslations } from "next-intl/server";
 
@@ -11,12 +10,23 @@ import {
   getAllTournaments,
   getTournamentBySlug,
 } from "@/features/tournaments/queries";
-import { formatTournamentDate } from "@/lib/utils";
-import styles from "./page.module.css";
 import { AppLocale } from "@/data/types";
+import TournamentBanner from "./TournamentBanner";
+import StreamSection from "./StreamSection";
+import BracketSection from "./BracketSection";
+import IndividualStandingsSection from "./IndividualStandingsSection";
+import TeamsSection from "./TeamsSection";
+import PhotosSection from "./PhotosSection";
 
 type Props = {
   params: Promise<{ id: string; locale: string }>;
+};
+
+type Section = {
+  id: string;
+  label: string;
+  show: boolean;
+  content: ReactNode;
 };
 
 export default async function TournamentPage({ params }: Props) {
@@ -34,161 +44,81 @@ export default async function TournamentPage({ params }: Props) {
   const prev = all.find((tt) => tt.number === number - 1);
   const next = all.find((tt) => tt.number === number + 1);
 
-  const dateLabel = formatTournamentDate(tournament.date, locale);
-
-  const sidebarSections: SidebarItem[] = [];
-  if (tournament.videos.length > 0)
-    sidebarSections.push({ id: "broadcast", label: t("broadcast") });
-  if (tournament.bracket?.challongeId)
-    sidebarSections.push({ id: "bracket", label: t("bracket") });
-  if (
-    tournament.format === "individual" &&
-    tournament.individualStandings.length > 0
-  )
-    sidebarSections.push({ id: "winners", label: t("winners") });
-  if (tournament.format === "team" && tournament.teams.length > 0)
-    sidebarSections.push({ id: "teams", label: t("teams") });
+  const sections: Section[] = [
+    {
+      id: "stream",
+      label: t("stream"),
+      show: tournament.videos.length > 0,
+      content: <StreamSection videos={tournament.videos} />,
+    },
+    {
+      id: "bracket",
+      label: t("bracket"),
+      show: Boolean(tournament.bracket?.challongeId),
+      content: (
+        <BracketSection
+          challongeId={tournament.bracket?.challongeId ?? ""}
+          locale={locale}
+        />
+      ),
+    },
+    {
+      id: "individualStandings",
+      label: t("individualStandings"),
+      show:
+        tournament.format === "individual" &&
+        tournament.individualStandings.length > 0,
+      content: (
+        <IndividualStandingsSection
+          standings={tournament.individualStandings}
+        />
+      ),
+    },
+    {
+      id: "teams",
+      label: t("teams"),
+      show: tournament.format === "team" && tournament.teams.length > 0,
+      content: <TeamsSection teams={tournament.teams} />,
+    },
+    {
+      id: "photos",
+      label: t("photos"),
+      show: Boolean(tournament.vkPhotoUrl || tournament.googlePhotoUrl),
+      content: (
+        <PhotosSection
+          vkPhotoUrl={tournament.vkPhotoUrl ?? ""}
+          googlePhotoUrl={tournament.googlePhotoUrl ?? ""}
+        />
+      ),
+    },
+  ].filter((section) => section.show);
 
   return (
     <div>
       <Header animated={false} />
 
-      <div
-        className={styles.banner}
-        style={{
-          backgroundImage: tournament.banner?.desktop
-            ? `url(${tournament.banner.desktop})`
-            : undefined,
-        }}
-      >
-        <div className={styles.bannerContent}>
-          <span className={styles.bannerNumber}>
-            Турнир #{tournament.number}
-          </span>
-          <h1 className={styles.bannerTitle}>{tournament.title[locale]}</h1>
-          <div className={styles.bannerMeta}>
-            {dateLabel && <span>{dateLabel}</span>}
-            {tournament.venue?.address?.[locale] && (
-              <span>{tournament.venue.address[locale]}</span>
-            )}
-          </div>
-        </div>
+      <TournamentBanner
+        tournament={tournament}
+        locale={locale}
+        prev={prev}
+        next={next}
+      />
 
-        <nav className={styles.bannerNav}>
-          <div className={styles.bannerNavSide}>
-            {prev && (
-              <Link
-                href={`/tournaments/${prev.slug}`}
-                className={styles.bannerNavLink}
-              >
-                <span className={styles.bannerNavArrow}>←</span>
-                <span className={styles.bannerNavLabel}>
-                  <span className={styles.bannerNavHint}>{t("prev")}</span>
-                  <span>
-                    #{prev.number} {prev.title[locale]}
-                  </span>
-                </span>
-              </Link>
-            )}
-          </div>
-
-          <div
-            className={styles.bannerNavSide + " " + styles.bannerNavSideRight}
+      <main className="px-6 py-12">
+        <div className="mx-auto flex max-w-300 items-start gap-12">
+          <SidebarSections
+            items={sections}
+            contentClassName="flex min-w-0 max-w-215 flex-1 flex-col gap-12"
           >
-            {next && (
-              <Link
-                href={`/tournaments/${next.slug}`}
-                className={styles.bannerNavLink}
+            {sections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-24"
               >
-                <span className={styles.bannerNavLabel}>
-                  <span className={styles.bannerNavHint}>{t("next")}</span>
-                  <span>
-                    #{next.number} {next.title[locale]}
-                  </span>
-                </span>
-                <span className={styles.bannerNavArrow}>→</span>
-              </Link>
-            )}
-          </div>
-        </nav>
-      </div>
-
-      <main className={styles.main}>
-        <div className={styles.layout}>
-          <SidebarSections items={sidebarSections} contentClassName={styles.content}>
-            {tournament.videos.length > 0 && (
-              <section id="broadcast" className={styles.section}>
-                <h2 className="subtitle">{t("broadcast")}</h2>
-                <div className={styles.videos}>
-                  {tournament.videos.map((video, i) => (
-                    <div key={i} className={styles.videoWrapper}>
-                      <iframe
-                        src={video.youtubeUrl}
-                        title={video.title || undefined}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    </div>
-                  ))}
-                </div>
+                {section.content}
               </section>
-            )}
-
-            {tournament.bracket?.challongeId && (
-              <section id="bracket" className={styles.section}>
-                <h2 className="subtitle">{t("bracket")}</h2>
-                <div className={styles.tableWrapper}>
-                  <iframe
-                    src={`https://challonge.com/${locale}/${tournament.bracket.challongeId}/module`}
-                    allowFullScreen
-                    width="100%"
-                    height="300"
-                    allowTransparency={true}
-                  />
-                </div>
-              </section>
-            )}
-
-            {tournament.format === "individual" &&
-              tournament.individualStandings.length > 0 && (
-                <section id="winners" className={styles.section}>
-                  <h2 className="subtitle">{t("winners")}</h2>
-                  <ol className={styles.winners}>
-                    {[...tournament.individualStandings]
-                      .sort((a, b) => a.place - b.place)
-                      .map((standing) => (
-                        <li key={standing.place} className={styles.winnersItem}>
-                          {standing.name}
-                          {standing.nick ? ` (${standing.nick})` : ""}
-                        </li>
-                      ))}
-                  </ol>
-                </section>
-              )}
-
-            {tournament.format === "team" && tournament.teams.length > 0 && (
-              <section id="teams" className={styles.section}>
-                <h2 className="subtitle">{t("teams")}</h2>
-                <div className={styles.teams}>
-                  {tournament.teams.map((team) => (
-                    <div key={team.name} className={styles.team}>
-                      <h3 className={styles.teamName}>
-                        {team.name}
-                        {team.place ? ` — ${team.place}` : ""}
-                      </h3>
-                      <ul className={styles.participants}>
-                        {team.players.map((player, i) => (
-                          <li key={i} className={styles.participant}>
-                            {player.name}
-                            {player.nick ? ` (${player.nick})` : ""}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
+            ))}
           </SidebarSections>
         </div>
       </main>

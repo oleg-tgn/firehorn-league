@@ -9,10 +9,14 @@
   },
   "tournament": {
     "number": "Tournament #",
-    "broadcast": "Stream",
+    "stream": "Stream",
     "bracket": "Bracket",
-    "winners": "Winners",
-    "teams": "Team Rosters",
+    "individualStandings": "Individual rating",
+    "teams": "Teams",
+    "photos": "Photos",
+    "photosCaption": "Full photo album:",
+    "vkAlbum": "VK Album",
+    "googleAlbum": "Google Photos Album",
     "prev": "Previous",
     "next": "Next",
     "sidebarNav": "Section navigation"

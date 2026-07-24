@@ -9,10 +9,14 @@
   },
   "tournament": {
     "number": "Турнир #",
-    "broadcast": "Трансляция",
+    "stream": "Трансляция",
     "bracket": "Турнирная таблица",
-    "winners": "Победители",
-    "teams": "Составы команд",
+    "individualStandings": "Индивидуальный рейтинг",
+    "teams": "Команды",
+    "photos": "Фотографии",
+    "photosCaption": "Полный фотоальбом с турнира:",
+    "vkAlbum": "Альбом ВКонтакте",
+    "googleAlbum": "Альбом Google Photos",
     "prev": "Предыдущий",
     "next": "Следующий",
     "sidebarNav": "Навигация по разделам"
