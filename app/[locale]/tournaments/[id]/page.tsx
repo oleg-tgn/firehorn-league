@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
-import Navbar from "@/components/Navbar";
+import Header from "@/components/Header";
 import SidebarSections from "@/components/SidebarSections";
 import type { SidebarItem } from "@/components/Sidebar";
 
@@ -51,7 +51,7 @@ export default async function TournamentPage({ params }: Props) {
 
   return (
     <div>
-      <Navbar topScrollHeight={70} />
+      <Header animated={false} />
 
       <div
         className={styles.banner}

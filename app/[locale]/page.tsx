@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+import Header from "@/components/Header";
 import VideoHero from "@/components/VideoHero";
 import TournamentCard from "@/components/TournamentCard";
 import Container from "@/components/Container";
@@ -12,7 +12,7 @@ export default async function HomePage() {
 
   return (
     <div className={styles.page}>
-      <Navbar topScrollFull />
+      <Header topScrollFull />
       <VideoHero />
       <main className={styles.main}>
         <Container maxWidth={1600}>
