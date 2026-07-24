@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 
 import Navbar from "@/components/Navbar";
-import TournamentSidebar from "@/components/TournamentSidebar";
-import type { SidebarSection } from "@/components/TournamentSidebar";
+import SidebarSections from "@/components/SidebarSections";
+import type { SidebarItem } from "@/components/Sidebar";
 
 import { getTranslations } from "next-intl/server";
 
@@ -36,7 +36,7 @@ export default async function TournamentPage({ params }: Props) {
 
   const dateLabel = formatTournamentDate(tournament.date, locale);
 
-  const sidebarSections: SidebarSection[] = [];
+  const sidebarSections: SidebarItem[] = [];
   if (tournament.videos.length > 0)
     sidebarSections.push({ id: "broadcast", label: t("broadcast") });
   if (tournament.bracket?.challongeId)
@@ -115,8 +115,7 @@ export default async function TournamentPage({ params }: Props) {
 
       <main className={styles.main}>
         <div className={styles.layout}>
-          <TournamentSidebar sections={sidebarSections} />
-          <div className={styles.content}>
+          <SidebarSections items={sidebarSections} contentClassName={styles.content}>
             {tournament.videos.length > 0 && (
               <section id="broadcast" className={styles.section}>
                 <h2 className="subtitle">{t("broadcast")}</h2>
@@ -190,7 +189,7 @@ export default async function TournamentPage({ params }: Props) {
                 </div>
               </section>
             )}
-          </div>
+          </SidebarSections>
         </div>
       </main>
     </div>

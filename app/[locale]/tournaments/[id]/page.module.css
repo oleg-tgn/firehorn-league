@@ -166,6 +166,7 @@
 
 .section {
   margin-bottom: 48px;
+  scroll-margin-top: 96px; /* высота sticky-навбара + небольшой зазор */
 }
 
 .section:last-child {
