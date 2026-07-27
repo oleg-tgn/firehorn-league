@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SocialLinks from "./SocialLinks";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -61,8 +62,9 @@ export default function Header({
             )}
           />
         </Link>
-        <div className="flex h-16 items-center">
+        <div className="flex h-16 items-center gap-4">
           <SocialLinks size={26} color="light" />
+          <LanguageSwitcher />
         </div>
       </div>
     </header>
