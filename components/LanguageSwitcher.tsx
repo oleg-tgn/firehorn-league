@@ -34,7 +34,7 @@ export default function LanguageSwitcher() {
     >
       <SelectTrigger
         size="sm"
-        className="border-white/20 bg-transparent text-white hover:bg-white/10 data-[size=sm]:h-8"
+        className="border-white/20 bg-transparent text-white hover:bg-white/10 data-[size=sm]:h-8 dark:bg-transparent dark:hover:bg-white/10"
       >
         <SelectValue />
       </SelectTrigger>
