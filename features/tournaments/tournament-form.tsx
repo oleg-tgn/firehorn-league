@@ -27,6 +27,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { CloudinaryImageField } from "./fields/cloudinary-image-field";
 import { IndividualStandingFields } from "./fields/individual-standing-fields";
 import { PhotoFields } from "./fields/photo-fields";
 import { SponsorFields } from "./fields/sponsor-fields";
@@ -328,48 +329,26 @@ export function TournamentForm({
                   <Controller
                     name="banner.desktop"
                     control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="f-banner-desktop">
-                          Banner (desktop)
-                        </FieldLabel>
-                        <Input
-                          {...field}
-                          id="f-banner-desktop"
-                          aria-invalid={fieldState.invalid}
-                          autoComplete="off"
-                        />
-                        <FieldDescription>
-                          Cloudinary public ID.
-                        </FieldDescription>
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </Field>
+                    render={({ field }) => (
+                      <CloudinaryImageField
+                        label="Banner (desktop)"
+                        value={field.value}
+                        onChange={field.onChange}
+                        folder="firehorn-league/banners"
+                      />
                     )}
                   />
 
                   <Controller
                     name="banner.mobile"
                     control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="f-banner-mobile">
-                          Banner (mobile)
-                        </FieldLabel>
-                        <Input
-                          {...field}
-                          id="f-banner-mobile"
-                          aria-invalid={fieldState.invalid}
-                          autoComplete="off"
-                        />
-                        <FieldDescription>
-                          Cloudinary public ID.
-                        </FieldDescription>
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </Field>
+                    render={({ field }) => (
+                      <CloudinaryImageField
+                        label="Banner (mobile)"
+                        value={field.value}
+                        onChange={field.onChange}
+                        folder="firehorn-league/banners"
+                      />
                     )}
                   />
 

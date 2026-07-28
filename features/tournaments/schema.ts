@@ -28,7 +28,7 @@ const videoSchema = z.object({
 });
 
 const photoSchema = z.object({
-  publicId: z.string().min(1, "Required"),
+  url: z.string().min(1, "Required"),
   caption: z.string(),
 });
 

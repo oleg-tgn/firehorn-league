@@ -58,7 +58,7 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
       youtubeUrl: video.youtubeUrl ?? "",
     })),
     photos: (tournament.photos ?? []).map((photo) => ({
-      publicId: photo.publicId ?? "",
+      url: photo.url ?? "",
       caption: photo.caption ?? "",
     })),
     sponsors: (tournament.sponsors ?? []).map((sponsor) => ({

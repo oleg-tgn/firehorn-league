@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { TournamentFormValues } from "../schema";
+import { CloudinaryImageField } from "./cloudinary-image-field";
 
 export function SponsorFields({
   control,
@@ -58,49 +59,38 @@ export function SponsorFields({
             </Button>
           </div>
 
-          <div className="flex items-start gap-2">
-            <Controller
-              name={`sponsors.${index}.logo`}
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid} className="flex-1">
-                  <FieldLabel htmlFor={`f-sponsor-${index}-logo`}>
-                    Logo (Cloudinary public ID)
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id={`f-sponsor-${index}-logo`}
-                    aria-invalid={fieldState.invalid}
-                    autoComplete="off"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              name={`sponsors.${index}.url`}
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid} className="flex-1">
-                  <FieldLabel htmlFor={`f-sponsor-${index}-url`}>
-                    URL
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id={`f-sponsor-${index}-url`}
-                    type="url"
-                    aria-invalid={fieldState.invalid}
-                    autoComplete="off"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-          </div>
+          <Controller
+            name={`sponsors.${index}.url`}
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={`f-sponsor-${index}-url`}>URL</FieldLabel>
+                <Input
+                  {...field}
+                  id={`f-sponsor-${index}-url`}
+                  type="url"
+                  aria-invalid={fieldState.invalid}
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+
+          <Controller
+            name={`sponsors.${index}.logo`}
+            control={control}
+            render={({ field }) => (
+              <CloudinaryImageField
+                label="Logo"
+                value={field.value}
+                onChange={field.onChange}
+                folder="firehorn-league/sponsors"
+              />
+            )}
+          />
         </div>
       ))}
 

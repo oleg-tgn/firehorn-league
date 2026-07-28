@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { TournamentFormValues } from "../schema";
+import { CloudinaryImageField } from "./cloudinary-image-field";
+
+const MAX_PHOTOS = 12;
 
 export function PhotoFields({
   control,
@@ -21,32 +24,40 @@ export function PhotoFields({
   return (
     <div className="flex flex-col gap-3">
       {fields.map((item, index) => (
-        <div key={item.id} className="flex items-end gap-2">
-          <Controller
-            name={`photos.${index}.publicId`}
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid} className="flex-1">
-                <FieldLabel htmlFor={`f-photo-${index}-id`}>
-                  Cloudinary public ID
-                </FieldLabel>
-                <Input
-                  {...field}
-                  id={`f-photo-${index}-id`}
-                  aria-invalid={fieldState.invalid}
-                  autoComplete="off"
+        <div
+          key={item.id}
+          className="flex flex-col gap-3 rounded-lg border border-border p-3"
+        >
+          <div className="flex items-start gap-2">
+            <Controller
+              name={`photos.${index}.url`}
+              control={control}
+              render={({ field }) => (
+                <CloudinaryImageField
+                  label="Photo"
+                  value={field.value}
+                  onChange={field.onChange}
+                  folder="firehorn-league/photos"
                 />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
+              )}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="mt-6 shrink-0"
+              onClick={() => remove(index)}
+              aria-label="Remove photo"
+            >
+              <Trash2 />
+            </Button>
+          </div>
+
           <Controller
             name={`photos.${index}.caption`}
             control={control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid} className="flex-1">
+              <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={`f-photo-${index}-caption`}>
                   Caption
                 </FieldLabel>
@@ -62,16 +73,6 @@ export function PhotoFields({
               </Field>
             )}
           />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="mb-0.5 shrink-0"
-            onClick={() => remove(index)}
-            aria-label="Remove photo"
-          >
-            <Trash2 />
-          </Button>
         </div>
       ))}
 
@@ -80,9 +81,11 @@ export function PhotoFields({
         variant="outline"
         size="sm"
         className="self-start"
-        onClick={() => append({ publicId: "", caption: "" })}
+        disabled={fields.length >= MAX_PHOTOS}
+        onClick={() => append({ url: "", caption: "" })}
       >
         <Plus /> Add photo
+        {fields.length >= MAX_PHOTOS && " (max 12 — keep it a highlight reel)"}
       </Button>
     </div>
   );

@@ -58,7 +58,7 @@ const VideoSchema = new Schema(
 // A gallery photo hosted on Cloudinary.
 const PhotoSchema = new Schema(
   {
-    publicId: { type: String, required: true }, // Cloudinary public_id
+    url: { type: String, required: true }, // Cloudinary secure_url
     caption: { type: String, default: "" },
   },
   { _id: false },
@@ -67,7 +67,7 @@ const PhotoSchema = new Schema(
 const SponsorSchema = new Schema(
   {
     name: { type: String, required: true },
-    logo: { type: String, default: "" }, // Cloudinary public_id
+    logo: { type: String, default: "" }, // Cloudinary secure_url
     url: { type: String, default: "" },
   },
   { _id: false },
@@ -93,7 +93,8 @@ const VenueSchema = new Schema(
   { _id: false },
 );
 
-// Banner images (Cloudinary public_ids), separate for desktop and mobile.
+// Banner images (Cloudinary secure_urls, or legacy local /public paths),
+// separate for desktop and mobile.
 const BannerSchema = new Schema(
   {
     desktop: { type: String, default: "" },

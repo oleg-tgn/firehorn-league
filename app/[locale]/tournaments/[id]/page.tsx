@@ -17,6 +17,7 @@ import BracketSection from "./BracketSection";
 import IndividualStandingsSection from "./IndividualStandingsSection";
 import TeamsSection from "./TeamsSection";
 import PhotosSection from "./PhotosSection";
+import SponsorsSection from "./SponsorsSection";
 
 type Props = {
   params: Promise<{ id: string; locale: string }>;
@@ -45,6 +46,12 @@ export default async function TournamentPage({ params }: Props) {
   const next = all.find((tt) => tt.number === number + 1);
 
   const sections: Section[] = [
+    {
+      id: "sponsors",
+      label: t("sponsors"),
+      show: tournament.sponsors.length > 0,
+      content: <SponsorsSection sponsors={tournament.sponsors} />,
+    },
     {
       id: "stream",
       label: t("stream"),
@@ -83,9 +90,14 @@ export default async function TournamentPage({ params }: Props) {
     {
       id: "photos",
       label: t("photos"),
-      show: Boolean(tournament.vkPhotoUrl || tournament.googlePhotoUrl),
+      show: Boolean(
+        tournament.photos.length > 0 ||
+          tournament.vkPhotoUrl ||
+          tournament.googlePhotoUrl,
+      ),
       content: (
         <PhotosSection
+          photos={tournament.photos}
           vkPhotoUrl={tournament.vkPhotoUrl ?? ""}
           googlePhotoUrl={tournament.googlePhotoUrl ?? ""}
         />
