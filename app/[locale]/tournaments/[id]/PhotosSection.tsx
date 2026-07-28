@@ -1,10 +1,11 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { FaVk } from "react-icons/fa";
 import { SiGooglephotos } from "react-icons/si";
 import { FiExternalLink } from "react-icons/fi";
 
 import type { TournamentDTO } from "@/features/tournaments/queries";
+
+import PhotoGallery from "./PhotoGallery";
 
 type Props = {
   photos: TournamentDTO["photos"];
@@ -58,25 +59,7 @@ export default async function PhotosSection({
       {photos.length > 0 && (
         <>
           <p className="mb-4 text-sm text-zinc-600">{t("highlights")}:</p>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-3">
-            {photos.map((photo, i) => (
-              <a
-                key={i}
-                href={photo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative block aspect-square overflow-hidden rounded-lg bg-zinc-100"
-                title={photo.caption}
-              >
-                <Image
-                  src={photo.url}
-                  alt={photo.caption || t("photos")}
-                  fill
-                  className="object-cover transition-transform duration-200 group-hover:scale-105"
-                />
-              </a>
-            ))}
-          </div>
+          <PhotoGallery photos={photos} altFallback={t("photos")} />
         </>
       )}
     </>
