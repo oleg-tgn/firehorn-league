@@ -20,7 +20,6 @@ export default async function BracketSection({ challongeId, locale }: Props) {
           allowFullScreen
           width="100%"
           height="300"
-          allowTransparency={true}
         />
       </div>
     </>
