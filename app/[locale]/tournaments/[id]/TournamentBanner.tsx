@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { formatTournamentDate } from "@/lib/utils";
@@ -8,15 +7,11 @@ import type { TournamentDTO } from "@/features/tournaments/queries";
 type Props = {
   tournament: TournamentDTO;
   locale: AppLocale;
-  prev?: TournamentDTO;
-  next?: TournamentDTO;
 };
 
 export default async function TournamentBanner({
   tournament,
   locale,
-  prev,
-  next,
 }: Props) {
   const t = await getTranslations("tournament");
   const dateLabel = formatTournamentDate(tournament.date, locale);
@@ -45,46 +40,6 @@ export default async function TournamentBanner({
           )}
         </div>
       </div>
-
-      <nav className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-black/40 px-6 py-4 backdrop-blur-sm">
-        <div className="flex flex-1 justify-start">
-          {prev && (
-            <Link
-              href={`/tournaments/${prev.slug}`}
-              className="flex max-w-60 items-center gap-2.5 text-white/75 no-underline transition-colors duration-200 hover:text-white"
-            >
-              <span className="shrink-0 text-xl">←</span>
-              <span className="flex flex-col gap-0.5 overflow-hidden text-sm leading-[1.3]">
-                <span className="text-xs uppercase tracking-widest opacity-60">
-                  {t("prev")}
-                </span>
-                <span className="truncate">
-                  #{prev.number} {prev.title[locale]}
-                </span>
-              </span>
-            </Link>
-          )}
-        </div>
-
-        <div className="flex flex-1 justify-end">
-          {next && (
-            <Link
-              href={`/tournaments/${next.slug}`}
-              className="flex max-w-60 items-center gap-2.5 text-white/75 no-underline transition-colors duration-200 hover:text-white"
-            >
-              <span className="flex flex-col gap-0.5 overflow-hidden text-sm leading-[1.3]">
-                <span className="text-xs uppercase tracking-widest opacity-60">
-                  {t("next")}
-                </span>
-                <span className="truncate">
-                  #{next.number} {next.title[locale]}
-                </span>
-              </span>
-              <span className="shrink-0 text-xl">→</span>
-            </Link>
-          )}
-        </div>
-      </nav>
     </div>
   );
 }

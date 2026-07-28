@@ -12,6 +12,7 @@ import {
 } from "@/features/tournaments/queries";
 import { AppLocale } from "@/data/types";
 import TournamentBanner from "./TournamentBanner";
+import TournamentNav from "./TournamentNav";
 import StreamSection from "./StreamSection";
 import BracketSection from "./BracketSection";
 import IndividualStandingsSection from "./IndividualStandingsSection";
@@ -109,12 +110,7 @@ export default async function TournamentPage({ params }: Props) {
     <div>
       <Header animated={false} />
 
-      <TournamentBanner
-        tournament={tournament}
-        locale={locale}
-        prev={prev}
-        next={next}
-      />
+      <TournamentBanner tournament={tournament} locale={locale} />
 
       <main className="px-6 py-12">
         <div className="mx-auto flex max-w-300 items-start gap-12">
@@ -134,6 +130,8 @@ export default async function TournamentPage({ params }: Props) {
           </SidebarSections>
         </div>
       </main>
+
+      <TournamentNav locale={locale} prev={prev} next={next} />
     </div>
   );
 }
