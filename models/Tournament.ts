@@ -133,7 +133,7 @@ const TournamentSchema = new Schema(
 
     bracket: { type: BracketSchema, default: () => ({}) },
     videos: { type: [VideoSchema], default: [] },
-    // `photos` holds a hand-picked 6-12 highlight shots (Cloudinary) shown
+    // `photos` holds a hand-picked 6-16 highlight shots (Cloudinary) shown
     // on the page. The full album (dozens/hundreds of photos) lives on
     // VK/Google Photos and is only linked out via the two fields below.
     photos: { type: [PhotoSchema], default: [] },
