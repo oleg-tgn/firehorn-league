@@ -19,8 +19,9 @@ const LocalizedSchema = new Schema(
 // One player inside a team roster.
 const PlayerSchema = new Schema(
   {
-    name: { type: String, required: true }, // real name
+    firstName: { type: String, required: true },
     nick: { type: String, default: "" },
+    lastName: { type: String, default: "" },
   },
   { _id: false },
 );
@@ -40,8 +41,9 @@ const TeamSchema = new Schema(
 const IndividualStandingSchema = new Schema(
   {
     place: { type: Number, required: true },
-    name: { type: String, required: true },
+    firstName: { type: String, required: true },
     nick: { type: String, default: "" },
+    lastName: { type: String, default: "" },
   },
   { _id: false },
 );

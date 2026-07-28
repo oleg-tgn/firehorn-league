@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { formatPlayerName } from "@/features/tournaments/format-player-name";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
 type Props = {
@@ -23,8 +24,7 @@ export default async function IndividualStandingsSection({ standings }: Props) {
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-sm font-medium text-zinc-500">
                 {standing.place}
               </span>
-              {standing.name}
-              {standing.nick ? ` (${standing.nick})` : ""}
+              {formatPlayerName(standing)}
             </li>
           ))}
       </ol>

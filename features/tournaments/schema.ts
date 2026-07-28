@@ -6,8 +6,9 @@ const localizedSchema = z.object({
 });
 
 const playerSchema = z.object({
-  name: z.string().min(1, "Required"),
+  firstName: z.string().min(1, "Required"),
   nick: z.string(),
+  lastName: z.string(),
 });
 
 const teamSchema = z.object({
@@ -18,8 +19,9 @@ const teamSchema = z.object({
 
 const individualStandingSchema = z.object({
   place: z.number({ message: "Enter a valid number" }).int().positive(),
-  name: z.string().min(1, "Required"),
+  firstName: z.string().min(1, "Required"),
   nick: z.string(),
+  lastName: z.string(),
 });
 
 const videoSchema = z.object({

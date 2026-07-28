@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { formatPlayerName } from "@/features/tournaments/format-player-name";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
 type Props = {
@@ -47,8 +48,7 @@ export default async function TeamsSection({ teams }: Props) {
                       key={i}
                       className="text-sm leading-snug text-zinc-600"
                     >
-                      {player.name}
-                      {player.nick ? ` (${player.nick})` : ""}
+                      {formatPlayerName(player)}
                     </li>
                   ))}
                 </ul>

@@ -42,15 +42,17 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
       name: team.name ?? "",
       place: team.place ?? undefined,
       players: (team.players ?? []).map((player) => ({
-        name: player.name ?? "",
+        firstName: player.firstName ?? "",
         nick: player.nick ?? "",
+        lastName: player.lastName ?? "",
       })),
     })),
     individualStandings: (tournament.individualStandings ?? []).map(
       (entry) => ({
         place: entry.place,
-        name: entry.name ?? "",
+        firstName: entry.firstName ?? "",
         nick: entry.nick ?? "",
+        lastName: entry.lastName ?? "",
       }),
     ),
     videos: (tournament.videos ?? []).map((video) => ({

@@ -52,16 +52,16 @@ export function IndividualStandingFields({
             )}
           />
           <Controller
-            name={`individualStandings.${index}.name`}
+            name={`individualStandings.${index}.firstName`}
             control={control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid} className="flex-1">
-                <FieldLabel htmlFor={`f-standing-${index}-name`}>
-                  Name
+                <FieldLabel htmlFor={`f-standing-${index}-firstName`}>
+                  First name
                 </FieldLabel>
                 <Input
                   {...field}
-                  id={`f-standing-${index}-name`}
+                  id={`f-standing-${index}-firstName`}
                   aria-invalid={fieldState.invalid}
                   autoComplete="off"
                 />
@@ -91,6 +91,26 @@ export function IndividualStandingFields({
               </Field>
             )}
           />
+          <Controller
+            name={`individualStandings.${index}.lastName`}
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="flex-1">
+                <FieldLabel htmlFor={`f-standing-${index}-lastName`}>
+                  Last name
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id={`f-standing-${index}-lastName`}
+                  aria-invalid={fieldState.invalid}
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
           <Button
             type="button"
             variant="outline"
@@ -109,7 +129,9 @@ export function IndividualStandingFields({
         variant="outline"
         size="sm"
         className="self-start"
-        onClick={() => append({ place: fields.length + 1, name: "", nick: "" })}
+        onClick={() =>
+          append({ place: fields.length + 1, firstName: "", nick: "", lastName: "" })
+        }
       >
         <Plus /> Add standing
       </Button>

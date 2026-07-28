@@ -25,18 +25,18 @@ function PlayerFields({
       {fields.map((item, playerIndex) => (
         <div key={item.id} className="flex items-end gap-2">
           <Controller
-            name={`teams.${teamIndex}.players.${playerIndex}.name`}
+            name={`teams.${teamIndex}.players.${playerIndex}.firstName`}
             control={control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid} className="flex-1">
                 <FieldLabel
-                  htmlFor={`f-team-${teamIndex}-player-${playerIndex}-name`}
+                  htmlFor={`f-team-${teamIndex}-player-${playerIndex}-firstName`}
                 >
-                  Player name
+                  First name
                 </FieldLabel>
                 <Input
                   {...field}
-                  id={`f-team-${teamIndex}-player-${playerIndex}-name`}
+                  id={`f-team-${teamIndex}-player-${playerIndex}-firstName`}
                   aria-invalid={fieldState.invalid}
                   autoComplete="off"
                 />
@@ -68,6 +68,28 @@ function PlayerFields({
               </Field>
             )}
           />
+          <Controller
+            name={`teams.${teamIndex}.players.${playerIndex}.lastName`}
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="flex-1">
+                <FieldLabel
+                  htmlFor={`f-team-${teamIndex}-player-${playerIndex}-lastName`}
+                >
+                  Last name
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id={`f-team-${teamIndex}-player-${playerIndex}-lastName`}
+                  aria-invalid={fieldState.invalid}
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
           <Button
             type="button"
             variant="outline"
@@ -86,7 +108,7 @@ function PlayerFields({
         variant="outline"
         size="sm"
         className="self-start"
-        onClick={() => append({ name: "", nick: "" })}
+        onClick={() => append({ firstName: "", nick: "", lastName: "" })}
       >
         <Plus /> Add player
       </Button>
