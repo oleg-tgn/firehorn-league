@@ -3,6 +3,7 @@ import { FaVk } from "react-icons/fa";
 import { SiGooglephotos } from "react-icons/si";
 import { FiExternalLink } from "react-icons/fi";
 
+import SectionHeading from "@/components/SectionHeading";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
 import PhotoGallery from "./PhotoGallery";
@@ -22,7 +23,7 @@ export default async function PhotosSection({
 
   return (
     <>
-      <h2 className="subtitle">{t("photos")}</h2>
+      <SectionHeading>{t("photos")}</SectionHeading>
 
       {(vkPhotoUrl || googlePhotoUrl) && (
         <>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
+import SectionHeading from "@/components/SectionHeading";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
 type Props = {
@@ -12,7 +13,7 @@ export default async function SponsorsSection({ sponsors }: Props) {
 
   return (
     <>
-      <h2 className="subtitle">{t("sponsors")}</h2>
+      <SectionHeading>{t("sponsors")}</SectionHeading>
       <div className="flex flex-wrap gap-4">
         {sponsors.map((sponsor) => {
           const content = (

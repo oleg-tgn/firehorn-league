@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import SectionHeading from "@/components/SectionHeading";
 import { AppLocale } from "@/data/types";
 
 type Props = {
@@ -12,7 +13,7 @@ export default async function BracketSection({ challongeId, locale }: Props) {
 
   return (
     <>
-      <h2 className="subtitle">{t("bracket")}</h2>
+      <SectionHeading>{t("bracket")}</SectionHeading>
       <div className="h-150 w-full">
         <iframe
           className="h-full w-full rounded-lg border-0"

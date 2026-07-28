@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import SectionHeading from "@/components/SectionHeading";
 import { formatPlayerName } from "@/features/tournaments/format-player-name";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
@@ -12,7 +13,7 @@ export default async function IndividualStandingsSection({ standings }: Props) {
 
   return (
     <>
-      <h2 className="subtitle">{t("individualStandings")}</h2>
+      <SectionHeading>{t("individualStandings")}</SectionHeading>
       <ol className="mx-auto flex max-w-130 list-none flex-col gap-2">
         {[...standings]
           .sort((a, b) => a.place - b.place)

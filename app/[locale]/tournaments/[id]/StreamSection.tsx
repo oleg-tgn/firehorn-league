@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import SectionHeading from "@/components/SectionHeading";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
 type Props = {
@@ -11,7 +12,7 @@ export default async function StreamSection({ videos }: Props) {
 
   return (
     <>
-      <h2 className="subtitle">{t("stream")}</h2>
+      <SectionHeading>{t("stream")}</SectionHeading>
       <div className="flex flex-col gap-6">
         {videos.map((video, i) => (
           <div key={i} className="relative aspect-video">

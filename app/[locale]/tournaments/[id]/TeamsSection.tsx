@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import SectionHeading from "@/components/SectionHeading";
 import { formatPlayerName } from "@/features/tournaments/format-player-name";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
@@ -18,7 +19,7 @@ export default async function TeamsSection({ teams }: Props) {
 
   return (
     <>
-      <h2 className="subtitle">{t("teams")}</h2>
+      <SectionHeading>{t("teams")}</SectionHeading>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-4">
         {[...teams]
           .sort((a, b) => (a.place ?? Infinity) - (b.place ?? Infinity))
