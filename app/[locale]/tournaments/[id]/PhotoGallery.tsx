@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Lightbox from "yet-another-react-lightbox";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/styles.css";
 
 import type { TournamentDTO } from "@/features/tournaments/queries";
@@ -45,6 +46,7 @@ export default function PhotoGallery({ photos, altFallback }: Props) {
           alt: photo.caption || altFallback,
           title: photo.caption,
         }))}
+        plugins={[Zoom]}
       />
     </>
   );
