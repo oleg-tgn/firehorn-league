@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import IframeWithLoader from "@/components/IframeWithLoader";
 import SectionHeading from "@/components/SectionHeading";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
@@ -16,7 +17,7 @@ export default async function StreamSection({ videos }: Props) {
       <div className="flex flex-col gap-6">
         {videos.map((video, i) => (
           <div key={i} className="relative aspect-video">
-            <iframe
+            <IframeWithLoader
               className="absolute inset-0 h-full w-full rounded-lg border-0"
               src={video.youtubeUrl}
               title={video.title || undefined}

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import IframeWithLoader from "@/components/IframeWithLoader";
 import SectionHeading from "@/components/SectionHeading";
 import { AppLocale } from "@/data/types";
 
@@ -15,7 +16,7 @@ export default async function BracketSection({ challongeId, locale }: Props) {
     <>
       <SectionHeading>{t("bracket")}</SectionHeading>
       <div className="h-150 w-full">
-        <iframe
+        <IframeWithLoader
           className="h-full w-full rounded-lg border-0"
           src={`https://challonge.com/${locale}/${challongeId}/module`}
           allowFullScreen
