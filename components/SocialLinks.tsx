@@ -2,9 +2,7 @@ import { socials } from "@/data/socials";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  size?: number;
   color?: "light" | "dark";
-  className?: string;
 };
 
 const colorClasses = {
@@ -12,13 +10,9 @@ const colorClasses = {
   dark: "text-zinc-600",
 };
 
-export default function SocialLinks({
-  size = 24,
-  color = "light",
-  className,
-}: Props) {
+export default function SocialLinks({ color = "light" }: Props) {
   return (
-    <ul className={cn("flex list-none items-center gap-8", className)}>
+    <ul className="flex list-none items-center gap-5 sm:gap-8">
       {socials.map((social) => (
         <li key={social.label}>
           <a
@@ -31,7 +25,7 @@ export default function SocialLinks({
               colorClasses[color],
             )}
           >
-            <social.icon size={size} />
+            <social.icon className="h-5 w-5 sm:h-6 sm:w-6" />
           </a>
         </li>
       ))}

@@ -57,13 +57,13 @@ export default function Header({
               "transition-[width,height] duration-500 ease-in-out",
               scrolled
                 ? "h-15 w-15"
-                : "h-22 w-22 md:h-28 md:w-28 lg:h-37 lg:w-37",
+                : "h-20 w-20 md:h-28 md:w-28 lg:h-37 lg:w-37",
               !ready && "transition-none",
             )}
           />
         </Link>
-        <div className="flex h-16 items-center gap-4">
-          <SocialLinks size={26} color="light" />
+        <div className="flex h-16 items-center gap-5 sm:gap-8">
+          <SocialLinks color="light" />
           <LanguageSwitcher />
         </div>
       </div>
