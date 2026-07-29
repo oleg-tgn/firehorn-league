@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FaPlay, FaPause } from "react-icons/fa";
-import styles from "./VideoHero.module.css";
 import { useTranslations } from "next-intl";
 
 export default function VideoHero() {
@@ -35,31 +34,35 @@ export default function VideoHero() {
   };
 
   return (
-    <section className={styles.root}>
+    <section className="relative h-screen w-full overflow-hidden">
       <video
         ref={videoRef}
-        className={styles.video}
+        className="absolute inset-0 h-full w-full object-cover"
         autoPlay
         muted
         loop
         playsInline
       >
-        <source src="/top_moments_short.webm" type="video/mp4" />
+        <source src="/top_moments_short.webm" type="video/webm" />
       </video>
-      <div className={styles.overlay}>
-        <div className={styles.description}>
-          <p className={styles.text}>
+      <div className="absolute inset-0 flex items-center justify-center bg-neutral-800/75 p-5 text-neutral-100">
+        <div className="max-w-225 text-center">
+          <p className="mb-7.5 text-lg leading-snug font-semibold lg:text-2xl">
             {t("heroTitle")}
             <br />
             {t("heroDescription")}
           </p>
         </div>
       </div>
-      <progress className={styles.progress} max={100} value={progress} />
+      <progress
+        className="absolute bottom-0 left-0 h-1 w-full appearance-none border-none [&::-moz-progress-bar]:bg-white [&::-webkit-progress-bar]:bg-white/20 [&::-webkit-progress-value]:bg-white"
+        max={100}
+        value={progress}
+      />
       <button
-        className={styles.playButton}
+        className="absolute bottom-5 left-5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-none bg-white/15 text-white transition-colors duration-200 ease-in-out hover:bg-white/30"
         onClick={togglePlay}
-        aria-label={playing ? "Пауза" : "Играть"}
+        aria-label={playing ? "Pause" : "Play"}
       >
         {playing ? <FaPause size={18} /> : <FaPlay size={18} />}
       </button>
