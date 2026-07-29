@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { AdminBreadcrumb } from "../../components/admin-breadcrumb";
+import { AdminBreadcrumb } from "../../_components/admin-breadcrumb";
 import {
   getTournamentById,
   type TournamentDTO,

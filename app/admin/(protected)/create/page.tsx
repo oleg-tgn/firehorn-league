@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-import { AdminBreadcrumb } from "../components/admin-breadcrumb";
+import { AdminBreadcrumb } from "../_components/admin-breadcrumb";
 import { createTournament } from "@/features/tournaments/actions";
 import {
   TournamentForm,
