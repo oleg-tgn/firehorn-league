@@ -9,16 +9,14 @@ type Props = {
   locale: AppLocale;
 };
 
-export default async function TournamentBanner({
-  tournament,
-  locale,
-}: Props) {
-  const t = await getTranslations("tournament");
+export default async function TournamentBanner({ tournament, locale }: Props) {
   const dateLabel = formatTournamentDate(tournament.date, locale);
+  const venueLabel =
+    tournament.venue?.address?.[locale] || tournament.venue?.name?.[locale];
 
   return (
     <div
-      className="relative flex h-[50vh] min-h-80 flex-col items-center justify-center overflow-hidden bg-stone-950 bg-cover bg-center after:absolute after:inset-0 after:bg-gradient-to-b after:from-black/50 after:to-black/90 after:content-['']"
+      className="relative flex h-[65vh] min-h-100 sm:h-[50vh] sm:min-h-80 flex-col items-center justify-center overflow-hidden bg-stone-950 bg-cover bg-center pt-20 after:absolute after:inset-0 after:bg-linear-to-b after:from-black/50 after:to-black/90 after:content-['']"
       style={{
         backgroundImage: tournament.banner?.desktop
           ? `url(${tournament.banner.desktop})`
@@ -26,18 +24,13 @@ export default async function TournamentBanner({
       }}
     >
       <div className="relative z-10 flex flex-col items-center gap-2 px-6 text-center">
-        <span className="text-sm font-semibold uppercase tracking-widest text-white/60">
-          {t("number")}
-          {tournament.number}
-        </span>
-        <h1 className="text-5xl font-bold leading-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.6)]">
-          {tournament.title[locale]}
+        <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          <span className="text-zinc-400">#{tournament.number}</span>{" "}
+          <span className="text-zinc-100">{tournament.title[locale]}</span>
         </h1>
-        <div className="mt-1 flex gap-4 text-base text-white/90 [&>span+span]:before:mr-4 [&>span+span]:before:content-['·']">
-          {dateLabel && <span>{dateLabel}</span>}
-          {tournament.venue?.address?.[locale] && (
-            <span>{tournament.venue.address[locale]}</span>
-          )}
+        <div className="mt-1 flex flex-col text-base text-white/90">
+          {dateLabel && <span className="text-zinc-400">{dateLabel}</span>}
+          {venueLabel && <span className="text-zinc-100">{venueLabel}</span>}
         </div>
       </div>
     </div>
