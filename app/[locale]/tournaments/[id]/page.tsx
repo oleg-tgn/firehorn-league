@@ -11,14 +11,14 @@ import {
   getTournamentBySlug,
 } from "@/features/tournaments/queries";
 import { AppLocale } from "@/data/types";
-import TournamentBanner from "./TournamentBanner";
-import TournamentNav from "./TournamentNav";
-import StreamSection from "./StreamSection";
-import BracketSection from "./BracketSection";
-import IndividualStandingsSection from "./IndividualStandingsSection";
-import TeamsSection from "./TeamsSection";
-import PhotosSection from "./PhotosSection";
-import SponsorsSection from "./SponsorsSection";
+import TournamentBanner from "./_components/TournamentBanner";
+import TournamentNav from "./_components/TournamentNav";
+import StreamSection from "./_components/StreamSection";
+import BracketSection from "./_components/BracketSection";
+import IndividualStandingsSection from "./_components/IndividualStandingsSection";
+import TeamsSection from "./_components/TeamsSection";
+import PhotosSection from "./_components/PhotosSection";
+import SponsorsSection from "./_components/SponsorsSection";
 
 type Props = {
   params: Promise<{ id: string; locale: string }>;
