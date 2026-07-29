@@ -40,7 +40,7 @@ export default function Header({
       className={cn(
         "fixed top-0 z-100 w-full py-2 transition-[height,background-color] duration-500 ease-in-out",
         scrolled
-          ? "h-20 bg-neutral-900/95 backdrop-blur-sm"
+          ? "h-20 bg-zinc-900/95 backdrop-blur-sm"
           : "h-35 bg-transparent",
         !ready && "transition-none",
       )}
