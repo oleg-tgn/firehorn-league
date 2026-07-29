@@ -45,9 +45,9 @@ export default function VideoHero() {
       >
         <source src="/top_moments_short.webm" type="video/webm" />
       </video>
-      <div className="absolute inset-0 flex items-center justify-center bg-neutral-800/75 p-5 text-neutral-100">
+      <div className="absolute inset-0 flex items-center justify-center bg-zinc-800/80 p-5 text-zinc-100">
         <div className="max-w-225 text-center">
-          <p className="mb-7.5 text-lg leading-snug font-semibold lg:text-2xl">
+          <p className="text-lg leading-9 font-semibold lg:text-2xl">
             {t("heroTitle")}
             <br />
             {t("heroDescription")}
@@ -55,12 +55,12 @@ export default function VideoHero() {
         </div>
       </div>
       <progress
-        className="absolute bottom-0 left-0 h-1 w-full appearance-none border-none [&::-moz-progress-bar]:bg-white [&::-webkit-progress-bar]:bg-white/20 [&::-webkit-progress-value]:bg-white"
+        className="absolute bottom-0 left-0 h-1 w-full appearance-none border-none [&::-moz-progress-bar]:bg-zinc-100 [&::-webkit-progress-bar]:bg-zinc-600 [&::-webkit-progress-value]:bg-white"
         max={100}
         value={progress}
       />
       <button
-        className="absolute bottom-5 left-5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-none bg-white/15 text-white transition-colors duration-200 ease-in-out hover:bg-white/30"
+        className="absolute bottom-5 left-5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-none bg-zinc-600 text-zinc-100 transition-colors duration-200 ease-in-out hover:bg-zinc-500"
         onClick={togglePlay}
         aria-label={playing ? "Pause" : "Play"}
       >
