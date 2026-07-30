@@ -61,7 +61,7 @@ export default function Header({
   const t = useTranslations("nav");
   const [scrolled, setScrolled] = useState(!animated);
   const [ready, setReady] = useState(!animated);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!animated) return;
@@ -111,12 +111,12 @@ export default function Header({
               <SocialLinks color="light" />
             </div>
             <LanguageSwitcher />
-            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger
                 aria-label={t("menu")}
                 className={cn(
                   "flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-red-700 lg:hidden",
-                  mobileOpen && "invisible",
+                  isMenuOpen && "invisible",
                 )}
               >
                 <MenuIcon className="h-7 w-7" />
@@ -126,8 +126,7 @@ export default function Header({
                 showCloseButton={false}
                 className="flex w-4/5 flex-col px-7 py-2 sm:max-w-xs"
               >
-                <SheetHeader className="flex flex-row items-center justify-between h-16 px-0">
-                  <SheetTitle>{t("menu")}</SheetTitle>
+                <SheetHeader className="flex flex-row justify-end h-16 px-0">
                   <SheetClose
                     aria-label={t("menu")}
                     className="flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-red-700"
@@ -137,7 +136,7 @@ export default function Header({
                 </SheetHeader>
                 <NavLinks
                   className="flex flex-col gap-6 text-lg uppercase text-zinc-100"
-                  onNavigate={() => setMobileOpen(false)}
+                  onNavigate={() => setIsMenuOpen(false)}
                 />
                 <div className="flex border-t border-zinc-800 py-4">
                   <SocialLinks color="light" variant="vertical" />
