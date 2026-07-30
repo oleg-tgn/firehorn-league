@@ -24,8 +24,9 @@ export default function Header({
   useEffect(() => {
     if (!animated) return;
     const onScroll = () => {
+      const isMobile = window.innerWidth < 768;
       const scrollHeight = topScrollFull
-        ? window.innerHeight * 0.7
+        ? window.innerHeight * (isMobile ? 0.25 : 0.7)
         : topScrollHeight;
       setScrolled(window.scrollY > scrollHeight);
     };
