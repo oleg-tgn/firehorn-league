@@ -6,7 +6,7 @@ type Props = {
 };
 
 const colorClasses = {
-  light: "text-white",
+  light: "text-zinc-100",
   dark: "text-zinc-600",
 };
 

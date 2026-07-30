@@ -17,7 +17,7 @@ export default async function SponsorsSection({ sponsors }: Props) {
       <div className="flex flex-wrap justify-center gap-4">
         {sponsors.map((sponsor) => {
           const content = (
-            <div className="flex h-16 w-32 items-center justify-center p-2 sm:h-24 sm:w-48 sm:p-4">
+            <div className="flex h-16 w-32 items-center justify-center p-2 sm:h-30 sm:w-60 sm:p-4">
               {sponsor.logo ? (
                 <div className="relative h-full w-full">
                   <Image

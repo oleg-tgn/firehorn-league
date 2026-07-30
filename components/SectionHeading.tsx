@@ -15,7 +15,7 @@ export default function SectionHeading({
     <Tag
       className={cn(
         "mb-6 text-center font-medium text-zinc-700",
-        size === "lg" ? "text-2xl md:text-3xl" : "text-xl md:text-3xl",
+        size === "lg" ? "text-2xl md:text-3xl" : "text-xl md:text-2xl",
       )}
     >
       {children}
