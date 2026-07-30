@@ -34,7 +34,7 @@ export default async function RootLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} className={openSans.variable}>
-      <body className="font-sans antialiased">
+      <body className="bg-zinc-100 font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           {children}
           <Footer />

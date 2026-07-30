@@ -93,8 +93,8 @@ export default async function TournamentPage({ params }: Props) {
       label: t("photos"),
       show: Boolean(
         tournament.photos.length > 0 ||
-          tournament.vkPhotoUrl ||
-          tournament.googlePhotoUrl,
+        tournament.vkPhotoUrl ||
+        tournament.googlePhotoUrl,
       ),
       content: (
         <PhotosSection
@@ -112,7 +112,7 @@ export default async function TournamentPage({ params }: Props) {
 
       <TournamentBanner tournament={tournament} locale={locale} />
 
-      <main className="px-6 py-12">
+      <main className="px-8 py-12">
         <div className="mx-auto flex max-w-300 items-start gap-12">
           <SidebarSections
             items={sections}
