@@ -3,9 +3,18 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { MenuIcon, XIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import SocialLinks from "./SocialLinks";
 import LanguageSwitcher from "./LanguageSwitcher";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -49,8 +58,10 @@ export default function Header({
   topScrollHeight = 200,
   animated = true,
 }: Props) {
+  const t = useTranslations("nav");
   const [scrolled, setScrolled] = useState(!animated);
   const [ready, setReady] = useState(!animated);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     if (!animated) return;
@@ -77,7 +88,7 @@ export default function Header({
           !ready && "transition-none",
         )}
       >
-        <div className="relative mx-auto flex w-full max-w-[1900px] items-start justify-between px-7.5">
+        <div className="relative mx-auto flex w-full max-w-[1900px] items-start justify-between px-7">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
               src="/logo.svg"
@@ -100,6 +111,39 @@ export default function Header({
               <SocialLinks color="light" />
             </div>
             <LanguageSwitcher />
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger
+                aria-label={t("menu")}
+                className={cn(
+                  "flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-red-700 lg:hidden",
+                  mobileOpen && "invisible",
+                )}
+              >
+                <MenuIcon className="h-7 w-7" />
+              </SheetTrigger>
+              <SheetContent
+                side="right"
+                showCloseButton={false}
+                className="flex w-4/5 flex-col px-7 py-2 sm:max-w-xs"
+              >
+                <SheetHeader className="flex flex-row items-center justify-between h-16 px-0">
+                  <SheetTitle>{t("menu")}</SheetTitle>
+                  <SheetClose
+                    aria-label={t("menu")}
+                    className="flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-red-700"
+                  >
+                    <XIcon className="h-7 w-7" />
+                  </SheetClose>
+                </SheetHeader>
+                <NavLinks
+                  className="flex flex-col gap-6 text-lg uppercase text-zinc-100"
+                  onNavigate={() => setMobileOpen(false)}
+                />
+                <div className="flex border-t border-zinc-800 py-4">
+                  <SocialLinks color="light" variant="vertical" />
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </header>
