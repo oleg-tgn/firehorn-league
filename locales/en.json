@@ -1,6 +1,8 @@
 {
   "nav": {
-    "home": "Home"
+    "home": "Home",
+    "about": "About",
+    "menu": "Menu"
   },
   "home": {
     "tournaments": "Tournaments",
@@ -23,6 +25,24 @@
     "prev": "Previous",
     "next": "Next",
     "sidebarNav": "Section navigation"
+  },
+  "about": {
+    "title": "About",
+    "nameOrigin": {
+      "body": [
+        "\"Fire Horn\" is an English metaphor for the historical name of Taganrog.",
+        "\"Tagan\" (Turkic) is a tripod for a fire, and \"Rog\" (Russian) means a cape, a spit of land jutting into the sea.",
+        "Before Peter the Great founded the city in 1698, this cape on the Sea of Azov held signal fires burning on such tripods — an early, primitive lighthouse for passing ships.",
+        "\"Fire\" is the signal flame, \"Horn\" is the cape. That's where our community's name comes from."
+      ]
+    },
+    "founders": {
+      "heading": "Founders",
+      "names": {
+        "sorokin": "Andrey Sorokin",
+        "stelmakh": "Oleg Stelmakh"
+      }
+    }
   },
   "footer": {
     "title": "Join us on social media"
