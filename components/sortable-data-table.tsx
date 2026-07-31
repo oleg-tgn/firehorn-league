@@ -113,6 +113,7 @@ type SortableDataTableProps<TData> = {
   previousPageLabel?: string;
   nextPageLabel?: string;
   resetLabel?: string;
+  onRowClick?: (row: TData) => void;
 };
 
 function isSameSorting(a: SortingState, b: SortingState): boolean {
@@ -139,6 +140,7 @@ export function SortableDataTable<TData>({
   previousPageLabel,
   nextPageLabel,
   resetLabel,
+  onRowClick,
 }: SortableDataTableProps<TData>) {
   const [globalFilter, setGlobalFilter] = useState("");
   const [sorting, setSorting] = useState<SortingState>(initialSorting);
@@ -230,7 +232,11 @@ export function SortableDataTable<TData>({
             </DataTableHeader>
             <DataTableBody>
               {rows.map((row, index) => (
-                <DataTableRow key={row.id}>
+                <DataTableRow
+                  key={row.id}
+                  onClick={onRowClick ? () => onRowClick(row.original) : undefined}
+                  className={onRowClick ? "cursor-pointer" : undefined}
+                >
                   {rowNumberLabel !== undefined && (
                     <DataTableCell className="text-zinc-400">
                       {pageIndex * pageSize + index + 1}

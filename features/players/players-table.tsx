@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 
@@ -8,6 +8,7 @@ import {
   SortableDataTable,
   SortableHeader,
 } from "@/components/sortable-data-table";
+import { PlayerHistoryModal } from "@/features/players/player-history-modal";
 import type { PlayerStatsRow } from "@/features/players/stats-queries";
 
 // Each whitespace-separated word must match somewhere (firstName, nick, or
@@ -25,6 +26,7 @@ function matchesQuery(row: PlayerStatsRow, query: string): boolean {
 
 export function PlayersTable({ data }: { data: PlayerStatsRow[] }) {
   const t = useTranslations("players");
+  const [selected, setSelected] = useState<PlayerStatsRow | null>(null);
 
   const columns = useMemo<ColumnDef<PlayerStatsRow>[]>(
     () => [
@@ -83,27 +85,36 @@ export function PlayersTable({ data }: { data: PlayerStatsRow[] }) {
   );
 
   return (
-    <SortableDataTable
-      columns={columns}
-      data={data}
-      rowNumberLabel={t("rank")}
-      // Ranked by medals/tournaments played until the user sorts a column
-      // themselves — matches how standings are conventionally presented.
-      initialSorting={[
-        { id: "gold", desc: true },
-        { id: "silver", desc: true },
-        { id: "bronze", desc: true },
-        { id: "played", desc: true },
-      ]}
-      globalFilterFn={(row, _columnId, filterValue) =>
-        matchesQuery(row.original, String(filterValue))
-      }
-      searchPlaceholder={t("searchPlaceholder")}
-      emptyMessage={t("empty")}
-      noResultsMessage={t("noResults")}
-      previousPageLabel={t("previousPage")}
-      nextPageLabel={t("nextPage")}
-      resetLabel={t("reset")}
-    />
+    <>
+      <SortableDataTable
+        columns={columns}
+        data={data}
+        rowNumberLabel={t("rank")}
+        // Ranked by medals/tournaments played until the user sorts a column
+        // themselves — matches how standings are conventionally presented.
+        initialSorting={[
+          { id: "gold", desc: true },
+          { id: "silver", desc: true },
+          { id: "bronze", desc: true },
+          { id: "played", desc: true },
+        ]}
+        globalFilterFn={(row, _columnId, filterValue) =>
+          matchesQuery(row.original, String(filterValue))
+        }
+        searchPlaceholder={t("searchPlaceholder")}
+        emptyMessage={t("empty")}
+        noResultsMessage={t("noResults")}
+        previousPageLabel={t("previousPage")}
+        nextPageLabel={t("nextPage")}
+        resetLabel={t("reset")}
+        onRowClick={setSelected}
+      />
+
+      <PlayerHistoryModal
+        playerId={selected?.playerId ?? null}
+        displayName={selected?.displayName ?? ""}
+        onClose={() => setSelected(null)}
+      />
+    </>
   );
 }

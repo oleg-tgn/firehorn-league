@@ -61,6 +61,12 @@
     "searchPlaceholder": "Search player…",
     "previousPage": "Previous",
     "nextPage": "Next",
-    "reset": "Reset"
+    "reset": "Reset",
+    "historyLoading": "Loading…",
+    "historyTournament": "Tournament",
+    "historyDate": "Date",
+    "historyTeam": "Team",
+    "historyPlace": "Place",
+    "historyIndividual": "Individual"
   }
 }

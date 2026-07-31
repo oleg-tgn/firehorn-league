@@ -2,6 +2,7 @@ import { connectDB } from "@/lib/mongoose";
 import { formatPlayerName } from "@/features/tournaments/format-player-name";
 import { PlayerModel } from "@/models/Player";
 import { TournamentModel } from "@/models/Tournament";
+import type { LocalizedString } from "@/data/types";
 
 export type PlayerStatsRow = {
   playerId: string;
@@ -83,4 +84,63 @@ export async function getPlayerStats(): Promise<PlayerStatsRow[]> {
         b.bronze - a.bronze ||
         b.played - a.played,
     );
+}
+
+export type PlayerHistoryRow = {
+  tournamentSlug: string;
+  tournamentNumber: number;
+  title: LocalizedString;
+  date?: string;
+  format: "team" | "individual";
+  teamName: string | null; // null when the tournament was individual-format
+  place: number | null;
+};
+
+// One row per tournament a given (linked) player appears in, most recent
+// first. Only reads the two tournaments arrays that can hold this player, so
+// it stays cheap even though it re-scans each tournament's roster.
+export async function getPlayerHistory(
+  playerId: string,
+): Promise<PlayerHistoryRow[]> {
+  await connectDB();
+  const tournaments = await TournamentModel.find({
+    $or: [
+      { "teams.players.player": playerId },
+      { "individualStandings.player": playerId },
+    ],
+  }).lean();
+
+  const rows: PlayerHistoryRow[] = [];
+
+  for (const tournament of tournaments) {
+    let place: number | null = null;
+    let teamName: string | null = null;
+
+    if (tournament.format === "team") {
+      for (const team of tournament.teams ?? []) {
+        if (team.players?.some((p) => String(p.player) === playerId)) {
+          place = team.place ?? null;
+          teamName = team.name;
+          break;
+        }
+      }
+    } else {
+      const standing = (tournament.individualStandings ?? []).find(
+        (s) => String(s.player) === playerId,
+      );
+      if (standing) place = standing.place;
+    }
+
+    rows.push({
+      tournamentSlug: tournament.slug,
+      tournamentNumber: tournament.number,
+      title: tournament.title as LocalizedString,
+      date: tournament.date ? tournament.date.toISOString() : undefined,
+      format: tournament.format as "team" | "individual",
+      teamName,
+      place,
+    });
+  }
+
+  return rows.sort((a, b) => b.tournamentNumber - a.tournamentNumber);
 }

@@ -4,6 +4,13 @@ import { connectDB } from "@/lib/mongoose";
 import { requireSession } from "@/lib/session";
 import { PlayerModel } from "@/models/Player";
 import { searchPlayers, type PlayerDTO } from "./queries";
+import { getPlayerHistory, type PlayerHistoryRow } from "./stats-queries";
+
+export async function getPlayerHistoryAction(
+  playerId: string,
+): Promise<PlayerHistoryRow[]> {
+  return getPlayerHistory(playerId);
+}
 
 export async function searchPlayersAction(query: string): Promise<PlayerDTO[]> {
   return searchPlayers(query);
