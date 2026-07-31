@@ -13,8 +13,8 @@ export default async function HomePage() {
     <div>
       <Header topScrollFull />
       <VideoHero />
-      <main className="py-8">
-        <div className="mx-auto w-full max-w-7xl px-8">
+      <main className="py-8 px-8">
+        <div className="mx-auto w-full max-w-7xl">
           <SectionHeading size="lg" as="h1">
             {t("tournaments")}
           </SectionHeading>
