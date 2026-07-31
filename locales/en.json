@@ -50,9 +50,14 @@
   },
   "players": {
     "title": "Player stats",
+    "rank": "#",
     "player": "Player",
     "played": "Tournaments played",
     "wins": "Wins",
-    "empty": "No players linked to tournaments yet."
+    "empty": "No players linked to tournaments yet.",
+    "noResults": "No players found.",
+    "searchPlaceholder": "Search player…",
+    "previousPage": "Previous",
+    "nextPage": "Next"
   }
 }

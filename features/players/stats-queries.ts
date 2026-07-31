@@ -6,6 +6,9 @@ import { TournamentModel } from "@/models/Tournament";
 export type PlayerStatsRow = {
   playerId: string;
   displayName: string;
+  firstName: string;
+  nick: string;
+  lastName: string;
   played: number;
   wins: number;
 };
@@ -60,6 +63,9 @@ export async function getPlayerStats(): Promise<PlayerStatsRow[]> {
       return {
         playerId: id,
         displayName: player ? formatPlayerName(player) : "Unknown player",
+        firstName: player?.firstName ?? "",
+        nick: player?.nick ?? "",
+        lastName: player?.lastName ?? "",
         played: played.get(id) ?? 0,
         wins: wins.get(id) ?? 0,
       };
