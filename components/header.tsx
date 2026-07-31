@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { MenuIcon, XIcon } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import SocialLinks from "./social-links";
 import LanguageSwitcher from "./language-switcher";
 import {
@@ -31,19 +31,28 @@ function NavLinks({
   onNavigate?: () => void;
 }) {
   const t = useTranslations("nav");
+  const pathname = usePathname();
 
   return (
     <nav className={className}>
-      {navLinks.map(({ href, label }) => (
-        <Link
-          key={href}
-          href={href}
-          onClick={onNavigate}
-          className="transition-colors duration-300 hover:text-red-700"
-        >
-          {t(label)}
-        </Link>
-      ))}
+      {navLinks.map(({ href, label }) => {
+        const isActive = href !== "/" && pathname.startsWith(href);
+
+        return (
+          <Link
+            key={href}
+            href={href}
+            onClick={onNavigate}
+            aria-current={isActive ? "page" : undefined}
+            className={cn(
+              "transition-colors duration-300 hover:text-red-700",
+              isActive && "text-red-700",
+            )}
+          >
+            {t(label)}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
