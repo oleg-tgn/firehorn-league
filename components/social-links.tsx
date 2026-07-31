@@ -32,7 +32,7 @@ export default function SocialLinks({
             rel="noopener noreferrer"
             aria-label={social.label}
             className={cn(
-              "flex items-center gap-3 transition-colors duration-300 hover:text-red-700",
+              "flex items-center gap-3 transition-colors duration-300 hover:text-nav-active",
               colorClasses[color],
             )}
           >

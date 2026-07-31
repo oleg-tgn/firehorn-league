@@ -56,8 +56,9 @@ export default function Sidebar({
               href={`#${id}`}
               onClick={(e) => handleClick(e, id)}
               className={cn(
-                "block rounded-lg px-4 py-2.5 text-sm font-medium leading-tight text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900",
-                activeId === id && "bg-gray-300 text-gray-900 hover:bg-gray-300",
+                "block rounded-lg px-4 py-2.5 text-sm font-medium leading-tight text-gray-500 transition-colors hover:bg-nav-active-muted hover:text-gray-900",
+                activeId === id &&
+                  "bg-nav-active-strong text-gray-900 hover:bg-nav-active-strong",
               )}
             >
               {label}

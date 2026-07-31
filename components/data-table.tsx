@@ -10,7 +10,10 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
-function DataTable({ className, ...props }: React.ComponentProps<typeof Table>) {
+function DataTable({
+  className,
+  ...props
+}: React.ComponentProps<typeof Table>) {
   return (
     <div className="overflow-x-auto rounded-lg border border-border bg-background">
       <Table className={cn("text-sm", className)} {...props} />
@@ -24,7 +27,10 @@ function DataTableHeader({
 }: React.ComponentProps<typeof TableHeader>) {
   return (
     <TableHeader
-      className={cn("[&_tr]:border-b [&_tr]:border-border [&_tr]:bg-muted/50", className)}
+      className={cn(
+        "[&_tr]:border-b [&_tr]:border-border [&_tr]:bg-muted/50 [&_tr]:hover:bg-muted/50",
+        className,
+      )}
       {...props}
     />
   );
@@ -36,7 +42,10 @@ function DataTableRow({
 }: React.ComponentProps<typeof TableRow>) {
   return (
     <TableRow
-      className={cn("border-b border-border last:border-0", className)}
+      className={cn(
+        "border-b border-border last:border-0 hover:bg-orange-100",
+        className,
+      )}
       {...props}
     />
   );

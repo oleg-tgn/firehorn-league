@@ -45,8 +45,8 @@ function NavLinks({
             onClick={onNavigate}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "transition-colors duration-300 hover:text-red-700",
-              isActive && "text-red-700",
+              "transition-colors duration-300 hover:text-nav-active",
+              isActive && "text-nav-active",
             )}
           >
             {t(label)}
@@ -119,7 +119,7 @@ export default function Header({
               <SheetTrigger
                 aria-label={t("menu")}
                 className={cn(
-                  "flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-red-700 lg:hidden",
+                  "flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-nav-active lg:hidden",
                   isMenuOpen && "invisible",
                 )}
               >
@@ -133,7 +133,7 @@ export default function Header({
                 <SheetHeader className="flex flex-row justify-end h-16 px-0">
                   <SheetClose
                     aria-label={t("menu")}
-                    className="flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-red-700"
+                    className="flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-nav-active"
                   >
                     <XIcon className="h-7 w-7" />
                   </SheetClose>

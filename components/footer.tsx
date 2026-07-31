@@ -15,7 +15,7 @@ export default function Footer() {
               <Link
                 key={href}
                 href={href}
-                className="transition-colors duration-300 uppercase hover:text-red-700"
+                className="transition-colors duration-300 uppercase hover:text-nav-active"
               >
                 {tNav(label)}
               </Link>
