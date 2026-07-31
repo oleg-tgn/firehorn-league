@@ -256,7 +256,7 @@ export function SortableDataTable<TData>({
                   <Button
                     variant="ghost"
                     size="default"
-                    className="pl-1.5!"
+                    className="pl-1.5! hover:border-border"
                     onClick={() => table.previousPage()}
                     disabled={!table.getCanPreviousPage()}
                   >
@@ -278,6 +278,7 @@ export function SortableDataTable<TData>({
                       <Button
                         variant={page === pageIndex + 1 ? "outline" : "ghost"}
                         size="icon"
+                        className="hover:border-border"
                         aria-current={
                           page === pageIndex + 1 ? "page" : undefined
                         }
@@ -292,7 +293,7 @@ export function SortableDataTable<TData>({
                   <Button
                     variant="ghost"
                     size="default"
-                    className="pr-1.5!"
+                    className="pr-1.5! hover:border-border"
                     onClick={() => table.nextPage()}
                     disabled={!table.getCanNextPage()}
                   >
