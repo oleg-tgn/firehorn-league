@@ -34,9 +34,9 @@ export default async function RootLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} className={openSans.variable}>
-      <body className="bg-zinc-100 font-sans antialiased">
+      <body className="flex min-h-screen flex-col bg-zinc-100 font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <div className="flex flex-1 flex-col">{children}</div>
           <Footer />
         </NextIntlClientProvider>
       </body>
