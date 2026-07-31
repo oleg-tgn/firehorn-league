@@ -45,6 +45,7 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
         firstName: player.firstName ?? "",
         nick: player.nick ?? "",
         lastName: player.lastName ?? "",
+        player: player.player ? String(player.player) : undefined,
       })),
     })),
     individualStandings: (tournament.individualStandings ?? []).map(
@@ -53,6 +54,7 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
         firstName: entry.firstName ?? "",
         nick: entry.nick ?? "",
         lastName: entry.lastName ?? "",
+        player: entry.player ? String(entry.player) : undefined,
       }),
     ),
     videos: (tournament.videos ?? []).map((video) => ({

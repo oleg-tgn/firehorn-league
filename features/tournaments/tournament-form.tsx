@@ -512,7 +512,7 @@ export function TournamentForm({
                     <FieldDescription>
                       Teams with their final place and roster.
                     </FieldDescription>
-                    <TeamFields control={form.control} />
+                    <TeamFields control={form.control} setValue={form.setValue} />
                   </Field>
                 </FieldGroup>
               </AccordionContent>
@@ -534,7 +534,10 @@ export function TournamentForm({
                     <FieldDescription>
                       Ranked list of players (podium and beyond).
                     </FieldDescription>
-                    <IndividualStandingFields control={form.control} />
+                    <IndividualStandingFields
+                      control={form.control}
+                      setValue={form.setValue}
+                    />
                   </Field>
                 </FieldGroup>
               </AccordionContent>

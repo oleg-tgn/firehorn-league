@@ -1,18 +1,26 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
-import { Control, Controller, useFieldArray } from "react-hook-form";
+import {
+  Control,
+  Controller,
+  useFieldArray,
+  type UseFormSetValue,
+} from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { PlayerPicker } from "@/features/players/player-picker";
 import type { TournamentFormValues } from "../schema";
 
 function PlayerFields({
   control,
+  setValue,
   teamIndex,
 }: {
   control: Control<TournamentFormValues>;
+  setValue: UseFormSetValue<TournamentFormValues>;
   teamIndex: number;
 }) {
   const { fields, append, remove } = useFieldArray({
@@ -24,6 +32,14 @@ function PlayerFields({
     <div className="flex flex-col gap-2 border-l border-border pl-4">
       {fields.map((item, playerIndex) => (
         <div key={item.id} className="flex items-end gap-2">
+          <PlayerPicker
+            control={control}
+            setValue={setValue}
+            playerField={`teams.${teamIndex}.players.${playerIndex}.player`}
+            firstNameField={`teams.${teamIndex}.players.${playerIndex}.firstName`}
+            nickField={`teams.${teamIndex}.players.${playerIndex}.nick`}
+            lastNameField={`teams.${teamIndex}.players.${playerIndex}.lastName`}
+          />
           <Controller
             name={`teams.${teamIndex}.players.${playerIndex}.firstName`}
             control={control}
@@ -108,7 +124,9 @@ function PlayerFields({
         variant="outline"
         size="sm"
         className="self-start"
-        onClick={() => append({ firstName: "", nick: "", lastName: "" })}
+        onClick={() =>
+          append({ firstName: "", nick: "", lastName: "", player: undefined })
+        }
       >
         <Plus /> Add player
       </Button>
@@ -118,8 +136,10 @@ function PlayerFields({
 
 export function TeamFields({
   control,
+  setValue,
 }: {
   control: Control<TournamentFormValues>;
+  setValue: UseFormSetValue<TournamentFormValues>;
 }) {
   const { fields, append, remove } = useFieldArray({
     control,
@@ -201,7 +221,11 @@ export function TeamFields({
             </Button>
           </div>
 
-          <PlayerFields control={control} teamIndex={teamIndex} />
+          <PlayerFields
+            control={control}
+            setValue={setValue}
+            teamIndex={teamIndex}
+          />
         </div>
       ))}
 

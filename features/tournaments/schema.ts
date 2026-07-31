@@ -9,6 +9,7 @@ const playerSchema = z.object({
   firstName: z.string().min(1, "Required"),
   nick: z.string(),
   lastName: z.string(),
+  player: z.string().optional(),
 });
 
 const teamSchema = z.object({
@@ -22,6 +23,7 @@ const individualStandingSchema = z.object({
   firstName: z.string().min(1, "Required"),
   nick: z.string(),
   lastName: z.string(),
+  player: z.string().optional(),
 });
 
 const videoSchema = z.object({

@@ -16,15 +16,20 @@ const LocalizedSchema = new Schema(
   { _id: false },
 );
 
+// Shared shape for recording a player's participation in a roster/standing
+// entry. `player` optionally links the entry to a stable Player identity so
+// results can be aggregated across tournaments; firstName/nick/lastName
+// remain the historical "as recorded at this tournament" display text
+// regardless of whether it's linked.
+const playerFields = {
+  firstName: { type: String, required: true },
+  nick: { type: String, default: "" },
+  lastName: { type: String, default: "" },
+  player: { type: Schema.Types.ObjectId, ref: "Player" },
+};
+
 // One player inside a team roster.
-const PlayerSchema = new Schema(
-  {
-    firstName: { type: String, required: true },
-    nick: { type: String, default: "" },
-    lastName: { type: String, default: "" },
-  },
-  { _id: false },
-);
+const PlayerSchema = new Schema(playerFields, { _id: false });
 
 // A team competing in the tournament.
 const TeamSchema = new Schema(
@@ -41,9 +46,7 @@ const TeamSchema = new Schema(
 const IndividualStandingSchema = new Schema(
   {
     place: { type: Number, required: true },
-    firstName: { type: String, required: true },
-    nick: { type: String, default: "" },
-    lastName: { type: String, default: "" },
+    ...playerFields,
   },
   { _id: false },
 );
