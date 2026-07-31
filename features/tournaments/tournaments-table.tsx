@@ -10,6 +10,7 @@ import {
   SortableHeader,
 } from "@/components/sortable-data-table";
 import type { TournamentDTO } from "@/features/tournaments/queries";
+import { formatTournamentDate } from "@/lib/utils";
 
 function tournamentTitle(tournament: TournamentDTO): string {
   return tournament.title?.ru || tournament.title?.en || "";
@@ -20,9 +21,7 @@ function matchesQuery(tournament: TournamentDTO, query: string): boolean {
   if (words.length === 0) return true;
   const fields = [
     tournamentTitle(tournament).toLowerCase(),
-    tournament.date
-      ? new Date(tournament.date).toLocaleDateString().toLowerCase()
-      : "",
+    formatTournamentDate(tournament.date, "ru").toLowerCase(),
     String(tournament.number ?? ""),
   ];
   return words.every((word) => fields.some((field) => field.includes(word)));
@@ -50,7 +49,7 @@ export function TournamentsTable({ data }: { data: TournamentDTO[] }) {
         header: ({ column }) => <SortableHeader label="Date" column={column} />,
         cell: ({ row }) =>
           row.original.date
-            ? new Date(row.original.date).toLocaleDateString()
+            ? formatTournamentDate(row.original.date, "ru")
             : "—",
       },
       {
