@@ -27,7 +27,7 @@ export function IndividualStandingFields({
   });
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 pb-15">
       {fields.map((item, index) => (
         <div key={item.id} className="flex items-end gap-2">
           <PlayerPicker
