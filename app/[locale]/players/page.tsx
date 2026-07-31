@@ -129,8 +129,18 @@ export default async function PlayersPage({ params, searchParams }: Props) {
                   <DataTableRow>
                     <DataTableHead className="w-10">{t("rank")}</DataTableHead>
                     <DataTableHead>{t("player")}</DataTableHead>
-                    <DataTableHead>{t("played")}</DataTableHead>
-                    <DataTableHead>{t("wins")}</DataTableHead>
+                    <DataTableHead className="w-20 whitespace-normal">
+                      {t("played")}
+                    </DataTableHead>
+                    <DataTableHead className="w-16 whitespace-normal">
+                      {t("gold")}
+                    </DataTableHead>
+                    <DataTableHead className="w-16 whitespace-normal">
+                      {t("silver")}
+                    </DataTableHead>
+                    <DataTableHead className="w-16 whitespace-normal">
+                      {t("bronze")}
+                    </DataTableHead>
                   </DataTableRow>
                 </DataTableHeader>
                 <DataTableBody>
@@ -139,11 +149,16 @@ export default async function PlayersPage({ params, searchParams }: Props) {
                       <DataTableCell className="text-zinc-400">
                         {(currentPage - 1) * PAGE_SIZE + index + 1}
                       </DataTableCell>
-                      <DataTableCell className="font-medium text-zinc-700">
+                      <DataTableCell
+                        className="max-w-40 truncate font-medium text-zinc-700 sm:max-w-xs"
+                        title={row.displayName}
+                      >
                         {row.displayName}
                       </DataTableCell>
                       <DataTableCell>{row.played}</DataTableCell>
-                      <DataTableCell>{row.wins}</DataTableCell>
+                      <DataTableCell>{row.gold}</DataTableCell>
+                      <DataTableCell>{row.silver}</DataTableCell>
+                      <DataTableCell>{row.bronze}</DataTableCell>
                     </DataTableRow>
                   ))}
                 </DataTableBody>
