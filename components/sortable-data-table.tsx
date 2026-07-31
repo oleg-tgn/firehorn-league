@@ -19,6 +19,7 @@ import {
   ArrowUpDown,
   ChevronLeft,
   ChevronRight,
+  RotateCcw,
   Search,
 } from "lucide-react";
 
@@ -111,7 +112,18 @@ type SortableDataTableProps<TData> = {
   rowNumberLabel?: string;
   previousPageLabel?: string;
   nextPageLabel?: string;
+  resetLabel?: string;
 };
+
+function isSameSorting(a: SortingState, b: SortingState): boolean {
+  return (
+    a.length === b.length &&
+    a.every((sort, index) => {
+      const other = b[index];
+      return sort.id === other.id && sort.desc === other.desc;
+    })
+  );
+}
 
 export function SortableDataTable<TData>({
   columns,
@@ -126,9 +138,16 @@ export function SortableDataTable<TData>({
   rowNumberLabel,
   previousPageLabel,
   nextPageLabel,
+  resetLabel,
 }: SortableDataTableProps<TData>) {
   const [globalFilter, setGlobalFilter] = useState("");
   const [sorting, setSorting] = useState<SortingState>(initialSorting);
+  const isDirty =
+    globalFilter !== "" || !isSameSorting(sorting, initialSorting);
+  const handleReset = () => {
+    setGlobalFilter("");
+    setSorting(initialSorting);
+  };
 
   const table = useReactTable({
     data,
@@ -155,15 +174,28 @@ export function SortableDataTable<TData>({
   return (
     <div className="flex flex-col gap-6">
       {enableSearch && (
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-zinc-400" />
-          <Input
-            type="search"
-            value={globalFilter}
-            onChange={(event) => setGlobalFilter(event.target.value)}
-            placeholder={searchPlaceholder}
-            className="bg-white pl-8"
-          />
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-zinc-400" />
+            <Input
+              type="search"
+              value={globalFilter}
+              onChange={(event) => setGlobalFilter(event.target.value)}
+              placeholder={searchPlaceholder}
+              className="bg-white pl-8"
+            />
+          </div>
+          {resetLabel && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleReset}
+              disabled={!isDirty}
+            >
+              <RotateCcw />
+              <span className="hidden sm:block">{resetLabel}</span>
+            </Button>
+          )}
         </div>
       )}
 

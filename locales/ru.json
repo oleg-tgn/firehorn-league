@@ -60,6 +60,7 @@
     "noResults": "Игроки не найдены.",
     "searchPlaceholder": "Поиск игрока…",
     "previousPage": "Назад",
-    "nextPage": "Вперёд"
+    "nextPage": "Вперёд",
+    "reset": "Сбросить"
   }
 }

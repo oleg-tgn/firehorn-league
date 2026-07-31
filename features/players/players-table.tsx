@@ -103,6 +103,7 @@ export function PlayersTable({ data }: { data: PlayerStatsRow[] }) {
       noResultsMessage={t("noResults")}
       previousPageLabel={t("previousPage")}
       nextPageLabel={t("nextPage")}
+      resetLabel={t("reset")}
     />
   );
 }

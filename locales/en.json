@@ -60,6 +60,7 @@
     "noResults": "No players found.",
     "searchPlaceholder": "Search player…",
     "previousPage": "Previous",
-    "nextPage": "Next"
+    "nextPage": "Next",
+    "reset": "Reset"
   }
 }
