@@ -20,6 +20,7 @@ function isDuplicateKeyError(err: unknown): boolean {
 function revalidateTournamentPages() {
   revalidatePath("/[locale]", "page");
   revalidatePath("/[locale]/tournaments/[id]", "page");
+  revalidatePath("/[locale]/players", "page");
 }
 
 export async function createTournament(

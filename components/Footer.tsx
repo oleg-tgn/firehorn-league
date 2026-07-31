@@ -1,11 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import SocialLinks from "./SocialLinks";
-
-const navLinks = [
-  { href: "/", label: "home" },
-  { href: "/about", label: "about" },
-] as const;
+import { navLinks } from "@/lib/nav-links";
 
 export default function Footer() {
   const tNav = useTranslations("nav");

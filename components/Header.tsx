@@ -12,21 +12,16 @@ import {
   SheetClose,
   SheetContent,
   SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from "./ui/sheet";
 import { cn } from "@/lib/utils";
+import { navLinks } from "@/lib/nav-links";
 
 type Props = {
   topScrollFull?: boolean;
   topScrollHeight?: number;
   animated?: boolean;
 };
-
-const navLinks = [
-  { href: "/", label: "home" },
-  { href: "/about", label: "about" },
-] as const;
 
 function NavLinks({
   className,
