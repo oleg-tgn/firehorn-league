@@ -1,15 +1,8 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
-import {
-  DataTable,
-  DataTableBody,
-  DataTableCell,
-  DataTableHead,
-  DataTableHeader,
-  DataTableRow,
-} from "@/components/data-table";
 import { getAllTournaments } from "@/features/tournaments/queries";
+import { TournamentsTable } from "@/features/tournaments/tournaments-table";
 
 export const dynamic = "force-dynamic";
 
@@ -25,43 +18,7 @@ export default async function AdminPage() {
         </Button>
       </div>
 
-      <DataTable>
-        <DataTableHeader>
-          <DataTableRow>
-            <DataTableHead>#</DataTableHead>
-            <DataTableHead>Title</DataTableHead>
-            <DataTableHead>Date</DataTableHead>
-            <DataTableHead />
-          </DataTableRow>
-        </DataTableHeader>
-        <DataTableBody>
-          {tournaments.length === 0 ? (
-            <DataTableRow>
-              <DataTableCell
-                colSpan={4}
-                className="py-6 text-center text-muted-foreground"
-              >
-                No tournaments yet.
-              </DataTableCell>
-            </DataTableRow>
-          ) : (
-            tournaments.map((t) => (
-              <DataTableRow key={t._id}>
-                <DataTableCell>{t.number}</DataTableCell>
-                <DataTableCell>{t.title?.ru || t.title?.en}</DataTableCell>
-                <DataTableCell>
-                  {t.date ? new Date(t.date).toLocaleDateString() : "—"}
-                </DataTableCell>
-                <DataTableCell className="text-right">
-                  <Button asChild variant="outline" size="sm">
-                    <Link href={`/admin/edit/${t._id}`}>Edit</Link>
-                  </Button>
-                </DataTableCell>
-              </DataTableRow>
-            ))
-          )}
-        </DataTableBody>
-      </DataTable>
+      <TournamentsTable data={tournaments} />
     </div>
   );
 }

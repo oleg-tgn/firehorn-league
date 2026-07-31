@@ -113,10 +113,10 @@ export default async function TournamentPage({ params }: Props) {
       <TournamentBanner tournament={tournament} locale={locale} />
 
       <main className="px-8 py-12">
-        <div className="mx-auto flex max-w-300 items-start gap-12">
+        <div className="mx-auto flex max-w-6xl items-start gap-12">
           <SidebarSections
             items={sections}
-            contentClassName="flex min-w-0 max-w-215 flex-1 flex-col gap-12"
+            contentClassName="flex min-w-0 max-w-4xl flex-1 flex-col gap-12"
           >
             {sections.map((section) => (
               <section
