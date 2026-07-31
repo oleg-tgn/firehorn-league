@@ -5,7 +5,7 @@ import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import Footer from "@/components/Footer";
+import Footer from "@/components/footer";
 
 const openSans = Open_Sans({
   subsets: ["latin", "cyrillic"],

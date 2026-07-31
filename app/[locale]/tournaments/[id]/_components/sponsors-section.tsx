@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
-import SectionHeading from "@/components/SectionHeading";
+import SectionHeading from "@/components/section-heading";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
 type Props = {

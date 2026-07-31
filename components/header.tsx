@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { MenuIcon, XIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import SocialLinks from "./SocialLinks";
-import LanguageSwitcher from "./LanguageSwitcher";
+import SocialLinks from "./social-links";
+import LanguageSwitcher from "./language-switcher";
 import {
   Sheet,
   SheetClose,

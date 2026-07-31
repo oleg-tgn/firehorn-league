@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import SocialLinks from "./SocialLinks";
+import SocialLinks from "./social-links";
 import { navLinks } from "@/lib/nav-links";
 
 export default function Footer() {

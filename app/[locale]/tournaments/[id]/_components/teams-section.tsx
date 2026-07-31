@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import SectionHeading from "@/components/SectionHeading";
+import SectionHeading from "@/components/section-heading";
 import { formatPlayerName } from "@/features/tournaments/format-player-name";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 

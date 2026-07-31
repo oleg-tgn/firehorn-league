@@ -1,7 +1,7 @@
-import Header from "@/components/Header";
-import VideoHero from "./_components/VideoHero";
-import TournamentCard from "./_components/TournamentCard";
-import SectionHeading from "@/components/SectionHeading";
+import Header from "@/components/header";
+import VideoHero from "./_components/video-hero";
+import TournamentCard from "./_components/tournament-card";
+import SectionHeading from "@/components/section-heading";
 import { getAllTournaments } from "@/features/tournaments/queries";
 import { getTranslations } from "next-intl/server";
 

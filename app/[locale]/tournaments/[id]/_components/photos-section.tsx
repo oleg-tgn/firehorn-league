@@ -3,10 +3,10 @@ import { FaVk } from "react-icons/fa";
 import { SiGooglephotos } from "react-icons/si";
 import { FiExternalLink } from "react-icons/fi";
 
-import SectionHeading from "@/components/SectionHeading";
+import SectionHeading from "@/components/section-heading";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
-import PhotoGallery from "./PhotoGallery";
+import PhotoGallery from "./photo-gallery";
 
 type Props = {
   photos: TournamentDTO["photos"];

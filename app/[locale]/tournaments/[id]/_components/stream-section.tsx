@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
-import IframeWithLoader from "@/components/IframeWithLoader";
-import SectionHeading from "@/components/SectionHeading";
+import IframeWithLoader from "@/components/iframe-with-loader";
+import SectionHeading from "@/components/section-heading";
 import type { TournamentDTO } from "@/features/tournaments/queries";
 
 type Props = {

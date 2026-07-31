@@ -13,7 +13,7 @@ import {
   type RefObject,
 } from "react";
 import useScrollSpy from "react-use-scrollspy";
-import Sidebar, { NAVBAR_OFFSET, type SidebarItem } from "@/components/Sidebar";
+import Sidebar, { NAVBAR_OFFSET, type SidebarItem } from "@/components/sidebar";
 
 // react-use-scrollspy activates a section only when its top strictly
 // crosses the offset line. A click scrolls a section to sit exactly at

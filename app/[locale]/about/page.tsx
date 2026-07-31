@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Header from "@/components/Header";
-import SectionHeading from "@/components/SectionHeading";
+import Header from "@/components/header";
+import SectionHeading from "@/components/section-heading";
 import { getTranslations } from "next-intl/server";
 
 const founders = [

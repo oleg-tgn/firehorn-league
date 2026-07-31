@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import Header from "@/components/Header";
-import SidebarSections from "@/components/SidebarSections";
+import Header from "@/components/header";
+import SidebarSections from "@/components/sidebar-sections";
 
 import { getTranslations } from "next-intl/server";
 
@@ -11,14 +11,14 @@ import {
   getTournamentBySlug,
 } from "@/features/tournaments/queries";
 import { AppLocale } from "@/data/types";
-import TournamentBanner from "./_components/TournamentBanner";
-import TournamentNav from "./_components/TournamentNav";
-import StreamSection from "./_components/StreamSection";
-import BracketSection from "./_components/BracketSection";
-import IndividualStandingsSection from "./_components/IndividualStandingsSection";
-import TeamsSection from "./_components/TeamsSection";
-import PhotosSection from "./_components/PhotosSection";
-import SponsorsSection from "./_components/SponsorsSection";
+import TournamentBanner from "./_components/tournament-banner";
+import TournamentNav from "./_components/tournament-nav";
+import StreamSection from "./_components/stream-section";
+import BracketSection from "./_components/bracket-section";
+import IndividualStandingsSection from "./_components/individual-standings-section";
+import TeamsSection from "./_components/teams-section";
+import PhotosSection from "./_components/photos-section";
+import SponsorsSection from "./_components/sponsors-section";
 
 type Props = {
   params: Promise<{ id: string; locale: string }>;
