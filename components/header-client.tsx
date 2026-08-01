@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { MenuIcon, XIcon } from "lucide-react";
@@ -78,12 +77,12 @@ function DesktopNav({
                 {tournaments.map((tournament) => (
                   <li key={tournament._id}>
                     <NavigationMenuLink asChild>
-                      <NextLink href={`/tournaments/${tournament.slug}`}>
+                      <Link href={`/tournaments/${tournament.slug}`}>
                         <span className="text-zinc-400">
                           #{tournament.number}
                         </span>{" "}
                         {tournament.title[locale]}
-                      </NextLink>
+                      </Link>
                     </NavigationMenuLink>
                   </li>
                 ))}
@@ -149,7 +148,7 @@ function MobileNav({
               <ul className="flex flex-col gap-3">
                 {tournaments.map((tournament) => (
                   <li key={tournament._id}>
-                    <NextLink
+                    <Link
                       href={`/tournaments/${tournament.slug}`}
                       onClick={onNavigate}
                       className="transition-colors duration-300 hover:text-nav-active"
@@ -158,7 +157,7 @@ function MobileNav({
                         #{tournament.number}
                       </span>{" "}
                       {tournament.title[locale]}
-                    </NextLink>
+                    </Link>
                   </li>
                 ))}
               </ul>
