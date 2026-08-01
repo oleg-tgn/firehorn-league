@@ -5,6 +5,7 @@ import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import Header from "@/components/header";
 import Footer from "@/components/footer";
 
 const openSans = Open_Sans({
@@ -36,6 +37,7 @@ export default async function RootLayout({ children, params }: Props) {
     <html lang={locale} className={openSans.variable}>
       <body className="flex min-h-screen flex-col bg-zinc-100 font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
+          <Header />
           <div className="flex flex-1 flex-col">{children}</div>
           <Footer />
         </NextIntlClientProvider>

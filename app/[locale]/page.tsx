@@ -1,4 +1,3 @@
-import Header from "@/components/header";
 import VideoHero from "./_components/video-hero";
 import TournamentCard from "./_components/tournament-card";
 import SectionHeading from "@/components/section-heading";
@@ -11,7 +10,6 @@ export default async function HomePage() {
 
   return (
     <div>
-      <Header topScrollFull />
       <VideoHero />
       <main className="py-8 px-8">
         <div className="mx-auto w-full max-w-7xl">

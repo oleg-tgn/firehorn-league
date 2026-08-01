@@ -37,9 +37,6 @@ import type { AppLocale } from "@/data/types";
 
 type Props = {
   tournaments: TournamentDTO[];
-  topScrollFull?: boolean;
-  topScrollHeight?: number;
-  animated?: boolean;
 };
 
 // Home is dropped from the header nav — the logo already links there. It
@@ -191,30 +188,29 @@ function MobileNav({
   );
 }
 
-export default function HeaderClient({
-  tournaments,
-  topScrollFull = false,
-  topScrollHeight = 200,
-  animated = true,
-}: Props) {
+export default function HeaderClient({ tournaments }: Props) {
   const t = useTranslations("nav");
-  const [scrolled, setScrolled] = useState(!animated);
-  const [ready, setReady] = useState(!animated);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [homeScrolled, setHomeScrolled] = useState(false);
+  const [homeReady, setHomeReady] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const scrolled = isHome ? homeScrolled : true;
+  const ready = isHome ? homeReady : true;
 
   useEffect(() => {
-    if (!animated) return;
+    if (!isHome) return;
     const onScroll = () => {
-      const scrollHeight = topScrollFull
-        ? window.innerHeight * 0.25
-        : topScrollHeight;
-      setScrolled(window.scrollY > scrollHeight);
+      setHomeScrolled(window.scrollY > window.innerHeight * 0.25);
     };
     onScroll();
-    requestAnimationFrame(() => setReady(true));
+    const raf = requestAnimationFrame(() => setHomeReady(true));
     window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [animated, topScrollFull, topScrollHeight]);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isHome]);
 
   return (
     <>

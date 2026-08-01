@@ -1,4 +1,3 @@
-import Header from "@/components/header";
 import { getTranslations } from "next-intl/server";
 
 import { getPlayerStats } from "@/features/players/stats-queries";
@@ -10,8 +9,6 @@ export default async function PlayersPage() {
 
   return (
     <div>
-      <Header animated={false} />
-
       <main className="px-6 pt-28 pb-12 sm:pt-32">
         <div className="mx-auto flex max-w-4xl flex-col gap-6">
           {allStats.length === 0 ? (

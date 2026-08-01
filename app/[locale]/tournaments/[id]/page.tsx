@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import Header from "@/components/header";
 import SidebarSections from "@/components/sidebar-sections";
 
 import { getTranslations } from "next-intl/server";
@@ -108,8 +107,6 @@ export default async function TournamentPage({ params }: Props) {
 
   return (
     <div>
-      <Header animated={false} />
-
       <TournamentBanner tournament={tournament} locale={locale} />
 
       <main className="px-8 py-12">

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Header from "@/components/header";
 import SectionHeading from "@/components/section-heading";
 import { getTranslations } from "next-intl/server";
 
@@ -14,8 +13,6 @@ export default async function AboutPage() {
 
   return (
     <div>
-      <Header animated={false} />
-
       <main className="px-6 pt-28 pb-12 sm:pt-32">
         <div className="mx-auto flex max-w-3xl flex-col gap-16">
           <section className="flex flex-col gap-4">
