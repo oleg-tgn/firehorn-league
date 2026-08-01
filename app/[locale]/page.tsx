@@ -2,9 +2,17 @@ import VideoHero from "./_components/video-hero";
 import TournamentCard from "./_components/tournament-card";
 import SectionHeading from "@/components/section-heading";
 import { getAllTournaments } from "@/features/tournaments/queries";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppLocale } from "@/data/types";
 
-export default async function HomePage() {
+type Props = {
+  params: Promise<{ locale: AppLocale }>;
+};
+
+export default async function HomePage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   const t = await getTranslations("home");
   const tournaments = await getAllTournaments();
 

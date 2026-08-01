@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 
 import SidebarSections from "@/components/sidebar-sections";
 
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import {
   getAllTournaments,
   getTournamentBySlug,
 } from "@/features/tournaments/queries";
 import { AppLocale } from "@/data/types";
+import { routing } from "@/i18n/routing";
 import TournamentBanner from "./_components/tournament-banner";
 import TournamentNav from "./_components/tournament-nav";
 import StreamSection from "./_components/stream-section";
@@ -30,9 +31,18 @@ type Section = {
   content: ReactNode;
 };
 
+export async function generateStaticParams() {
+  const tournaments = await getAllTournaments();
+  return routing.locales.flatMap((locale) =>
+    tournaments.map((tournament) => ({ locale, id: tournament.slug })),
+  );
+}
+
 export default async function TournamentPage({ params }: Props) {
   const { id, locale: rawLocale } = await params;
   const locale = rawLocale as AppLocale;
+  setRequestLocale(locale);
+
   const t = await getTranslations("tournament");
 
   const tournament = await getTournamentBySlug(id);

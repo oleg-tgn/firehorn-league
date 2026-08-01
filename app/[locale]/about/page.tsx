@@ -1,13 +1,21 @@
 import Image from "next/image";
 import SectionHeading from "@/components/section-heading";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppLocale } from "@/data/types";
 
 const founders = [
   { id: "sorokin", icon: "/shako.webp" },
   { id: "stelmakh", icon: "/garen.webp" },
 ];
 
-export default async function AboutPage() {
+type Props = {
+  params: Promise<{ locale: AppLocale }>;
+};
+
+export default async function AboutPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   const t = await getTranslations("about");
   const body = t.raw("nameOrigin.body") as string[];
 
