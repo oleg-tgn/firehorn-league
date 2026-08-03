@@ -73,19 +73,36 @@ function DesktopNav({
           </NavigationMenuTrigger>
           <NavigationMenuContent className="w-xl max-w-[90vw] md:w-xl">
             {tournaments.length > 0 ? (
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-0.5 text-base normal-case">
-                {tournaments.map((tournament) => (
-                  <li key={tournament._id}>
-                    <NavigationMenuLink asChild>
-                      <Link href={`/tournaments/${tournament.slug}`}>
-                        <span className="text-zinc-400">
-                          #{tournament.number}
-                        </span>{" "}
-                        {tournament.title[locale]}
-                      </Link>
-                    </NavigationMenuLink>
-                  </li>
-                ))}
+              <ul
+                className="grid grid-flow-col gap-x-6 gap-y-0.5 text-base normal-case"
+                style={{
+                  gridTemplateRows: `repeat(${Math.ceil(tournaments.length / 2)}, auto)`,
+                }}
+              >
+                {tournaments.map((tournament) => {
+                  const isActive =
+                    pathname === `/tournaments/${tournament.slug}`;
+
+                  return (
+                    <li key={tournament._id}>
+                      <NavigationMenuLink
+                        asChild
+                        className={cn(
+                          "text-gray-500 hover:bg-nav-active-muted hover:text-gray-900",
+                          isActive &&
+                            "bg-nav-active-strong text-gray-900 hover:bg-nav-active-strong",
+                        )}
+                      >
+                        <Link href={`/tournaments/${tournament.slug}`}>
+                          <span className="text-zinc-400">
+                            #{tournament.number}
+                          </span>{" "}
+                          {tournament.title[locale]}
+                        </Link>
+                      </NavigationMenuLink>
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
           </NavigationMenuContent>
@@ -146,20 +163,26 @@ function MobileNav({
           {tournaments.length > 0 ? (
             <AccordionContent className="max-h-64 overflow-y-auto px-0! pt-4 pb-0 text-base normal-case text-zinc-400 [&_a]:no-underline">
               <ul className="flex flex-col gap-3">
-                {tournaments.map((tournament) => (
-                  <li key={tournament._id}>
-                    <Link
-                      href={`/tournaments/${tournament.slug}`}
-                      onClick={onNavigate}
-                      className="transition-colors duration-300 hover:text-nav-active"
-                    >
-                      <span className="text-zinc-400">
-                        #{tournament.number}
-                      </span>{" "}
-                      {tournament.title[locale]}
-                    </Link>
-                  </li>
-                ))}
+                {tournaments.map((tournament) => {
+                  const isActive =
+                    pathname === `/tournaments/${tournament.slug}`;
+
+                  return (
+                    <li key={tournament._id}>
+                      <Link
+                        href={`/tournaments/${tournament.slug}`}
+                        onClick={onNavigate}
+                        className={cn(
+                          "transition-colors duration-300 hover:text-nav-active",
+                          isActive && "text-nav-active",
+                        )}
+                      >
+                        <span>#{tournament.number}</span>{" "}
+                        {tournament.title[locale]}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </AccordionContent>
           ) : null}
