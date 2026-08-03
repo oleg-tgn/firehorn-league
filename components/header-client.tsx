@@ -88,9 +88,9 @@ function DesktopNav({
                       <NavigationMenuLink
                         asChild
                         className={cn(
-                          "text-gray-500 hover:bg-nav-active-muted hover:text-gray-900",
+                          "text-gray-800 hover:bg-nav-active-muted",
                           isActive &&
-                            "bg-nav-active-strong text-gray-900 hover:bg-nav-active-strong",
+                            "bg-nav-active-strong hover:bg-nav-active-strong",
                         )}
                       >
                         <Link href={`/tournaments/${tournament.slug}`}>
