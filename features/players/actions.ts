@@ -6,6 +6,8 @@ import { PlayerModel } from "@/models/Player";
 import { searchPlayers, type PlayerDTO } from "./queries";
 import { getPlayerHistory, type PlayerHistoryRow } from "./stats-queries";
 
+const GENERIC_ERROR = "Something went wrong. Please try again.";
+
 export async function getPlayerHistoryAction(
   playerId: string,
 ): Promise<PlayerHistoryRow[]> {
@@ -44,9 +46,7 @@ export async function createPlayerAction(input: {
       player: JSON.parse(JSON.stringify(doc)) as PlayerDTO,
     };
   } catch (err: unknown) {
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : String(err),
-    };
+    console.error("createPlayerAction failed", err);
+    return { ok: false, error: GENERIC_ERROR };
   }
 }

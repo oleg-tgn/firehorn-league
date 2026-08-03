@@ -40,10 +40,8 @@ export async function login(
 
     return { ok: true };
   } catch (err: unknown) {
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : String(err),
-    };
+    console.error("login failed", err);
+    return { ok: false, error: GENERIC_ERROR };
   }
 }
 

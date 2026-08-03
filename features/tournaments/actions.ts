@@ -8,6 +8,8 @@ import { TournamentModel } from "@/models/Tournament";
 import { tournamentSchema, type TournamentFormValues } from "./schema";
 import type { TournamentSubmitResult } from "./tournament-form";
 
+const GENERIC_ERROR = "Something went wrong. Please try again.";
+
 function isDuplicateKeyError(err: unknown): boolean {
   return (
     typeof err === "object" &&
@@ -89,10 +91,8 @@ export async function createTournament(
         error: "A tournament with this number or slug already exists.",
       };
     }
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : String(err),
-    };
+    console.error("createTournament failed", err);
+    return { ok: false, error: GENERIC_ERROR };
   }
 }
 
@@ -171,9 +171,7 @@ export async function updateTournament(
         error: "A tournament with this number or slug already exists.",
       };
     }
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : String(err),
-    };
+    console.error("updateTournament failed", err);
+    return { ok: false, error: GENERIC_ERROR };
   }
 }
