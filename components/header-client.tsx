@@ -42,6 +42,11 @@ type Props = {
 // stays in navLinks (and the footer) since the footer has no logo shortcut.
 const headerLinks = navLinks.filter((link) => link.href !== "/");
 
+// Shared by the top-level nav items in both the desktop bar and the mobile
+// sheet (Tournaments, News, About, Contacts, ...).
+const navItemClass =
+  "uppercase tracking-wide transition-colors duration-300 hover:text-nav-active";
+
 function DesktopNav({
   tournaments,
   className,
@@ -54,9 +59,6 @@ function DesktopNav({
   const pathname = usePathname();
   const tournamentsActive = pathname.startsWith("/tournaments");
 
-  const itemClass =
-    "transition-colors duration-300 uppercase hover:text-nav-active";
-
   return (
     <NavigationMenu viewport={false} className={className}>
       <NavigationMenuList className="gap-6 lg:gap-10">
@@ -65,7 +67,7 @@ function DesktopNav({
             className={cn(
               navigationMenuTriggerStyle(),
               "h-auto bg-transparent p-0 text-base font-normal hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent",
-              itemClass,
+              navItemClass,
               tournamentsActive && "text-nav-active",
             )}
           >
@@ -114,12 +116,12 @@ function DesktopNav({
             <NavigationMenuItem key={href}>
               <NavigationMenuLink
                 asChild
-                className="bg-transparent p-0 hover:bg-transparent focus:bg-transparent"
+                className="bg-transparent p-0 text-base hover:bg-transparent focus:bg-transparent"
               >
                 <Link
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={cn(itemClass, isActive && "text-nav-active")}
+                  className={cn(navItemClass, isActive && "text-nav-active")}
                 >
                   {t(label)}
                 </Link>
@@ -154,7 +156,8 @@ function MobileNav({
         <AccordionItem value="tournaments" className="rounded-none">
           <AccordionTrigger
             className={cn(
-              "border-none bg-transparent p-0 text-lg uppercase text-zinc-100 hover:bg-transparent hover:text-nav-active",
+              "border-none bg-transparent p-0 text-lg text-zinc-100 hover:bg-transparent",
+              navItemClass,
               tournamentsActive && "text-nav-active",
             )}
           >
@@ -173,7 +176,7 @@ function MobileNav({
                         href={`/tournaments/${tournament.slug}`}
                         onClick={onNavigate}
                         className={cn(
-                          "transition-colors duration-300 hover:text-nav-active",
+                          "transition-colors duration-300 hover:text-nav-active!",
                           isActive && "text-nav-active",
                         )}
                       >
@@ -197,10 +200,7 @@ function MobileNav({
             href={href}
             onClick={onNavigate}
             aria-current={isActive ? "page" : undefined}
-            className={cn(
-              "transition-colors duration-300 hover:text-nav-active",
-              isActive && "text-nav-active",
-            )}
+            className={cn(navItemClass, isActive && "text-nav-active")}
           >
             {t(label)}
           </Link>
@@ -275,8 +275,7 @@ export default function HeaderClient({ tournaments }: Props) {
               <SheetTrigger
                 aria-label={t("menu")}
                 className={cn(
-                  "flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-nav-active lg:hidden",
-                  isMenuOpen && "invisible",
+                  "flex h-9 w-9 rounded items-center justify-center text-zinc-100 transition-colors duration-300 hover:bg-white/10 lg:hidden",
                 )}
               >
                 <MenuIcon className="h-7 w-7" />
@@ -289,7 +288,7 @@ export default function HeaderClient({ tournaments }: Props) {
                 <SheetHeader className="flex flex-row justify-end h-16 px-0">
                   <SheetClose
                     aria-label={t("menu")}
-                    className="flex h-7 w-7 items-center justify-center text-zinc-100 transition-colors duration-300 hover:text-nav-active"
+                    className="flex h-9 w-9 items-center justify-center rounded text-zinc-100 transition-colors duration-300 hover:bg-white/10"
                   >
                     <XIcon className="h-7 w-7" />
                   </SheetClose>
