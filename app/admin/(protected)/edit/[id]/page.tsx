@@ -32,8 +32,6 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
       mapsUrl: tournament.venue?.mapsUrl ?? "",
     },
     bracket: {
-      format: tournament.bracket?.format ?? "",
-      finalScore: tournament.bracket?.finalScore ?? "",
       notes: tournament.bracket?.notes ?? "",
       challongeId: tournament.bracket?.challongeId ?? "",
     },

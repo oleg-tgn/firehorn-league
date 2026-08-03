@@ -59,8 +59,6 @@ export const tournamentSchema = z.object({
     mapsUrl: z.string(),
   }),
   bracket: z.object({
-    format: z.string().optional(),
-    finalScore: z.string().optional(),
     notes: z.string().optional(),
     challongeId: z.string(),
   }),
@@ -87,8 +85,6 @@ export const emptyTournamentValues: TournamentFormValues = {
     mapsUrl: "",
   },
   bracket: {
-    format: "",
-    finalScore: "",
     notes: "",
     challongeId: "",
   },

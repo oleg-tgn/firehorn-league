@@ -81,8 +81,6 @@ const SponsorSchema = new Schema(
 // Tournament bracket / format details.
 const BracketSchema = new Schema(
   {
-    format: { type: String, default: "" }, // e.g. "Double elimination, Bo3"
-    finalScore: { type: String, default: "" }, // e.g. "2:0"
     notes: { type: String, default: "" },
     challongeId: { type: String, default: "" }, // Challonge embed id
   },

@@ -397,48 +397,6 @@ export function TournamentForm({
               <AccordionContent>
                 <FieldGroup>
                   <Controller
-                    name="bracket.format"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="f-bracket-format">
-                          Format
-                        </FieldLabel>
-                        <Input
-                          {...field}
-                          id="f-bracket-format"
-                          aria-invalid={fieldState.invalid}
-                          autoComplete="off"
-                        />
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </Field>
-                    )}
-                  />
-
-                  <Controller
-                    name="bracket.finalScore"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="f-bracket-score">
-                          Final Score
-                        </FieldLabel>
-                        <Input
-                          {...field}
-                          id="f-bracket-score"
-                          aria-invalid={fieldState.invalid}
-                          autoComplete="off"
-                        />
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </Field>
-                    )}
-                  />
-
-                  <Controller
                     name="bracket.challongeId"
                     control={form.control}
                     render={({ field, fieldState }) => (
