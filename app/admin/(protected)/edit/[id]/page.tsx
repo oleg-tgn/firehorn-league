@@ -19,7 +19,6 @@ function toFormValues(tournament: TournamentDTO): TournamentFormValues {
     format: tournament.format === "individual" ? "individual" : "team",
     banner: {
       desktop: tournament.banner?.desktop ?? "",
-      mobile: tournament.banner?.mobile ?? "",
     },
     venue: {
       name: {

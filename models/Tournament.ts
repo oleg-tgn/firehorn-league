@@ -98,12 +98,10 @@ const VenueSchema = new Schema(
   { _id: false },
 );
 
-// Banner images (Cloudinary secure_urls, or legacy local /public paths),
-// separate for desktop and mobile.
+// Banner image (Cloudinary secure_url, or legacy local /public path).
 const BannerSchema = new Schema(
   {
     desktop: { type: String, default: "" },
-    mobile: { type: String, default: "" },
   },
   { _id: false },
 );

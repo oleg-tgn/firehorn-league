@@ -52,7 +52,6 @@ export const tournamentSchema = z.object({
   format: z.enum(["team", "individual"], { message: "Select a format" }),
   banner: z.object({
     desktop: z.string(),
-    mobile: z.string(),
   }),
   venue: z.object({
     name: localizedSchema,
@@ -81,7 +80,7 @@ export const emptyTournamentValues: TournamentFormValues = {
   title: { ru: "", en: "" },
   date: "",
   format: "team",
-  banner: { desktop: "", mobile: "" },
+  banner: { desktop: "" },
   venue: {
     name: { ru: "", en: "" },
     address: { ru: "", en: "" },

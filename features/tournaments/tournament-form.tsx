@@ -331,20 +331,7 @@ export function TournamentForm({
                     control={form.control}
                     render={({ field }) => (
                       <CloudinaryImageField
-                        label="Banner (desktop)"
-                        value={field.value}
-                        onChange={field.onChange}
-                        folder="firehorn-league/banners"
-                      />
-                    )}
-                  />
-
-                  <Controller
-                    name="banner.mobile"
-                    control={form.control}
-                    render={({ field }) => (
-                      <CloudinaryImageField
-                        label="Banner (mobile)"
+                        label="Banner"
                         value={field.value}
                         onChange={field.onChange}
                         folder="firehorn-league/banners"
