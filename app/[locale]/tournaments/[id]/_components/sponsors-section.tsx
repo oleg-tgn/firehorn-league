@@ -24,6 +24,7 @@ export default async function SponsorsSection({ sponsors }: Props) {
                     src={sponsor.logo}
                     alt={sponsor.name}
                     fill
+                    sizes="(max-width: 639px) 112px, 208px"
                     className="object-contain"
                   />
                 </div>

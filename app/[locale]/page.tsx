@@ -9,6 +9,11 @@ type Props = {
   params: Promise<{ locale: AppLocale }>;
 };
 
+// Matches the grid below 1:1 — 1 column under sm, 2 under lg, 3 at lg+.
+// Capped past 1280px because the container is max-w-7xl and stops growing there.
+const TOURNAMENT_CARD_IMAGE_SIZES =
+  "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 390px";
+
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -24,9 +29,13 @@ export default async function HomePage({ params }: Props) {
           <SectionHeading size="lg" as="h1">
             {t("tournaments")}
           </SectionHeading>
-          <div className="grid grid-cols-1 gap-6 min-[600px]:grid-cols-2 min-[1200px]:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {tournaments.map((tournament) => (
-              <TournamentCard key={tournament._id} tournament={tournament} />
+              <TournamentCard
+                key={tournament._id}
+                tournament={tournament}
+                sizes={TOURNAMENT_CARD_IMAGE_SIZES}
+              />
             ))}
           </div>
         </div>

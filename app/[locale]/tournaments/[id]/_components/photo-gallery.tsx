@@ -31,6 +31,7 @@ export default function PhotoGallery({ photos, altFallback }: Props) {
               src={photo.url}
               alt={photo.caption || altFallback}
               fill
+              sizes="(max-width: 639px) 100vw, 250px"
               className="object-cover transition-transform duration-200 group-hover:scale-105"
             />
           </button>

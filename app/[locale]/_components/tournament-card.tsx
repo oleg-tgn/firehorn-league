@@ -7,8 +7,10 @@ import { getLocale } from "next-intl/server";
 
 export default async function TournamentCard({
   tournament,
+  sizes,
 }: {
   tournament: TournamentDTO;
+  sizes: string;
 }) {
   const locale = (await getLocale()) as AppLocale;
 
@@ -25,6 +27,7 @@ export default async function TournamentCard({
             src={tournament.banner.desktop}
             alt={tournament.title[locale]}
             fill
+            sizes={sizes}
             className="h-full w-full object-cover"
           />
         )}
