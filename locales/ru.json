@@ -1,4 +1,22 @@
 {
+  "metadata": {
+    "home": {
+      "title": "Fire Horn League — сообщество League of Legends в Таганроге",
+      "description": "Турниры по League of Legends, совместные просмотры чемпионатов и встречи сообщества Fire Horn League в Таганроге."
+    },
+    "about": {
+      "title": "О нас",
+      "description": "История названия Fire Horn League и основатели сообщества."
+    },
+    "players": {
+      "title": "Статистика игроков",
+      "description": "Рейтинг игроков Fire Horn League по результатам турниров: золото, серебро, бронза."
+    },
+    "tournament": {
+      "titleTemplate": "Турнир №{number}: {title}",
+      "description": "Турнир Fire Horn League №{number}: результаты, команды, турнирная таблица и фотографии."
+    }
+  },
   "nav": {
     "home": "Главная",
     "tournaments": "Турниры",

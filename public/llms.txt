@@ -1,0 +1,16 @@
+# Fire Horn League
+
+> Fire Horn League is a League of Legends community founded in Taganrog,
+> Russia. The site documents the community's amateur tournaments — brackets,
+> team rosters, individual standings, sponsors, streams, and photo galleries —
+> plus aggregate player statistics across all tournaments.
+
+The site is bilingual (Russian and English). Every page below is available
+under both `/ru/...` and `/en/...`.
+
+## Key pages
+
+- Home ([ru](https://firehornleague.com/ru), [en](https://firehornleague.com/en)): community intro and the full list of tournaments.
+- About ([ru](https://firehornleague.com/ru/about), [en](https://firehornleague.com/en/about)): the origin of the "Fire Horn" name and the community's founders.
+- Players ([ru](https://firehornleague.com/ru/players), [en](https://firehornleague.com/en/players)): cross-tournament player rankings (gold/silver/bronze counts).
+- Tournament pages (`/ru/tournaments/{slug}` or `/en/tournaments/{slug}`): one page per tournament with results, teams or individual standings, bracket, stream links, sponsors, and photos. The full, current list is in [sitemap.xml](https://firehornleague.com/sitemap.xml).

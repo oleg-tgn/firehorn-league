@@ -1,12 +1,29 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { getPlayerStats } from "@/features/players/stats-queries";
 import { PlayersTable } from "@/features/players/players-table";
 import { AppLocale } from "@/data/types";
+import { absoluteUrl, localeAlternates, pageOpenGraph } from "@/lib/site-config";
 
 type Props = {
   params: Promise<{ locale: AppLocale }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata.players" });
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: {
+      canonical: absoluteUrl(locale, "/players"),
+      languages: localeAlternates("/players"),
+    },
+    openGraph: pageOpenGraph(locale, "/players"),
+  };
+}
 
 export default async function PlayersPage({ params }: Props) {
   const { locale } = await params;

@@ -1,13 +1,27 @@
+import type { Metadata } from "next";
 import VideoHero from "./_components/video-hero";
 import TournamentCard from "./_components/tournament-card";
 import SectionHeading from "@/components/section-heading";
 import { getAllTournaments } from "@/features/tournaments/queries";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppLocale } from "@/data/types";
+import { absoluteUrl, localeAlternates, pageOpenGraph } from "@/lib/site-config";
 
 type Props = {
   params: Promise<{ locale: AppLocale }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  return {
+    alternates: {
+      canonical: absoluteUrl(locale),
+      languages: localeAlternates(""),
+    },
+    openGraph: pageOpenGraph(locale),
+  };
+}
 
 // Matches the grid below 1:1 — 1 column under sm, 2 under lg, 3 at lg+.
 // Capped past 1280px because the container is max-w-7xl and stops growing there.

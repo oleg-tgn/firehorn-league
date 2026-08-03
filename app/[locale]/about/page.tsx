@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import SectionHeading from "@/components/section-heading";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppLocale } from "@/data/types";
+import { absoluteUrl, localeAlternates, pageOpenGraph } from "@/lib/site-config";
 
 const founders = [
   { id: "sorokin", icon: "/shako.webp" },
@@ -11,6 +13,21 @@ const founders = [
 type Props = {
   params: Promise<{ locale: AppLocale }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata.about" });
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: {
+      canonical: absoluteUrl(locale, "/about"),
+      languages: localeAlternates("/about"),
+    },
+    openGraph: pageOpenGraph(locale, "/about"),
+  };
+}
 
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;

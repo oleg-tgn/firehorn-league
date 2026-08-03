@@ -1,4 +1,22 @@
 {
+  "metadata": {
+    "home": {
+      "title": "Fire Horn League — a League of Legends community in Taganrog",
+      "description": "Tournaments, championship watch parties, and community meetups from the Fire Horn League in Taganrog."
+    },
+    "about": {
+      "title": "About",
+      "description": "The story behind the Fire Horn League name and the community's founders."
+    },
+    "players": {
+      "title": "Player stats",
+      "description": "Fire Horn League player rankings by tournament results: gold, silver, and bronze."
+    },
+    "tournament": {
+      "titleTemplate": "Tournament #{number}: {title}",
+      "description": "Fire Horn League tournament #{number}: results, teams, bracket, and photos."
+    }
+  },
   "nav": {
     "home": "Home",
     "tournaments": "Tournaments",

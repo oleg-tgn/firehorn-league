@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -8,9 +9,17 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   getAllTournaments,
   getTournamentBySlug,
+  type TournamentDTO,
 } from "@/features/tournaments/queries";
 import { AppLocale } from "@/data/types";
 import { routing } from "@/i18n/routing";
+import {
+  absoluteUrl,
+  localeAlternates,
+  pageOpenGraph,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site-config";
 import TournamentBanner from "./_components/tournament-banner";
 import TournamentNav from "./_components/tournament-nav";
 import StreamSection from "./_components/stream-section";
@@ -36,6 +45,62 @@ export async function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     tournaments.map((tournament) => ({ locale, id: tournament.slug })),
   );
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id, locale: rawLocale } = await params;
+  const locale = rawLocale as AppLocale;
+
+  const tournament = await getTournamentBySlug(id);
+  if (!tournament) return {};
+
+  const t = await getTranslations({
+    locale,
+    namespace: "metadata.tournament",
+  });
+  const path = `/tournaments/${tournament.slug}`;
+
+  return {
+    title: t("titleTemplate", {
+      number: tournament.number,
+      title: tournament.title[locale],
+    }),
+    description: t("description", { number: tournament.number }),
+    alternates: {
+      canonical: absoluteUrl(locale, path),
+      languages: localeAlternates(path),
+    },
+    openGraph: pageOpenGraph(
+      locale,
+      path,
+      tournament.banner?.desktop ? [tournament.banner.desktop] : undefined,
+    ),
+  };
+}
+
+function tournamentJsonLd(tournament: TournamentDTO, locale: AppLocale) {
+  const venueName = tournament.venue?.name?.[locale];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: tournament.title[locale],
+    url: absoluteUrl(locale, `/tournaments/${tournament.slug}`),
+    ...(tournament.date && { startDate: tournament.date }),
+    ...(tournament.banner?.desktop && { image: tournament.banner.desktop }),
+    ...(venueName && {
+      location: {
+        "@type": "Place",
+        name: venueName,
+        address: tournament.venue?.address?.[locale] || undefined,
+      },
+    }),
+    organizer: {
+      "@type": "SportsOrganization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  };
 }
 
 export default async function TournamentPage({ params }: Props) {
@@ -117,6 +182,12 @@ export default async function TournamentPage({ params }: Props) {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(tournamentJsonLd(tournament, locale)),
+        }}
+      />
       <TournamentBanner tournament={tournament} locale={locale} />
 
       <main className="px-8 py-12">
