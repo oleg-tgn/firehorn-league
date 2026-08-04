@@ -1,67 +1,33 @@
-import { connectDB } from "@/lib/mongoose";
-import { LoginAttemptModel } from "@/models/LoginAttempt";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_ATTEMPTS = 8;
+const REDIS_URL = process.env.REDIS_KV_REST_API_URL;
+const REDIS_TOKEN = process.env.REDIS_KV_REST_API_TOKEN;
+if (!REDIS_URL || !REDIS_TOKEN) {
+  throw new Error(
+    "Missing REDIS_KV_REST_API_URL / REDIS_KV_REST_API_TOKEN in environment (.env.local)",
+  );
+}
+
+const ratelimit = new Ratelimit({
+  redis: new Redis({ url: REDIS_URL, token: REDIS_TOKEN }),
+  limiter: Ratelimit.slidingWindow(8, "10 m"),
+  prefix: "login",
+});
 
 export type RateLimitResult =
   | { allowed: true }
   | { allowed: false; retryAfterSeconds: number };
 
-function isDuplicateKeyError(err: unknown): boolean {
-  return typeof err === "object" && err !== null && (err as { code?: number }).code === 11000;
-}
-
-// Fixed-window counter stored in Mongo (not memory) so it works across
-// serverless invocations, which don't share process memory. Deployment
-// caches the connection per-instance (see lib/mongoose.ts), but every
-// instance ends up reading/writing the same collection.
 export async function checkLoginRateLimit(key: string): Promise<RateLimitResult> {
-  await connectDB();
-  const now = new Date();
-
-  let doc;
-  try {
-    doc = await LoginAttemptModel.findOneAndUpdate(
-      { key },
-      {
-        $inc: { count: 1 },
-        $setOnInsert: { expiresAt: new Date(now.getTime() + WINDOW_MS) },
-      },
-      { upsert: true, new: true },
-    );
-  } catch (err) {
-    // Two concurrent first-time requests can race on the unique index; the
-    // loser just increments the doc the winner created instead of failing.
-    if (!isDuplicateKeyError(err)) throw err;
-    doc = await LoginAttemptModel.findOneAndUpdate(
-      { key },
-      { $inc: { count: 1 } },
-      { new: true },
-    );
-  }
-
-  if (!doc) return { allowed: true };
-
-  if (doc.expiresAt <= now) {
-    await LoginAttemptModel.updateOne(
-      { key },
-      { count: 1, expiresAt: new Date(now.getTime() + WINDOW_MS) },
-    );
-    return { allowed: true };
-  }
-
-  if (doc.count > MAX_ATTEMPTS) {
-    return {
-      allowed: false,
-      retryAfterSeconds: Math.ceil((doc.expiresAt.getTime() - now.getTime()) / 1000),
-    };
-  }
-
-  return { allowed: true };
+  const { success, reset } = await ratelimit.limit(key);
+  if (success) return { allowed: true };
+  return {
+    allowed: false,
+    retryAfterSeconds: Math.max(1, Math.ceil((reset - Date.now()) / 1000)),
+  };
 }
 
 export async function resetLoginRateLimit(key: string): Promise<void> {
-  await connectDB();
-  await LoginAttemptModel.deleteOne({ key });
+  await ratelimit.resetUsedTokens(key);
 }

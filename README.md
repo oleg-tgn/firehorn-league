@@ -27,6 +27,6 @@ I designed and built this site myself, replacing an older version with a modern 
 | Data               | MongoDB Atlas via Mongoose                                              |
 | Media              | Cloudinary (signed direct uploads)                                      |
 | Forms & validation | react-hook-form + Zod                                                   |
-| Auth & sessions    | iron-session, bcryptjs, custom rate limiting                            |
+| Auth & sessions    | iron-session, bcryptjs, Upstash Redis rate limiting                     |
 | Tables             | TanStack React Table                                                    |
 | Hosting            | Vercel                                                                  |
