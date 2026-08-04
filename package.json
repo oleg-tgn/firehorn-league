@@ -2,6 +2,7 @@
   "name": "firehorn-league",
   "version": "0.1.0",
   "private": true,
+  "author": "Oleg Stelmakh <https://github.com/oleg-tgn>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
