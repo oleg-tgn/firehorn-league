@@ -68,6 +68,7 @@ function DesktopNav({
               navigationMenuTriggerStyle(),
               "h-auto bg-transparent p-0 text-base font-normal hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent",
               navItemClass,
+              "data-open:text-nav-active data-popup-open:text-nav-active",
               tournamentsActive && "text-nav-active",
             )}
           >
@@ -90,13 +91,13 @@ function DesktopNav({
                       <NavigationMenuLink
                         asChild
                         className={cn(
-                          "text-gray-800 hover:bg-nav-active-muted",
+                          "text-zinc-900 hover:bg-nav-active-muted",
                           isActive &&
                             "bg-nav-active-strong hover:bg-nav-active-strong",
                         )}
                       >
                         <Link href={`/tournaments/${tournament.slug}`}>
-                          <span className="text-zinc-400">
+                          <span className="text-zinc-600">
                             #{tournament.number}
                           </span>{" "}
                           {tournament.title[locale]}
