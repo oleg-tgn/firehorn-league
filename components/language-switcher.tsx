@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import type { AppLocale } from "@/data/types";
@@ -21,6 +21,7 @@ export default function LanguageSwitcher() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const t = useTranslations("nav");
 
   return (
     <Select
@@ -34,6 +35,7 @@ export default function LanguageSwitcher() {
     >
       <SelectTrigger
         size="sm"
+        aria-label={t("language")}
         className="border-white/20 bg-transparent text-white hover:bg-white/10 data-[size=sm]:h-8 dark:bg-transparent dark:hover:bg-white/10"
       >
         <SelectValue />
