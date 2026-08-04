@@ -24,9 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Matches the grid below 1:1 — 1 column under sm, 2 under lg, 3 at lg+.
+// Subtracts the page's px-8 padding (64px) and gap-6 gutters (24px) so the
+// browser requests an image sized to the actual card, not the raw viewport.
+// Skipped for the 3-column tier — the offset rarely changes which next/image
+// size bucket gets picked there, so plain 33vw keeps this readable.
 // Capped past 1280px because the container is max-w-7xl and stops growing there.
 const TOURNAMENT_CARD_IMAGE_SIZES =
-  "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 390px";
+  "(max-width: 639px) calc(100vw - 64px), (max-width: 1023px) calc(50vw - 44px), (max-width: 1279px) 33vw, 390px";
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
