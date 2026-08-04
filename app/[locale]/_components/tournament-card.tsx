@@ -33,10 +33,10 @@ export default async function TournamentCard({
         )}
       </div>
       <div className="flex flex-col justify-center gap-2 p-4">
-        <h3 className="text-lg leading-snug font-medium text-zinc-700">
+        <h2 className="text-lg leading-snug font-medium text-zinc-700">
           <span className="mr-2 text-zinc-500">#{tournament.number}</span>
           {tournament.title[locale]}
-        </h3>
+        </h2>
         <p className="text-sm text-zinc-500">
           {dateLabel}
           <br />
