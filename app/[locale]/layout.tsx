@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import {
   getMessages,
@@ -81,6 +82,7 @@ export default async function RootLayout({ children, params }: Props) {
           <div className="flex flex-1 flex-col">{children}</div>
           <Footer />
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
