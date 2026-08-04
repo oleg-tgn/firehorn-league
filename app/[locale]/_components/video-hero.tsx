@@ -46,8 +46,8 @@ export default function VideoHero() {
         <source src="/top_moments_short.webm" type="video/webm" />
       </video>
       <div className="absolute inset-0 flex items-center justify-center bg-zinc-800/80 p-5 text-zinc-100">
-        <div className="max-w-225 text-center">
-          <p className="text-lg leading-9 font-semibold lg:text-2xl">
+        <div className="max-xl text-center">
+          <p className="text-lg leading-9 font-semibold md:text-xl lg:text-2xl">
             {t("heroTitle")}
             <br />
             {t("heroDescription")}
