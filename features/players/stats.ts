@@ -134,9 +134,9 @@ export type TournamentForHistory = {
 };
 
 // One row per tournament a given (linked) player appears in, most recent
-// first. `tournaments` is expected to already be filtered to ones the player
-// appears in (the DB query does that) — this just extracts place/team per
-// tournament and sorts.
+// first. Tournaments the player doesn't actually appear in are skipped here
+// (not just relied on the DB query to pre-filter), so this stays correct
+// even if the caller passes an unfiltered list.
 export function computePlayerHistory(
   tournaments: readonly TournamentForHistory[],
   playerId: string,
@@ -146,12 +146,14 @@ export function computePlayerHistory(
   for (const tournament of tournaments) {
     let place: number | null = null;
     let teamName: string | null = null;
+    let found = false;
 
     if (tournament.format === "team") {
       for (const team of tournament.teams ?? []) {
         if (team.players?.some((p) => String(p.player) === playerId)) {
           place = team.place ?? null;
           teamName = team.name;
+          found = true;
           break;
         }
       }
@@ -159,8 +161,13 @@ export function computePlayerHistory(
       const standing = (tournament.individualStandings ?? []).find(
         (s) => String(s.player) === playerId,
       );
-      if (standing) place = standing.place ?? null;
+      if (standing) {
+        place = standing.place ?? null;
+        found = true;
+      }
     }
+
+    if (!found) continue;
 
     rows.push({
       tournamentSlug: tournament.slug,
