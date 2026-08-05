@@ -62,7 +62,7 @@ export function PlayerHistoryModal({
       )}
 
       <Dialog open={rows !== null} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-3xl">
+        <DialogContent className="flex max-h-[70vh] flex-col sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{displayName}</DialogTitle>
           </DialogHeader>
