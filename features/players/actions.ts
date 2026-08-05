@@ -15,6 +15,11 @@ export async function getPlayerHistoryAction(
 }
 
 export async function searchPlayersAction(query: string): Promise<PlayerDTO[]> {
+  try {
+    await requireSession();
+  } catch {
+    return [];
+  }
   return searchPlayers(query);
 }
 
