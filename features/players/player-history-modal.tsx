@@ -62,44 +62,46 @@ export function PlayerHistoryModal({
       )}
 
       <Dialog open={rows !== null} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="sm:max-w-3xl">
+        <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{displayName}</DialogTitle>
           </DialogHeader>
 
-          <DataTable>
-            <DataTableHeader>
-              <DataTableRow>
-                <DataTableHead>{t("historyTournament")}</DataTableHead>
-                <DataTableHead>{t("historyDate")}</DataTableHead>
-                <DataTableHead>{t("historyTeam")}</DataTableHead>
-                <DataTableHead className="w-16">
-                  {t("historyPlace")}
-                </DataTableHead>
-              </DataTableRow>
-            </DataTableHeader>
-            <DataTableBody>
-              {rows?.map((row) => (
-                <DataTableRow key={row.tournamentSlug}>
-                  <DataTableCell className="whitespace-normal">
-                    <Link
-                      href={`/tournaments/${row.tournamentSlug}`}
-                      className="text-foreground underline-offset-4 hover:underline"
-                    >
-                      #{row.tournamentNumber} {row.title[locale]}
-                    </Link>
-                  </DataTableCell>
-                  <DataTableCell>
-                    {formatTournamentDate(row.date, locale)}
-                  </DataTableCell>
-                  <DataTableCell>
-                    {row.teamName ?? t("historyIndividual")}
-                  </DataTableCell>
-                  <DataTableCell>{row.place ?? "—"}</DataTableCell>
+          <div className="overflow-y-auto">
+            <DataTable>
+              <DataTableHeader>
+                <DataTableRow>
+                  <DataTableHead>{t("historyTournament")}</DataTableHead>
+                  <DataTableHead>{t("historyDate")}</DataTableHead>
+                  <DataTableHead>{t("historyTeam")}</DataTableHead>
+                  <DataTableHead className="w-16">
+                    {t("historyPlace")}
+                  </DataTableHead>
                 </DataTableRow>
-              ))}
-            </DataTableBody>
-          </DataTable>
+              </DataTableHeader>
+              <DataTableBody>
+                {rows?.map((row) => (
+                  <DataTableRow key={row.tournamentSlug}>
+                    <DataTableCell className="whitespace-normal">
+                      <Link
+                        href={`/tournaments/${row.tournamentSlug}`}
+                        className="text-foreground underline-offset-4 hover:underline"
+                      >
+                        #{row.tournamentNumber} {row.title[locale]}
+                      </Link>
+                    </DataTableCell>
+                    <DataTableCell>
+                      {formatTournamentDate(row.date, locale)}
+                    </DataTableCell>
+                    <DataTableCell>
+                      {row.teamName ?? t("historyIndividual")}
+                    </DataTableCell>
+                    <DataTableCell>{row.place ?? "—"}</DataTableCell>
+                  </DataTableRow>
+                ))}
+              </DataTableBody>
+            </DataTable>
+          </div>
         </DialogContent>
       </Dialog>
     </>
