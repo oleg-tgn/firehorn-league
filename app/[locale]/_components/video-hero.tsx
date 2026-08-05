@@ -66,6 +66,18 @@ export default function VideoHero() {
       >
         {playing ? <FaPause size={18} /> : <FaPlay size={18} />}
       </button>
+      <button
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer border-none bg-transparent text-3xl leading-none text-zinc-100 animation-duration-[2s]"
+        onClick={() =>
+          window.scrollTo({
+            top: window.innerHeight - 80,
+            behavior: "smooth",
+          })
+        }
+        aria-label="Scroll down"
+      >
+        ↓
+      </button>
     </section>
   );
 }
