@@ -34,7 +34,7 @@ export default function VideoHero() {
   };
 
   return (
-    <section className="relative h-dvh w-full overflow-hidden">
+    <section className="relative h-svh w-full overflow-hidden">
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
