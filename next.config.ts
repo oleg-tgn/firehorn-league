@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    // Keep the admin out of search results (robots.txt only stops crawling).
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/admin", headers: noindex },
+      { source: "/admin/:path*", headers: noindex },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);
