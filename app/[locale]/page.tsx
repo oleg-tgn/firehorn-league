@@ -4,14 +4,11 @@ import TournamentCard from "./_components/tournament-card";
 import SectionHeading from "@/components/section-heading";
 import { getAllTournaments } from "@/features/tournaments/queries";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { after } from "next/server";
 import { AppLocale } from "@/data/types";
 import { absoluteUrl, localeAlternates, pageOpenGraph } from "@/lib/site-config";
-import { logRedirectVisit } from "@/features/redirect-visits/queries";
 
 type Props = {
   params: Promise<{ locale: AppLocale }>;
-  searchParams: Promise<{ utm_source?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,12 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const TOURNAMENT_CARD_IMAGE_SIZES =
   "(max-width: 639px) calc(100vw - 64px), (max-width: 1023px) calc(50vw - 44px), (max-width: 1279px) 33vw, 390px";
 
-export default async function HomePage({ params, searchParams }: Props) {
+export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-
-  const { utm_source } = await searchParams;
-  if (utm_source) after(() => logRedirectVisit(utm_source, locale));
 
   const t = await getTranslations("home");
   const tournaments = await getAllTournaments();
